@@ -87,14 +87,12 @@
         .font-headline { font-family: 'Montserrat', sans-serif; }
         [x-cloak] { display: none !important; }
 
-        /* Typography & Clean Justified Paragraphs in Article Content */
+        /* Typography & Alignment-Aware Article Content */
         .prose-content {
             font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
             font-size: 1.05rem;
             line-height: 1.95;
             word-break: break-word;
-            text-align: justify !important;
-            text-justify: inter-word;
             letter-spacing: -0.011em;
         }
         @media (min-width: 640px) {
@@ -103,20 +101,34 @@
                 line-height: 2.0;
             }
         }
-        .prose-content p, 
-        .prose-content div:not(.wp-block-columns):not(.row) {
-            margin-bottom: 1.5rem;
+        .prose-content p,
+        .prose-content div:not(.wp-block-columns):not(.row):not(.se-component):not(.se-video-container) {
+            margin-bottom: 1.35rem;
             line-height: 1.95;
-            text-align: justify !important;
+        }
+        .prose-content p:not([style*="text-align"]):not(.ql-align-center):not(.ql-align-right):not(.ql-align-left) {
+            text-align: justify;
             text-justify: inter-word;
         }
+        .prose-content .ql-align-center { text-align: center !important; }
+        .prose-content .ql-align-right { text-align: right !important; }
+        .prose-content .ql-align-justify { text-align: justify !important; text-justify: inter-word; }
+        .prose-content .ql-align-left { text-align: left !important; }
+        .prose-content h1 {
+            font-size: 1.7rem;
+            font-weight: 900;
+            margin-top: 2.25rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            color: #0f172a;
+        }
+        .dark .prose-content h1 { color: #f8fafc; }
         .prose-content h2 {
             font-size: 1.45rem;
             font-weight: 900;
             margin-top: 2.25rem;
             margin-bottom: 1rem;
             line-height: 1.35;
-            text-align: left !important;
             color: #0f172a;
         }
         .dark .prose-content h2 { color: #f8fafc; }
@@ -125,10 +137,17 @@
             font-weight: 800;
             margin-top: 1.75rem;
             margin-bottom: 0.85rem;
-            text-align: left !important;
             color: #1e293b;
         }
         .dark .prose-content h3 { color: #f1f5f9; }
+        .prose-content h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #334155;
+        }
+        .dark .prose-content h4 { color: #e2e8f0; }
         .prose-content strong {
             font-weight: 800;
             color: #0f172a;
@@ -136,8 +155,7 @@
         .dark .prose-content strong { color: #ffffff; }
         .prose-content ul, .prose-content ol {
             margin-bottom: 1.5rem;
-            padding-left: 1.35rem;
-            text-align: justify !important;
+            padding-left: 1.5rem;
         }
         .prose-content ul { list-style-type: disc; }
         .prose-content ol { list-style-type: decimal; }
@@ -151,7 +169,83 @@
             font-style: italic;
             font-family: 'Lora', Georgia, serif;
             font-size: 1.1rem;
-            text-align: justify !important;
+        }
+        .prose-content hr {
+            border: 0;
+            border-top: 2px solid rgba(148, 163, 184, 0.35);
+            margin: 2rem 0;
+        }
+        .prose-content pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem 1.25rem;
+            border-radius: 0.875rem;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            margin: 1.5rem 0;
+        }
+        .prose-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            display: block;
+        }
+        .prose-content th, .prose-content td {
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            padding: 0.65rem 0.9rem;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        .prose-content th {
+            background: rgba(5, 150, 105, 0.1);
+            font-weight: 800;
+        }
+        .prose-content video, .prose-content iframe {
+            max-width: 100%;
+            border-radius: 1rem;
+            margin: 1.5rem auto;
+            display: block;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        .prose-content iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: 320px;
+        }
+        .prose-content audio {
+            width: 100%;
+            margin: 1.25rem 0;
+            display: block;
+            border-radius: 0.75rem;
+        }
+        .prose-content figure {
+            margin: 1.5rem auto;
+            text-align: center;
+        }
+        .prose-content figcaption {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        .prose-content .robbani-doc-attachment {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.75rem 1.15rem;
+            background: #ecfdf5;
+            border: 1px solid #86efac;
+            border-radius: 0.875rem;
+            color: #065f46;
+            font-weight: 700;
+            text-decoration: none;
+            margin: 0.5rem 0;
+        }
+        .dark .prose-content .robbani-doc-attachment {
+            background: #0d2a14;
+            border-color: #166534;
+            color: #86efac;
         }
 
         /* Responsive Article Images Fix */
@@ -165,7 +259,7 @@
             object-fit: contain;
         }
 
-        /* Fix for WordPress Icons / Cliparts / Smilies / Small Icons that shouldn't stretch */
+        /* Constraint small inline icons / cliparts that shouldn't stretch */
         .prose-content img.inline-icon-img,
         .prose-content img[src*="icon"],
         .prose-content img[src*="emoji"],
@@ -421,7 +515,7 @@
 
     </main>
 
-    <!-- Auto-Constraint Small WordPress Inline Icons Script -->
+    <!-- Auto-Constraint Small Inline Icons Script -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const proseImages = document.querySelectorAll('.prose-content img');

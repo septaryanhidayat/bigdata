@@ -33,10 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\CustomValidatePostSize::class,
         );
 
-        $middleware->validateCsrfTokens(except: [
-            'admin/cms/import-wordpress',
-            'cms/import-wordpress',
-        ]);
+        $middleware->validateCsrfTokens(except: []);
 
         $middleware->redirectTo(
             guests: '/admin/login',

@@ -144,6 +144,18 @@ class GeminiAiController extends Controller
      */
     public function whatsappWebhook(Request $request)
     {
+        $configuredSecret = env('WA_WEBHOOK_SECRET');
+        $providedSecret = $request->header('X-Webhook-Secret') ?: $request->query('secret');
+        if (!empty($configuredSecret) && !hash_equals((string) $configuredSecret, (string) $providedSecret)) {
+            return response()->json(['status' => false, 'message' => 'Unauthorized webhook'], 401);
+        }
+
+        $rateKey = 'wa-webhook:' . $request->ip();
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($rateKey, 60)) {
+            return response()->json(['status' => false, 'message' => 'Rate limit exceeded'], 429);
+        }
+        \Illuminate\Support\Facades\RateLimiter::hit($rateKey, 60);
+
         // Support Fonnte standard webhook format
         $sender = $request->input('sender') ?: $request->input('from');
         $message = $request->input('message') ?: $request->input('text');

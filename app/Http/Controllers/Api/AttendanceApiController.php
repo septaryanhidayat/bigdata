@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Student;
 use App\Models\Attendance;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 
 class AttendanceApiController extends Controller
 {
@@ -14,8 +15,26 @@ class AttendanceApiController extends Controller
      */
     public function tapRfid(Request $request)
     {
+        $configuredToken = config('services.rfid.token', env('RFID_TERMINAL_TOKEN'));
+        $providedToken = $request->header('X-Terminal-Token') ?: $request->input('terminal_token');
+        if (!empty($configuredToken) && !hash_equals((string) $configuredToken, (string) $providedToken)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Akses ditolak: Token terminal RFID tidak valid.',
+            ], 401);
+        }
+
+        $rateKey = 'rfid-tap:' . $request->ip();
+        if (RateLimiter::tooManyAttempts($rateKey, 60)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Terlalu banyak permintaan dari terminal ini. Coba lagi sebentar.',
+            ], 429);
+        }
+        RateLimiter::hit($rateKey, 60);
+
         $request->validate([
-            'rfid_tag' => 'required|string',
+            'rfid_tag' => 'required|string|max:64',
         ]);
 
         $student = Student::where('rfid_tag', $request->rfid_tag)->first();

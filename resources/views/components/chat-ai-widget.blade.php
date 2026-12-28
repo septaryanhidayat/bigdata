@@ -17,7 +17,7 @@
         @click="window.scrollTo({ top: 0, behavior: 'smooth' })" 
         aria-label="Kembali ke Atas Halaman" 
         title="Naik ke Atas"
-        class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 dark:bg-slate-800/95 text-emerald-700 dark:text-[#c6f634] shadow-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white transition-all transform hover:-translate-y-1 active:scale-95 cursor-pointer backdrop-blur-md"
+        class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 dark:bg-slate-800/95 text-emerald-700 dark:text-amber-300 shadow-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white transition-all transform hover:-translate-y-1 active:scale-95 cursor-pointer backdrop-blur-md"
     >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
@@ -39,7 +39,7 @@
             Robbani AI
         </span>
         <span class="pointer-events-none absolute right-full mr-2.5 top-3.5 -translate-y-1/2 px-2.5 py-1 rounded-full bg-slate-900 text-white text-[10px] font-extrabold whitespace-nowrap shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block">
-            Robbani AI 💬
+            Tanya Robbani AI
         </span>
     </div>
 
@@ -62,7 +62,7 @@
                 <div>
                     <h3 class="font-extrabold text-xs sm:text-sm text-white flex items-center gap-1.5">
                         <span>Robbani AI</span>
-                        <span class="w-2 h-2 rounded-full bg-[#a3e635] animate-ping"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                     </h3>
                     <span class="text-[10px] text-emerald-200 font-semibold block">Asisten Cerdas Resmi SIT Robbani</span>
                 </div>
@@ -85,7 +85,7 @@
                              :class="msg.sender === 'user' ? 'text-emerald-200 border-white/10' : 'text-emerald-700 border-slate-100'">
                             <span class="inline-flex items-center gap-1.5">
                                 <template x-if="msg.sender === 'user'">
-                                    <span>👤 Anda</span>
+                                    <span>Anda</span>
                                 </template>
                                 <template x-if="msg.sender !== 'user'">
                                     <span class="inline-flex items-center gap-1">
@@ -106,7 +106,7 @@
             <!-- Loading Spinner Indicator -->
             <div x-show="isLoading" class="flex justify-start">
                 <div class="bg-white border border-slate-200 p-2.5 sm:p-3 rounded-2xl rounded-tl-none text-xs text-slate-600 flex items-center gap-2 shadow-xs">
-                    <img src="{{ asset('images/robbani-ai-mascot.webp') }}" class="w-4 h-4 object-contain animate-bounce" onerror="this.src='{{ asset('images/robbani-ai-mascot.png') }}'">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
                     <span class="font-bold text-[11px]">Robbani AI sedang berpikir...</span>
                 </div>
             </div>
@@ -116,16 +116,16 @@
         <!-- Quick Suggestion Chips -->
         <div class="p-2.5 bg-slate-100 border-t border-slate-200 flex items-center gap-2 overflow-x-auto text-[10px] font-bold shrink-0 no-scrollbar">
             <button @click="sendMessage('Bagaimana cara mendaftar SPMB Online?')" class="px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 shrink-0 shadow-2xs transition-colors">
-                📝 Pendaftaran SPMB
+                Pendaftaran SPMB
             </button>
             <button @click="sendMessage('Apa saja 4 Unit Sekolah di SIT Robbani?')" class="px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 shrink-0 shadow-2xs transition-colors">
-                🏫 4 Unit Sekolah
+                4 Unit Sekolah
             </button>
             <button @click="sendMessage('Berapa biaya SPP dan cara mengeceknya?')" class="px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 shrink-0 shadow-2xs transition-colors">
-                💳 Rincian Biaya SPP
+                Rincian Biaya SPP
             </button>
             <button @click="sendMessage('Dimana lokasi kampus dan kontak WhatsApp?')" class="px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 shrink-0 shadow-2xs transition-colors">
-                📍 Alamat &amp; Kontak
+                Alamat &amp; Kontak
             </button>
         </div>
 
@@ -236,9 +236,18 @@
                     chatContainer.scrollTop = chatContainer.scrollHeight;
                 }
             },
+            escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            },
+
             formatMarkdown(text) {
                 if (!text) return '';
-                return text
+                return this.escapeHtml(text)
                     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
                     .replace(/`(.*?)`/g, '<code class="bg-emerald-50 text-emerald-800 px-1.5 py-0.5 rounded font-mono text-[11px]">$1</code>')
                     .replace(/\n/g, '<br>');

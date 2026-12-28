@@ -1036,7 +1036,10 @@
                     this.searchResult = null;
 
                     try {
-                        const response = await fetch(`{{ url('/cek-status') }}?q=${encodeURIComponent(this.searchQuery)}`, {
+                        @php
+                            $checkStatusEndpoint = route((request()->routeIs('subdomain.spmb*') || str_starts_with(request()->getHost(), 'spmb.') || str_starts_with(request()->getHost(), 'ppdb.')) ? 'subdomain.spmb.check-status' : 'school.spmb.check-status');
+                        @endphp
+                        const response = await fetch(`{{ $checkStatusEndpoint }}?q=${encodeURIComponent(this.searchQuery)}`, {
                             headers: {
                                 'Accept': 'application/json',
                                 'X-Requested-With': 'XMLHttpRequest'

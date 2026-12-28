@@ -637,7 +637,7 @@ function spmbCmsApp() {
                 address: 'Kampus Terpadu ROBBANI Ogan Ilir',
                 fee: 450000,
                 color: 'emerald',
-                image: '/images/spmb/sd.png',
+                image: '/images/spmb/sd.webp',
                 is_active: true
             });
             alert('✓ Unit ' + codeUpper + ' berhasil ditambahkan ke daftar! Silakan lengkapi data dan klik Simpan.');

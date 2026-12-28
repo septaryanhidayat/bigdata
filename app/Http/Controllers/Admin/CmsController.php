@@ -19,6 +19,31 @@ use Illuminate\Http\Request;
 
 class CmsController extends Controller
 {
+    /**
+     * Validate extension allowlist before moving uploaded public asset files.
+     */
+    private function moveSafeUploadedFile(
+        \Illuminate\Http\UploadedFile $file,
+        string $publicSubdir,
+        string $prefix,
+        array $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif']
+    ): ?string {
+        if (!$file->isValid()) {
+            return null;
+        }
+        $ext = strtolower($file->getClientOriginalExtension() ?: ($file->guessExtension() ?: ''));
+        if (!in_array($ext, $allowedExtensions, true)) {
+            return null;
+        }
+        $destDir = public_path($publicSubdir);
+        if (!file_exists($destDir)) {
+            @mkdir($destDir, 0755, true);
+        }
+        $filename = $prefix . '.' . $ext;
+        $file->move($destDir, $filename);
+        return '/' . trim($publicSubdir, '/') . '/' . $filename;
+    }
+
     public function dashboard(Request $request)
     {
         $user = auth()->user();
@@ -794,12 +819,13 @@ class CmsController extends Controller
                 if (empty($dw['title'])) continue;
                 $dwUrl = $dw['url'] ?? ($exData['downloads'][$idx]['url'] ?? '/downloads/brosur-spmb-sit-robbani.pdf');
                 if ($request->hasFile("download_file_{$idx}")) {
-                    $file = $request->file("download_file_{$idx}");
-                    $destDir = public_path('downloads');
-                    if (!file_exists($destDir)) mkdir($destDir, 0755, true);
-                    $fileName = 'unduhan_' . $cleanCode . '_' . $idx . '_' . time() . '.' . $file->getClientOriginalExtension();
-                    $file->move($destDir, $fileName);
-                    $dwUrl = '/downloads/' . $fileName;
+                    $uploadedDw = $this->moveSafeUploadedFile(
+                        $request->file("download_file_{$idx}"),
+                        'downloads',
+                        'unduhan_' . $cleanCode . '_' . $idx . '_' . time(),
+                        ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'jpg', 'jpeg', 'png', 'webp']
+                    );
+                    if ($uploadedDw) $dwUrl = $uploadedDw;
                 }
                 $processedDownloads[] = [
                     'title' => trim($dw['title']),
@@ -828,12 +854,13 @@ class CmsController extends Controller
                 }
                 $ebFile = $eb['file'] ?? ($exData['ebooks'][$idx]['file'] ?? '/downloads/ebooks/modul-literasi-sains-tematik-sdit.pdf');
                 if ($request->hasFile("ebook_pdf_{$idx}")) {
-                    $file = $request->file("ebook_pdf_{$idx}");
-                    $destDir = public_path('downloads/ebooks');
-                    if (!file_exists($destDir)) mkdir($destDir, 0755, true);
-                    $fileName = 'ebook_' . $cleanCode . '_' . $idx . '_' . time() . '.' . $file->getClientOriginalExtension();
-                    $file->move($destDir, $fileName);
-                    $ebFile = '/downloads/ebooks/' . $fileName;
+                    $uploadedEb = $this->moveSafeUploadedFile(
+                        $request->file("ebook_pdf_{$idx}"),
+                        'downloads/ebooks',
+                        'ebook_' . $cleanCode . '_' . $idx . '_' . time(),
+                        ['pdf', 'epub', 'doc', 'docx']
+                    );
+                    if ($uploadedEb) $ebFile = $uploadedEb;
                 }
                 $processedEbooks[] = [
                     'title' => trim($eb['title']),
@@ -1334,7 +1361,16 @@ class CmsController extends Controller
         }
 
         $schoolWebsiteCtrl = new \App\Http\Controllers\SchoolWebsiteController();
-        $rawNewsList = $schoolWebsiteCtrl->getNewsData();
+        $newsOnly = $schoolWebsiteCtrl->getNewsData();
+        $articlesOnly = $schoolWebsiteCtrl->getArticleData();
+        $combinedMap = [];
+        foreach (array_merge($newsOnly, $articlesOnly) as $postItem) {
+            $slugKey = $postItem['slug'] ?? \Illuminate\Support\Str::slug($postItem['title'] ?? '');
+            if (!empty($slugKey) && !isset($combinedMap[$slugKey])) {
+                $combinedMap[$slugKey] = $postItem;
+            }
+        }
+        $rawNewsList = array_values($combinedMap);
         
         $unitCounts = [
             'all' => count($rawNewsList),
@@ -1403,10 +1439,10 @@ class CmsController extends Controller
             SiteSetting::set('hero_desc', $request->input('hero_desc', ''));
 
             if ($request->hasFile('hero_bg_file')) {
-                $file = $request->file('hero_bg_file');
-                $filename = 'hero_' . time() . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('uploads/cms'), $filename);
-                SiteSetting::set('hero_bg_image', '/uploads/cms/' . $filename);
+                $uploadedHero = $this->moveSafeUploadedFile($request->file('hero_bg_file'), 'uploads/cms', 'hero_' . time());
+                if ($uploadedHero) {
+                    SiteSetting::set('hero_bg_image', $uploadedHero);
+                }
             } elseif ($request->filled('hero_bg_image')) {
                 SiteSetting::set('hero_bg_image', $request->input('hero_bg_image'));
             }
@@ -1440,10 +1476,10 @@ class CmsController extends Controller
                 $fileItems = $request->file('items');
                 foreach ($fileItems as $idx => $files) {
                     if (isset($files['image_file']) && $files['image_file']->isValid()) {
-                        $file = $files['image_file'];
-                        $filename = 'news_' . time() . '_' . $idx . '_' . \Illuminate\Support\Str::random(6) . '.' . $file->getClientOriginalExtension();
-                        $file->move(public_path('uploads/cms'), $filename);
-                        $postedItems[$idx]['image'] = '/uploads/cms/' . $filename;
+                        $uploaded = $this->moveSafeUploadedFile($files['image_file'], 'uploads/cms', 'news_' . time() . '_' . $idx . '_' . \Illuminate\Support\Str::random(6));
+                        if ($uploaded) {
+                            $postedItems[$idx]['image'] = $uploaded;
+                        }
                     }
                 }
             }
@@ -1505,16 +1541,12 @@ class CmsController extends Controller
                 $fileItems = $request->file('items');
                 foreach ($fileItems as $idx => $files) {
                     if (isset($files['image_file']) && $files['image_file']->isValid()) {
-                        $file = $files['image_file'];
-                        $filename = $module . '_' . time() . '_' . $idx . '_' . \Illuminate\Support\Str::random(6) . '.' . $file->getClientOriginalExtension();
-                        $file->move(public_path('uploads/cms'), $filename);
-                        $jsonItems[$idx]['image'] = '/uploads/cms/' . $filename;
+                        $uploaded = $this->moveSafeUploadedFile($files['image_file'], 'uploads/cms', $module . '_' . time() . '_' . $idx . '_' . \Illuminate\Support\Str::random(6));
+                        if ($uploaded) $jsonItems[$idx]['image'] = $uploaded;
                     }
                     if (isset($files['thumbnail_file']) && $files['thumbnail_file']->isValid()) {
-                        $file = $files['thumbnail_file'];
-                        $filename = 'thumb_' . time() . '_' . $idx . '_' . \Illuminate\Support\Str::random(6) . '.' . $file->getClientOriginalExtension();
-                        $file->move(public_path('uploads/cms'), $filename);
-                        $jsonItems[$idx]['thumbnail'] = '/uploads/cms/' . $filename;
+                        $uploadedThumb = $this->moveSafeUploadedFile($files['thumbnail_file'], 'uploads/cms', 'thumb_' . time() . '_' . $idx . '_' . \Illuminate\Support\Str::random(6));
+                        if ($uploadedThumb) $jsonItems[$idx]['thumbnail'] = $uploadedThumb;
                     }
                 }
             }
@@ -1571,19 +1603,19 @@ class CmsController extends Controller
         }
 
         if ($request->hasFile('image_file')) {
-            $file = $request->file('image_file');
-            $filename = $module . '_' . time() . '_' . \Illuminate\Support\Str::random(6) . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/cms'), $filename);
-            $newItem['image'] = '/uploads/cms/' . $filename;
+            $uploaded = $this->moveSafeUploadedFile($request->file('image_file'), 'uploads/cms', $module . '_' . time() . '_' . \Illuminate\Support\Str::random(6));
+            if ($uploaded) {
+                $newItem['image'] = $uploaded;
+            }
         } elseif (empty($newItem['image'])) {
             $newItem['image'] = '/images/mockup_desktop_1.png';
         }
 
         if ($request->hasFile('thumbnail_file')) {
-            $file = $request->file('thumbnail_file');
-            $filename = 'thumb_' . time() . '_' . \Illuminate\Support\Str::random(6) . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/cms'), $filename);
-            $newItem['thumbnail'] = '/uploads/cms/' . $filename;
+            $uploadedThumb = $this->moveSafeUploadedFile($request->file('thumbnail_file'), 'uploads/cms', 'thumb_' . time() . '_' . \Illuminate\Support\Str::random(6));
+            if ($uploadedThumb) {
+                $newItem['thumbnail'] = $uploadedThumb;
+            }
         }
 
         array_unshift($currentData, $newItem);
@@ -1609,34 +1641,32 @@ class CmsController extends Controller
 
         if (!empty($selectedItems) && is_array($selectedItems)) {
             if ($module === 'news') {
-                $masterData = $schoolWebsiteCtrl->getNewsData();
                 $deletedCount = 0;
+                foreach (['cms_news_data', 'cms_article_data'] as $settingKey) {
+                    $rawJson = SiteSetting::get($settingKey);
+                    $masterData = $rawJson ? (json_decode($rawJson, true) ?: []) : [];
+                    if (!is_array($masterData) || empty($masterData)) continue;
 
-                $filteredData = array_values(array_filter($masterData, function($item) use ($selectedItems, $userUnit, &$deletedCount) {
-                    $itemSlug = $item['slug'] ?? \Illuminate\Support\Str::slug($item['title'] ?? '');
-                    $itemTitle = $item['title'] ?? '';
-
-                    // Check if this item is selected for deletion
-                    $isSelected = in_array($itemSlug, $selectedItems) || in_array($itemTitle, $selectedItems);
-                    if ($isSelected) {
-                        // Check unit ownership if unit admin
-                        if ($userUnit) {
-                            $u = strtolower($item['unit'] ?? '');
-                            $cat = strtolower($item['category'] ?? '');
-                            $isAllowed = ($u === $userUnit) || ($userUnit === 'smpit' && str_contains($cat, 'smp')) || ($userUnit === 'sdit' && str_contains($cat, 'sd')) || ($userUnit === 'tkit' && str_contains($cat, 'tk')) || ($userUnit === 'smait' && str_contains($cat, 'sma'));
-                            if (!$isAllowed) {
-                                return true; // Do not delete item of other unit
+                    $filteredData = array_values(array_filter($masterData, function($item) use ($selectedItems, $userUnit, &$deletedCount) {
+                        $itemSlug = $item['slug'] ?? \Illuminate\Support\Str::slug($item['title'] ?? '');
+                        $itemTitle = $item['title'] ?? '';
+                        $isSelected = in_array($itemSlug, $selectedItems) || in_array($itemTitle, $selectedItems);
+                        if ($isSelected) {
+                            if ($userUnit) {
+                                $u = strtolower($item['unit'] ?? '');
+                                $cat = strtolower($item['category'] ?? '');
+                                $isAllowed = ($u === $userUnit) || ($userUnit === 'smpit' && str_contains($cat, 'smp')) || ($userUnit === 'sdit' && str_contains($cat, 'sd')) || ($userUnit === 'tkit' && str_contains($cat, 'tk')) || ($userUnit === 'smait' && str_contains($cat, 'sma'));
+                                if (!$isAllowed) return true;
                             }
+                            $deletedCount++;
+                            return false;
                         }
-                        $deletedCount++;
-                        return false; // Remove item
-                    }
-                    return true; // Keep item
-                }));
-
-                SiteSetting::set('cms_news_data', json_encode(array_values($filteredData)));
+                        return true;
+                    }));
+                    SiteSetting::set($settingKey, json_encode(array_values($filteredData), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                }
                 return redirect()->route('admin.cms.content', ['tab' => 'news', 'unit_filter' => $userUnit ?? $request->input('unit_filter', 'all')])
-                    ->with('success', "Sebanyak {$deletedCount} berita berhasil dihapus sekaligus!");
+                    ->with('success', "Sebanyak {$deletedCount} konten berita/artikel berhasil dihapus sekaligus!");
             }
 
             // Bulk delete for other modules
@@ -1674,74 +1704,76 @@ class CmsController extends Controller
         }
 
         if ($module === 'news') {
-            $masterData = $schoolWebsiteCtrl->getNewsData();
-            $targetIndex = -1;
+            $slugInput = $request->input('slug');
+            $titleInput = $request->input('title');
 
-            if ($request->filled('slug')) {
-                $slug = $request->input('slug');
-                foreach ($masterData as $i => $item) {
-                    if (($item['slug'] ?? '') === $slug) {
-                        $targetIndex = $i;
-                        break;
-                    }
-                }
-            }
+            foreach (['cms_news_data', 'cms_article_data'] as $settingKey) {
+                $rawJson = SiteSetting::get($settingKey);
+                $masterData = $rawJson ? (json_decode($rawJson, true) ?: []) : [];
+                if (!is_array($masterData) || empty($masterData)) continue;
 
-            if ($targetIndex === -1 && $request->filled('title')) {
-                $targetTitle = $request->input('title');
-                foreach ($masterData as $i => $item) {
-                    if (($item['title'] ?? '') === $targetTitle) {
-                        $targetIndex = $i;
-                        break;
-                    }
-                }
-            }
-
-            if ($targetIndex === -1 && is_numeric($request->input('index'))) {
-                $idx = (int) $request->input('index');
-                if ($userUnit) {
-                    $unitItems = array_values(array_filter($masterData, function($item) use ($userUnit) {
-                        $u = strtolower($item['unit'] ?? '');
-                        $cat = strtolower($item['category'] ?? '');
-                        if ($userUnit === 'smpit') return $u === 'smpit' || str_contains($cat, 'smp');
-                        if ($userUnit === 'sdit') return $u === 'sdit' || str_contains($cat, 'sd');
-                        if ($userUnit === 'tkit') return $u === 'tkit' || str_contains($cat, 'tk');
-                        if ($userUnit === 'smait') return $u === 'smait' || str_contains($cat, 'sma');
-                        return $u === $userUnit;
-                    }));
-                    if (isset($unitItems[$idx])) {
-                        $targetSlug = $unitItems[$idx]['slug'] ?? null;
-                        $targetTitle = $unitItems[$idx]['title'] ?? null;
-                        foreach ($masterData as $mI => $mItem) {
-                            if (($targetSlug && ($mItem['slug'] ?? '') === $targetSlug) || ($targetTitle && ($mItem['title'] ?? '') === $targetTitle)) {
-                                $targetIndex = $mI;
-                                break;
-                            }
+                $targetIndex = -1;
+                if (!empty($slugInput)) {
+                    foreach ($masterData as $i => $item) {
+                        if (($item['slug'] ?? '') === $slugInput) {
+                            $targetIndex = $i;
+                            break;
                         }
                     }
-                } else {
-                    $targetIndex = $idx;
                 }
-            }
-
-            if ($targetIndex >= 0 && isset($masterData[$targetIndex])) {
-                // Verify ownership if unit admin
-                if ($userUnit) {
-                    $item = $masterData[$targetIndex];
-                    $u = strtolower($item['unit'] ?? '');
-                    $cat = strtolower($item['category'] ?? '');
-                    $isAllowed = ($u === $userUnit) || ($userUnit === 'smpit' && str_contains($cat, 'smp')) || ($userUnit === 'sdit' && str_contains($cat, 'sd')) || ($userUnit === 'tkit' && str_contains($cat, 'tk')) || ($userUnit === 'smait' && str_contains($cat, 'sma'));
-                    if (!$isAllowed) {
-                        return redirect()->back()->with('error', 'Anda tidak memiliki izin menghapus konten unit lain.');
+                if ($targetIndex === -1 && !empty($titleInput)) {
+                    foreach ($masterData as $i => $item) {
+                        if (($item['title'] ?? '') === $titleInput) {
+                            $targetIndex = $i;
+                            break;
+                        }
+                    }
+                }
+                if ($targetIndex === -1 && $settingKey === 'cms_news_data' && is_numeric($request->input('index'))) {
+                    $idx = (int) $request->input('index');
+                    if ($userUnit) {
+                        $unitItems = array_values(array_filter($masterData, function($item) use ($userUnit) {
+                            $u = strtolower($item['unit'] ?? '');
+                            $cat = strtolower($item['category'] ?? '');
+                            if ($userUnit === 'smpit') return $u === 'smpit' || str_contains($cat, 'smp');
+                            if ($userUnit === 'sdit') return $u === 'sdit' || str_contains($cat, 'sd');
+                            if ($userUnit === 'tkit') return $u === 'tkit' || str_contains($cat, 'tk');
+                            if ($userUnit === 'smait') return $u === 'smait' || str_contains($cat, 'sma');
+                            return $u === $userUnit;
+                        }));
+                        if (isset($unitItems[$idx])) {
+                            $tSlug = $unitItems[$idx]['slug'] ?? null;
+                            $tTitle = $unitItems[$idx]['title'] ?? null;
+                            foreach ($masterData as $mI => $mItem) {
+                                if (($tSlug && ($mItem['slug'] ?? '') === $tSlug) || ($tTitle && ($mItem['title'] ?? '') === $tTitle)) {
+                                    $targetIndex = $mI;
+                                    break;
+                                }
+                            }
+                        }
+                    } else {
+                        $targetIndex = $idx;
                     }
                 }
 
-                array_splice($masterData, $targetIndex, 1);
-                SiteSetting::set('cms_news_data', json_encode(array_values($masterData)));
-                return redirect()->route('admin.cms.content', ['tab' => 'news', 'unit_filter' => $userUnit ?? $request->input('unit_filter', 'all')])->with('success', 'Berita berhasil dihapus!');
+                if ($targetIndex >= 0 && isset($masterData[$targetIndex])) {
+                    if ($userUnit) {
+                        $item = $masterData[$targetIndex];
+                        $u = strtolower($item['unit'] ?? '');
+                        $cat = strtolower($item['category'] ?? '');
+                        $isAllowed = ($u === $userUnit) || ($userUnit === 'smpit' && str_contains($cat, 'smp')) || ($userUnit === 'sdit' && str_contains($cat, 'sd')) || ($userUnit === 'tkit' && str_contains($cat, 'tk')) || ($userUnit === 'smait' && str_contains($cat, 'sma'));
+                        if (!$isAllowed) {
+                            return redirect()->back()->with('error', 'Anda tidak memiliki izin menghapus konten unit lain.');
+                        }
+                    }
+
+                    array_splice($masterData, $targetIndex, 1);
+                    SiteSetting::set($settingKey, json_encode(array_values($masterData), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                    return redirect()->route('admin.cms.content', ['tab' => 'news', 'unit_filter' => $userUnit ?? $request->input('unit_filter', 'all')])->with('success', 'Konten berita/artikel berhasil dihapus!');
+                }
             }
 
-            return redirect()->back()->with('error', 'Berita tidak ditemukan.');
+            return redirect()->back()->with('error', 'Konten berita/artikel tidak ditemukan.');
         }
 
         $currentData = [];
@@ -2390,6 +2422,7 @@ class CmsController extends Controller
         // Determine if article or news based on category
         $isArticle = \Illuminate\Support\Str::contains(strtolower($category), ['artikel', 'edukasi', 'opini', 'tips', 'kajian']);
         $targetSettingKey = $isArticle ? 'cms_article_data' : 'cms_news_data';
+        $otherSettingKey = $isArticle ? 'cms_news_data' : 'cms_article_data';
 
         $currentJson = SiteSetting::get($targetSettingKey);
         $currentList = $currentJson ? (json_decode($currentJson, true) ?: []) : [];
@@ -2397,7 +2430,20 @@ class CmsController extends Controller
         if ($isNew) {
             array_unshift($currentList, $postItem);
         } else {
-            // Find and update item
+            // If category changed between Berita <-> Artikel, remove old entry from the other bucket
+            $otherJson = SiteSetting::get($otherSettingKey);
+            $otherList = $otherJson ? (json_decode($otherJson, true) ?: []) : [];
+            if (!empty($otherList) && (!empty($originalSlug) || !empty($originalTitle))) {
+                $filteredOther = array_values(array_filter($otherList, function ($item) use ($originalSlug, $originalTitle) {
+                    if (!empty($originalSlug) && ($item['slug'] ?? '') === $originalSlug) return false;
+                    if (!empty($originalTitle) && ($item['title'] ?? '') === $originalTitle) return false;
+                    return true;
+                }));
+                if (count($filteredOther) !== count($otherList)) {
+                    SiteSetting::set($otherSettingKey, json_encode($filteredOther, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                }
+            }
+
             $updatedIndex = -1;
             if (!empty($originalSlug)) {
                 foreach ($currentList as $i => $item) {
@@ -2429,7 +2475,99 @@ class CmsController extends Controller
         SiteSetting::set($targetSettingKey, json_encode(array_values($currentList), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
         return redirect()->route('admin.cms.content', ['tab' => 'news', 'unit_filter' => $userUnit ?? 'all'])
-            ->with('success', "✓ Berita/Artikel '{$title}' berhasil disimpan!");
+            ->with('success', "Konten '{$title}' berhasil disimpan!");
+    }
+
+    /**
+     * Rich Editor Media Upload Endpoint (Foto, Video, Audio, Dokumen Lampiran)
+     */
+    public function uploadMedia(Request $request)
+    {
+        $allFiles = [];
+        foreach ($request->allFiles() as $fItem) {
+            if (is_array($fItem)) {
+                foreach ($fItem as $subFile) {
+                    $allFiles[] = $subFile;
+                }
+            } else {
+                $allFiles[] = $fItem;
+            }
+        }
+
+        if (empty($allFiles)) {
+            return response()->json(['errorMessage' => 'Tidak ada file media yang dipilih untuk diunggah.'], 422);
+        }
+
+        $imageExts = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+        $videoExts = ['mp4', 'webm', 'ogg', 'mov', 'm4v'];
+        $audioExts = ['mp3', 'wav', 'ogg', 'm4a', 'aac'];
+        $docExts   = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip'];
+
+        $results = [];
+        foreach ($allFiles as $file) {
+            if (!$file || !$file->isValid()) {
+                return response()->json(['errorMessage' => 'Berkas tidak valid atau gagal terbaca oleh server.'], 422);
+            }
+
+            $ext = strtolower($file->getClientOriginalExtension() ?: ($file->guessExtension() ?: ''));
+            $origName = $file->getClientOriginalName() ?: ('media_' . time() . '.' . $ext);
+            $sizeBytes = (int) $file->getSize();
+            $prefix = 'media_' . date('Ymd_His') . '_' . \Illuminate\Support\Str::random(6);
+
+            $savedRel = null;
+            $mediaType = 'file';
+
+            if (in_array($ext, $imageExts, true)) {
+                if ($sizeBytes > 12 * 1024 * 1024) {
+                    return response()->json(['errorMessage' => 'Ukuran foto maksimal 12 MB.'], 422);
+                }
+                $mediaType = 'image';
+                try {
+                    $savedRel = \App\Services\ImageOptimizer::compress($file, 'uploads/cms/media', $prefix);
+                } catch (\Throwable $e) {
+                    $savedRel = null;
+                }
+                if (!$savedRel) {
+                    $savedRel = $this->moveSafeUploadedFile($file, 'uploads/cms/media', $prefix, $imageExts);
+                }
+            } elseif (in_array($ext, $videoExts, true)) {
+                if ($sizeBytes > 55 * 1024 * 1024) {
+                    return response()->json(['errorMessage' => 'Ukuran file video maksimal 50 MB.'], 422);
+                }
+                $mediaType = 'video';
+                $savedRel = $this->moveSafeUploadedFile($file, 'uploads/cms/media', $prefix, $videoExts);
+            } elseif (in_array($ext, $audioExts, true)) {
+                if ($sizeBytes > 25 * 1024 * 1024) {
+                    return response()->json(['errorMessage' => 'Ukuran file audio maksimal 25 MB.'], 422);
+                }
+                $mediaType = 'audio';
+                $savedRel = $this->moveSafeUploadedFile($file, 'uploads/cms/media', $prefix, $audioExts);
+            } elseif (in_array($ext, $docExts, true)) {
+                if ($sizeBytes > 25 * 1024 * 1024) {
+                    return response()->json(['errorMessage' => 'Ukuran file dokumen maksimal 25 MB.'], 422);
+                }
+                $mediaType = 'document';
+                $savedRel = $this->moveSafeUploadedFile($file, 'uploads/cms/docs', $prefix, $docExts);
+            } else {
+                return response()->json([
+                    'errorMessage' => "Format berkas .{$ext} tidak diizinkan. Gunakan JPG/PNG/WebP/GIF, MP4/WebM, MP3/WAV/M4A, atau PDF/DOCX/PPTX/XLSX/ZIP."
+                ], 422);
+            }
+
+            if (!$savedRel) {
+                return response()->json(['errorMessage' => 'Gagal menyimpan file ke server.'], 500);
+            }
+
+            $results[] = [
+                'url' => $savedRel,
+                'full_url' => asset(ltrim($savedRel, '/')),
+                'name' => $origName,
+                'size' => $sizeBytes,
+                'media_type' => $mediaType,
+            ];
+        }
+
+        return response()->json(['result' => $results]);
     }
 
     public function updateFoundationProfile(Request $request)

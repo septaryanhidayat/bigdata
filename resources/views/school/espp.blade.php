@@ -202,15 +202,19 @@
             </div>
         </form>
 
-        @if(request()->has('nisn'))
+        @if(!empty($rateLimited))
+            <div class="p-6 rounded-3xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-bold text-center space-y-1">
+                <p>Terlalu banyak percobaan pencarian. Silakan tunggu 1 menit sebelum mencoba kembali.</p>
+            </div>
+        @elseif(request()->has('nisn'))
             @if($student)
             <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div class="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-800">
                     <div>
-                        <h3 class="font-black text-base text-slate-900 dark:text-white">{{ $student->name }}</h3>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 font-bold">NISN: {{ $student->nisn }} • Unit: {{ $student->school->code ?? 'SIT Robbani' }}</span>
+                        <h3 class="font-black text-base text-slate-900 dark:text-white">{{ $student->full_name ?? $student->name }}</h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-bold">NISN: {{ $student->nisn ?? $student->nis }} • Unit: {{ $student->school->code ?? 'SIT Robbani' }}</span>
                     </div>
-                    <span class="px-3 py-1 bg-emerald-700 text-white font-black text-xs rounded-full">SISWA AKTIF</span>
+                    <span class="px-3 py-1 bg-emerald-700 text-white font-black text-xs rounded-full">{{ strtoupper($student->status ?? 'AKTIF') }}</span>
                 </div>
 
                 <div class="space-y-3">
@@ -218,13 +222,18 @@
                     @if($bills->count() > 0)
                         <div class="space-y-2">
                             @foreach($bills as $bill)
+                            @php
+                                $statusUpper = strtoupper($bill->status ?? 'UNPAID');
+                                $isPaid = in_array($statusUpper, ['PAID', 'LUNAS'], true);
+                                $isPartial = $statusUpper === 'PARTIAL';
+                            @endphp
                             <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
                                 <div>
-                                    <span class="block text-xs font-bold text-slate-900 dark:text-white">{{ $bill->month }} {{ $bill->year }}</span>
-                                    <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Rp {{ number_format($bill->amount, 0, ',', '.') }}</span>
+                                    <span class="block text-xs font-bold text-slate-900 dark:text-white">{{ $bill->month_period ?? trim(($bill->month ?? '') . ' ' . ($bill->year ?? '')) }}</span>
+                                    <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Rp {{ number_format((float) $bill->amount, 0, ',', '.') }}</span>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase {{ $bill->status == 'lunas' ? 'bg-emerald-700 text-white' : 'bg-red-500 text-white' }}">
-                                    {{ $bill->status }}
+                                <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase {{ $isPaid ? 'bg-emerald-700 text-white' : ($isPartial ? 'bg-amber-500 text-white' : 'bg-red-500 text-white') }}">
+                                    {{ $isPaid ? 'LUNAS' : ($isPartial ? 'DICICIL' : 'BELUM LUNAS') }}
                                 </span>
                             </div>
                             @endforeach

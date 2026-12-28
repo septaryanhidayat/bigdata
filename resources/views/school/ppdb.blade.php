@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulir Pendaftaran SPMB Online T.A 2026/2027 | SIT Robbani Ogan Ilir</title>
     
     <!-- Favicon & Touch Icons -->
@@ -95,6 +95,7 @@
             $data = session('spmb_success_data'); 
             $regId = $data['registration_id'] ?? null;
             $regNumber = $data['registration_number'] ?? '';
+            $spmbToken = $data['spmb_token'] ?? ($regId && $regNumber ? \App\Http\Controllers\SchoolWebsiteController::generateSpmbAccessToken((int)$regId, (string)$regNumber) : '');
             $studentName = $data['student_name'] ?? '';
             $targetLevel = $data['target_level'] ?? '';
             $parentPhone = $data['parent_phone'] ?? '';
@@ -186,11 +187,11 @@
 
                 <!-- Primary Action Buttons Row (Single Line Concise Buttons) -->
                 <div class="pt-4 border-t border-emerald-700/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-                    <a href="{{ route('school.spmb.download-pdf', $regId) }}" target="_blank" class="py-3 px-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs text-center flex items-center justify-center gap-1.5 shadow-lg hover:shadow-amber-500/25 transition-all whitespace-nowrap">
+                    <a href="{{ route(request()->routeIs('subdomain.spmb*') ? 'subdomain.spmb.download-pdf' : 'school.spmb.download-pdf', ['id' => $regId, 'token' => $spmbToken]) }}" target="_blank" class="py-3 px-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs text-center flex items-center justify-center gap-1.5 shadow-lg hover:shadow-amber-500/25 transition-all whitespace-nowrap">
                         <span>🖨️</span>
                         <span>Unduh PDF</span>
                     </a>
-                    <a href="{{ request()->routeIs('subdomain.spmb*') ? route('subdomain.spmb.form', ['edit' => $regId]) : route('school.spmb.form', ['edit' => $regId]) }}" class="py-3 px-3 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-black text-xs text-center flex items-center justify-center gap-1.5 transition-all shadow-md whitespace-nowrap">
+                    <a href="{{ request()->routeIs('subdomain.spmb*') ? route('subdomain.spmb.form', ['edit' => $regId, 'token' => $spmbToken]) : route('school.spmb.form', ['edit' => $regId, 'token' => $spmbToken]) }}" class="py-3 px-3 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-black text-xs text-center flex items-center justify-center gap-1.5 transition-all shadow-md whitespace-nowrap">
                         <span>✏️</span>
                         <span>Ubah Data</span>
                     </a>
@@ -216,10 +217,10 @@
                         <p class="text-xs text-slate-500">Berikut rincian data formulir resmi yang telah tersimpan dalam database:</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <a href="{{ request()->routeIs('subdomain.spmb*') ? route('subdomain.spmb.form', ['edit' => $regId]) : route('school.spmb.form', ['edit' => $regId]) }}" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition-colors flex items-center gap-1.5">
+                        <a href="{{ request()->routeIs('subdomain.spmb*') ? route('subdomain.spmb.form', ['edit' => $regId, 'token' => $spmbToken]) : route('school.spmb.form', ['edit' => $regId, 'token' => $spmbToken]) }}" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition-colors flex items-center gap-1.5">
                             <span>✏️ Perbaiki Data</span>
                         </a>
-                        <a href="{{ route('school.spmb.download-pdf', $regId) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors flex items-center gap-1.5">
+                        <a href="{{ route(request()->routeIs('subdomain.spmb*') ? 'subdomain.spmb.download-pdf' : 'school.spmb.download-pdf', ['id' => $regId, 'token' => $spmbToken]) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors flex items-center gap-1.5">
                             <span>🖨️ Cetak PDF</span>
                         </a>
                     </div>
@@ -732,6 +733,7 @@
             @csrf
             @if(!empty($editRegistration))
                 <input type="hidden" name="registration_id" value="{{ $editRegistration->id }}">
+                <input type="hidden" name="spmb_token" value="{{ \App\Http\Controllers\SchoolWebsiteController::generateSpmbAccessToken((int)$editRegistration->id, (string)$editRegistration->registration_number) }}">
             @endif
 
             <!-- ========================================================================= -->

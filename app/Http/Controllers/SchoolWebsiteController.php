@@ -1002,18 +1002,28 @@ class SchoolWebsiteController extends Controller
         $settings = $this->getSettings();
         $newsList = $this->getNewsData();
         $news = collect($newsList)->firstWhere('slug', $slug);
-        
+
         if (!$news) {
             $news = collect($newsList)->first(function($item) use ($slug) {
-                return \Illuminate\Support\Str::slug($item['title']) === $slug;
-            }) ?? $newsList[0];
+                return \Illuminate\Support\Str::slug($item['title'] ?? '') === $slug;
+            });
+        }
+
+        if (!$news) {
+            $articleList = $this->getArticleData();
+            $news = collect($articleList)->firstWhere('slug', $slug)
+                ?? collect($articleList)->first(fn($item) => \Illuminate\Support\Str::slug($item['title'] ?? '') === $slug);
+        }
+
+        if (!$news) {
+            abort(404, 'Berita tidak ditemukan.');
         }
 
         $recentNews = collect($newsList)->where('slug', '!=', $news['slug'])->take(4);
         $announcementList = $this->getAnnouncementData();
         $agendaList = $this->getAgendaData();
         $headerMenus = $this->getHeaderMenus();
-        
+
         return view('school.berita.show', compact('settings', 'news', 'recentNews', 'announcementList', 'agendaList', 'headerMenus'));
     }
 
@@ -1175,12 +1185,13 @@ class SchoolWebsiteController extends Controller
         return redirect()->route('school.berita', [], 301);
     }
 
-    public function artikelIndex()
+    public function artikelIndex(Request $request)
     {
         $settings = $this->getSettings();
         $headerMenus = $this->getHeaderMenus();
         $articleList = $this->getArticleData();
-        return view('school.artikel.index', compact('settings', 'headerMenus', 'articleList'));
+        $activeCategory = strtolower($request->query('category') ?? $request->query('unit') ?? 'all');
+        return view('school.artikel.index', compact('settings', 'headerMenus', 'articleList', 'activeCategory'));
     }
 
     public function artikelShow($slug)
@@ -1188,7 +1199,19 @@ class SchoolWebsiteController extends Controller
         $settings = $this->getSettings();
         $headerMenus = $this->getHeaderMenus();
         $articleList = $this->getArticleData();
-        $article = collect($articleList)->firstWhere('slug', $slug) ?? $articleList[0];
+        $article = collect($articleList)->firstWhere('slug', $slug)
+            ?? collect($articleList)->first(fn($item) => \Illuminate\Support\Str::slug($item['title'] ?? '') === $slug);
+
+        if (!$article) {
+            $newsList = $this->getNewsData();
+            $article = collect($newsList)->firstWhere('slug', $slug)
+                ?? collect($newsList)->first(fn($item) => \Illuminate\Support\Str::slug($item['title'] ?? '') === $slug);
+        }
+
+        if (!$article) {
+            abort(404, 'Artikel tidak ditemukan.');
+        }
+
         $recentArticles = collect($articleList)->where('slug', '!=', $article['slug'])->take(2);
 
         return view('school.artikel.show', compact('settings', 'headerMenus', 'article', 'recentArticles'));
@@ -1344,6 +1367,31 @@ class SchoolWebsiteController extends Controller
         return view('school.spmb_landing', compact('settings', 'spmb', 'schools'));
     }
 
+    public static function generateSpmbAccessToken(int $id, string $regNumber): string
+    {
+        return hash_hmac('sha256', $id . '|' . $regNumber, (string) config('app.key'));
+    }
+
+    protected function authorizeSpmbAccess(\App\Models\PpdbRegistration $reg, Request $request): bool
+    {
+        if (auth()->check()) {
+            return true;
+        }
+        $authorizedIds = (array) session('authorized_spmb_ids', []);
+        if (in_array((int) $reg->id, array_map('intval', $authorizedIds), true)) {
+            return true;
+        }
+        $providedToken = (string) ($request->query('token') ?: $request->input('spmb_token', ''));
+        if (!empty($providedToken) && hash_equals(self::generateSpmbAccessToken((int) $reg->id, (string) $reg->registration_number), $providedToken)) {
+            return true;
+        }
+        $providedReg = trim((string) ($request->query('reg') ?: ''));
+        if (!empty($providedReg) && hash_equals((string) $reg->registration_number, $providedReg)) {
+            return true;
+        }
+        return false;
+    }
+
     public function ppdbForm(Request $request)
     {
         if ($request->has('new') || $request->has('fresh')) {
@@ -1355,6 +1403,9 @@ class SchoolWebsiteController extends Controller
             $regId = $request->query('edit');
             $reg = \App\Models\PpdbRegistration::find($regId);
             if ($reg) {
+                if (!$this->authorizeSpmbAccess($reg, $request)) {
+                    return redirect()->route('school.spmb')->with('error', 'Akses edit ditolak: Silakan verifikasi melalui Cek Status SPMB dengan Nomor Registrasi atau WhatsApp Anda.');
+                }
                 if ($reg->status === 'PENDING') {
                     $editRegistration = $reg;
                     session()->forget('spmb_success_data');
@@ -1826,26 +1877,45 @@ class SchoolWebsiteController extends Controller
 
     public function checkSpmbStatus(Request $request)
     {
-        $q = trim($request->input('q', $request->input('reg', '')));
-        if (empty($q)) {
+        $rateKey = 'spmb-status:' . $request->ip();
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($rateKey, 20)) {
             if ($request->ajax() || $request->wantsJson()) {
-                return response()->json(['found' => false, 'message' => 'Masukkan nomor registrasi atau nomor WhatsApp.']);
+                return response()->json(['found' => false, 'message' => 'Terlalu banyak permintaan pengecekan status. Silakan tunggu 1 menit.'], 429);
             }
-            return redirect()->route('school.spmb')->with('error', 'Silakan masukkan nomor registrasi SPMB Anda.');
+            return redirect()->route('school.spmb')->with('error', 'Terlalu banyak permintaan pengecekan status. Silakan tunggu 1 menit.');
+        }
+        \Illuminate\Support\Facades\RateLimiter::hit($rateKey, 60);
+
+        $q = trim($request->input('q', $request->input('reg', '')));
+        if (empty($q) || mb_strlen($q) < 8) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json(['found' => false, 'message' => 'Masukkan nomor registrasi lengkap atau nomor WhatsApp yang valid (minimal 8 karakter).']);
+            }
+            return redirect()->route('school.spmb')->with('error', 'Masukkan nomor registrasi atau nomor WhatsApp yang valid.');
         }
 
         $cleanDigits = preg_replace('/[^0-9]/', '', $q);
+        $localDigits = str_starts_with($cleanDigits, '62') ? '0' . substr($cleanDigits, 2) : $cleanDigits;
 
-        $query = \App\Models\PpdbRegistration::where(function($builder) use ($q, $cleanDigits) {
+        $query = \App\Models\PpdbRegistration::where(function($builder) use ($q, $cleanDigits, $localDigits) {
             $builder->where('registration_number', $q)
-                ->orWhere('registration_number', 'LIKE', "%{$q}%")
                 ->orWhere('phone_number', $q);
-            if (!empty($cleanDigits) && strlen($cleanDigits) >= 5) {
-                $builder->orWhere('phone_number', 'LIKE', "%{$cleanDigits}%");
+            if (!empty($cleanDigits) && strlen($cleanDigits) >= 8) {
+                $builder->orWhere('phone_number', $cleanDigits)
+                    ->orWhere('phone_number', $localDigits)
+                    ->orWhere('phone_number', '+62' . ltrim($localDigits, '0'));
             }
         });
 
         $registration = $query->latest()->first();
+
+        if ($registration) {
+            $authorized = (array) session('authorized_spmb_ids', []);
+            if (!in_array((int) $registration->id, $authorized, true)) {
+                $authorized[] = (int) $registration->id;
+                session(['authorized_spmb_ids' => $authorized]);
+            }
+        }
 
         if ($request->ajax() || $request->wantsJson()) {
             if (!$registration) {
@@ -1853,6 +1923,9 @@ class SchoolWebsiteController extends Controller
             }
 
             $unitWa = self::getUnitWaNumber($registration->target_level);
+            $accessToken = self::generateSpmbAccessToken((int) $registration->id, (string) $registration->registration_number);
+            $isSubdomainHost = str_starts_with($request->getHost(), 'spmb.') || str_starts_with($request->getHost(), 'ppdb.');
+            $pdfRouteName = $isSubdomainHost ? 'subdomain.spmb.download-pdf' : 'school.spmb.download-pdf';
 
             return response()->json([
                 'found' => true,
@@ -1869,7 +1942,7 @@ class SchoolWebsiteController extends Controller
                     'fee_paid' => $registration->fee_paid,
                     'registration_fee' => $registration->registration_fee,
                     'created_at' => $registration->created_at ? $registration->created_at->translatedFormat('d F Y H:i') : '-',
-                    'pdf_url' => route('school.spmb.download-pdf', $registration->id),
+                    'pdf_url' => route($pdfRouteName, ['id' => $registration->id, 'token' => $accessToken]),
                 ]
             ]);
         }
@@ -1888,6 +1961,9 @@ class SchoolWebsiteController extends Controller
         if ($request->filled('registration_id')) {
             $existingReg = \App\Models\PpdbRegistration::find($request->registration_id);
             if ($existingReg) {
+                if (!$this->authorizeSpmbAccess($existingReg, $request)) {
+                    abort(403, 'Akses ditolak: Anda tidak berwenang mengubah data registrasi ini.');
+                }
                 if ($existingReg->status !== 'PENDING') {
                     return redirect()->back()->with('error', 'Data pendaftaran nomor ' . $existingReg->registration_number . ' sudah diverifikasi panitia dan tidak dapat diubah lagi.');
                 }
@@ -2297,6 +2373,13 @@ class SchoolWebsiteController extends Controller
             } catch(\Throwable $e) {}
         }
 
+        $authorized = (array) session('authorized_spmb_ids', []);
+        if (!in_array((int) $reg->id, $authorized, true)) {
+            $authorized[] = (int) $reg->id;
+            session(['authorized_spmb_ids' => $authorized]);
+        }
+        $spmbToken = self::generateSpmbAccessToken((int) $reg->id, (string) $reg->registration_number);
+
         $redirectUrl = route('school.spmb.form');
         if (request()->routeIs('subdomain.spmb*') || request()->getHost() === 'spmb.sitrobbani.sch.id' || request()->getHost() === 'ppdb.sitrobbani.sch.id') {
             $redirectUrl = route('subdomain.spmb.form');
@@ -2304,6 +2387,7 @@ class SchoolWebsiteController extends Controller
 
         return redirect()->to($redirectUrl)->with('spmb_success_data', [
             'registration_id' => $reg->id,
+            'spmb_token' => $spmbToken,
             'registration_number' => $noRegistrasi,
             'student_name' => $reg->full_name,
             'target_level' => $schoolCode,
@@ -2324,9 +2408,8 @@ class SchoolWebsiteController extends Controller
 
         if (is_numeric($id)) {
             $registration = \App\Models\PpdbRegistration::findOrFail($id);
-            $requestReg = request('reg');
-            if (!auth()->check() && $requestReg && $requestReg !== $registration->registration_number) {
-                abort(403, 'Akses tidak sah: Nomor registrasi verifikasi tidak sesuai.');
+            if (!$this->authorizeSpmbAccess($registration, request())) {
+                abort(403, 'Akses tidak sah: Silakan buka berkas PDF melalui hasil Cek Status SPMB atau sertakan token verifikasi.');
             }
         } else {
             $registration = \App\Models\PpdbRegistration::where('registration_number', $id)->firstOrFail();
@@ -2348,15 +2431,30 @@ class SchoolWebsiteController extends Controller
         $settings = $this->getSettings();
         $student = null;
         $bills = collect();
+        $rateLimited = false;
 
-        if ($request->has('nisn') && !empty($request->nisn)) {
-            $student = Student::where('nisn', $request->nisn)->orWhere('nis', $request->nisn)->first();
-            if ($student) {
-                $bills = \App\Models\SppBill::where('student_id', $student->id)->orderBy('created_at', 'desc')->get();
+        if ($request->filled('nisn')) {
+            $rateKey = 'espp-check:' . $request->ip();
+            if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($rateKey, 20)) {
+                $rateLimited = true;
+            } else {
+                \Illuminate\Support\Facades\RateLimiter::hit($rateKey, 60);
+                $q = trim((string) $request->input('nisn'));
+                if (mb_strlen($q) >= 4) {
+                    $student = Student::with('school')
+                        ->where('nisn', $q)
+                        ->orWhere('nis', $q)
+                        ->first();
+                    if ($student) {
+                        $bills = \App\Models\SppBill::where('student_id', $student->id)
+                            ->orderBy('created_at', 'desc')
+                            ->get();
+                    }
+                }
             }
         }
 
-        return view('school.espp', compact('settings', 'student', 'bills'));
+        return view('school.espp', compact('settings', 'student', 'bills', 'rateLimited'));
     }
 
     public function getSettings()

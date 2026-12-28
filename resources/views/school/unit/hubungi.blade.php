@@ -11,9 +11,10 @@
         'gold' => '#f59e0b',
     ];
     $codeLower = strtolower($schoolCode ?? $info['code'] ?? 'smpit');
-    $schoolAddress = $school->address ?? $info['address'] ?? ($codeLower === 'smpit' ? 'Jl. Mayor Iskandar No. 12, Mangga Besar, Prabumulih, Sumatera Selatan' : 'Jl. Lintas Timur KM 35, Indralaya Mulya, Kec. Indralaya, Kab. Ogan Ilir, Sumatera Selatan');
-    $schoolPhone = $school->phone ?? $info['phone'] ?? '0812-7170-8899';
-    $cleanPhone = preg_replace('/[^0-9]/', '', $schoolPhone);
+    $schoolAddress = $school->address ?? $info['address'] ?? 'Jl. Sarjana / Padang Guci, Kel. Timbangan, Kec. Indralaya Utara, Kab. Ogan Ilir, Sumatera Selatan';
+    $schoolPhone = $school->phone ?? $info['phone'] ?? '0811-747-472';
+    $cleanDigits = preg_replace('/[^0-9]/', '', $schoolPhone);
+    $cleanPhone = str_starts_with($cleanDigits, '0') ? '62' . substr($cleanDigits, 1) : (str_starts_with($cleanDigits, '62') ? $cleanDigits : '62' . $cleanDigits);
     $schoolEmail = $school->email ?? $info['email'] ?? ($codeLower . '@sitrobbani.sch.id');
 @endphp
 

@@ -229,21 +229,21 @@
     </div>
     @endif
 
-    <!-- WordPress XML Auto-Importer Banner (High-Contrast Guaranteed) -->
+    <!-- XML Content Auto-Importer Banner -->
     <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #ffffff;" class="p-6 rounded-3xl border border-slate-800 shadow-xl space-y-5 font-sans" x-data="{ importMethod: 'upload' }">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1.5">
                 <div class="flex items-center gap-2">
                     <span class="px-3 py-1 rounded-full bg-blue-500/25 text-blue-300 font-black text-xs uppercase tracking-wider border border-blue-400/40 inline-block">
-                        🚀 AUTOMATED WORDPRESS MIGRATION TOOL
+                        AUTOMATED XML MIGRATION TOOL
                     </span>
                     <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[10px] border border-emerald-500/30">
-                        ⚡ Support File Besar (100MB+)
+                        Support File Besar (100MB+)
                     </span>
                 </div>
-                <h3 class="text-xl font-black text-white tracking-tight">Import Konten Berita &amp; Artikel dari WordPress (WXR XML)</h3>
+                <h3 class="text-xl font-black text-white tracking-tight">Import Konten Berita &amp; Artikel dari Berkas XML</h3>
                 <p class="text-xs text-slate-200 font-medium max-w-3xl leading-relaxed">
-                    Ekspor postingan website WordPress Anda ke berkas XML, lalu impor ke sini. Sistem akan otomatis memindahkan judul, artikel, berita, tanggal rilis, kategori, dan gambar ke CMS SmartEdu.
+                    Ekspor postingan arsip website lama Anda ke berkas WXR XML, lalu impor ke sini. Sistem akan otomatis memindahkan judul, artikel, berita, tanggal rilis, kategori, dan gambar ke CMS SmartEdu.
                 </p>
             </div>
             
@@ -285,15 +285,15 @@
         <!-- Forms Container -->
         <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700">
             <!-- Option 1: File Upload -->
-            <form x-show="importMethod === 'upload'" action="{{ route('admin.cms.import-wordpress') }}" method="POST" enctype="multipart/form-data" onsubmit="if(window.Swal){ Swal.fire({ title: 'Memproses Impor...', html: '<p class=\'text-xs text-slate-300\'>Sedang mengonversi dan memetakan postingan WordPress XML ke database...</p>', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } }); }" class="flex flex-col sm:flex-row items-center gap-3">
+            <form x-show="importMethod === 'upload'" action="{{ route('admin.cms.import-wordpress') }}" method="POST" enctype="multipart/form-data" onsubmit="if(window.Swal){ Swal.fire({ title: 'Memproses Impor...', html: '<p class=\'text-xs text-slate-300\'>Sedang mengonversi dan memetakan postingan XML ke database...</p>', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } }); }" class="flex flex-col sm:flex-row items-center gap-3">
                 @csrf
                 <div class="flex-1 w-full">
-                    <label class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Pilih Berkas XML WordPress (.xml / .txt) - Maks. 100MB:</label>
+                    <label class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Pilih Berkas Arsip XML (.xml / .txt) - Maks. 100MB:</label>
                     <input type="file" name="xml_file" accept=".xml,.txt" required class="w-full text-xs text-slate-200 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
                 </div>
                 <div class="sm:self-end w-full sm:w-auto">
                     <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
-                        <span>⚡ Mulai Import File</span>
+                        <span>Mulai Import File</span>
                     </button>
                 </div>
             </form>
@@ -302,12 +302,12 @@
             <form x-show="importMethod === 'path'" x-cloak action="{{ route('admin.cms.import-wordpress') }}" method="POST" onsubmit="if(window.Swal){ Swal.fire({ title: 'Memproses Impor...', html: '<p class=\'text-xs text-slate-300\'>Sedang membaca file server dan memproses konten...</p>', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } }); }" class="flex flex-col sm:flex-row items-center gap-3">
                 @csrf
                 <div class="flex-1 w-full">
-                    <label class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Path Berkas XML di Project / Server (Contoh: <code class="text-indigo-300">storage/app/wordpress.xml</code>):</label>
-                    <input type="text" name="server_file_path" required placeholder="Contoh: public/images/sitrobbani.WordPress.2026-08-16.xml" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-indigo-500">
+                    <label class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Path Berkas XML di Project / Server (Contoh: <code class="text-indigo-300">storage/app/arsip.xml</code>):</label>
+                    <input type="text" name="server_file_path" required placeholder="Contoh: public/images/arsip-konten.xml" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-indigo-500">
                 </div>
                 <div class="sm:self-end w-full sm:w-auto">
                     <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
-                        <span>⚡ Import dari Path</span>
+                        <span>Import dari Path</span>
                     </button>
                 </div>
             </form>
@@ -471,7 +471,7 @@
                             <span>🌐 Lihat Berita</span>
                         </a>
 
-                        <!-- EDIT Button (Navigates to dedicated WordPress-style rich editor page) -->
+                        <!-- EDIT Button (Navigates to rich editor page) -->
                         <a :href="'/admin/cms/post/edit?slug=' + encodeURIComponent(news.slug || '')" class="px-4 py-2 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white font-black text-xs rounded-xl border border-indigo-200 hover:border-indigo-600 transition-all flex items-center gap-1.5 shadow-xs">
                             <span>✏️ Edit Post</span>
                         </a>
