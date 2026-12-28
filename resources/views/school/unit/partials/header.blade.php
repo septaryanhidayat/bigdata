@@ -290,11 +290,11 @@
         <div class="p-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-cyan-500/20 border border-amber-400/30 text-center">
             <span class="text-[9px] font-black text-amber-400 uppercase tracking-widest block mb-0.5">TAGLINE RESMI SEKOLAH</span>
             <div class="flex items-center justify-center gap-1.5 text-[11px] font-black tracking-wide">
-                <span class="text-amber-300">⚡ MANDIRI</span>
+                <span class="text-cyan-300"><i class="fa-solid fa-laptop-code mr-0.5"></i> JAGO IT</span>
                 <span class="text-slate-500">•</span>
-                <span class="text-emerald-300">📖 PINTER NGAJI</span>
+                <span class="text-amber-300"><i class="fa-solid fa-star mr-0.5"></i> MANDIRI</span>
                 <span class="text-slate-500">•</span>
-                <span class="text-cyan-300">💻 JAGO IT!</span>
+                <span class="text-emerald-300"><i class="fa-solid fa-book-quran mr-0.5"></i> PINTER NGAJI</span>
             </div>
         </div>
 
@@ -367,7 +367,7 @@
                 <i class="fa-solid fa-handshake-angle w-6 text-amber-300"></i> Portal Layanan Terpadu
             </a>
             <a href="{{ url('/unit/' . $codeLower . '/hubungi') }}" class="block px-3.5 py-2 rounded-xl hover:bg-white/10 font-medium text-xs">
-                <i class="fa-solid fa-map-location-dot w-6 text-amber-400"></i> Kontak &amp; Lokasi Kampus
+                <i class="fa-solid fa-map-location-dot w-6 text-amber-400"></i> Kontak &amp; Lokasi Sekolah
             </a>
         </div>
         <div class="pt-3">

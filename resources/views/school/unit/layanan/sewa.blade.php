@@ -24,7 +24,7 @@
             <span>/</span>
             <span class="text-amber-300 font-semibold shrink-0">Sewa Sarana</span>
         </nav>
-        <h1 class="text-2xl sm:text-4xl font-black tracking-tight">Sewa Sarana &amp; Fasilitas Kampus</h1>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight">Sewa Sarana &amp; Fasilitas Sekolah</h1>
         <p class="text-xs sm:text-sm text-indigo-100 mt-1.5 sm:mt-2 font-light max-w-2xl">
             Pemanfaatan sarana prasarana terbaik milik {{ $info['name'] }} untuk kegiatan keumatan, seminar, olahraga, dan majelis taklim.
         </p>
@@ -206,7 +206,7 @@
                         <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
                     </a>
                     <a href="{{ url('/unit/' . $codeLower . '/fasilitas') }}" class="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-slate-800 text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-unit-primary dark:hover:text-cyan-400 transition">
-                        <span><i class="fa-solid fa-building-circle-check mr-2 text-unit-primary dark:text-cyan-400"></i> Daftar Fasilitas Kampus</span>
+                        <span><i class="fa-solid fa-building-circle-check mr-2 text-unit-primary dark:text-cyan-400"></i> Daftar Fasilitas Sekolah</span>
                         <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
                     </a>
                 </div>

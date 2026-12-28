@@ -1,6 +1,6 @@
 @extends('school.unit.layouts.master')
 
-@section('title', 'Fasilitas & Sarana Kampus - ' . ($info['name'] ?? 'Sekolah Islam Terpadu'))
+@section('title', 'Fasilitas & Sarana Sekolah - ' . ($info['name'] ?? 'Sekolah Islam Terpadu'))
 @section('meta_description', 'Fasilitas dan sarana prasarana penunjang pendidikan holistik di ' . ($info['name'] ?? 'Sekolah Islam Terpadu') . '. Lingkungan belajar modern, asri, islami, dan nyaman.')
 
 @php
@@ -25,7 +25,7 @@
             <span>/</span>
             <span class="text-amber-300 font-semibold shrink-0">Fasilitas &amp; Sarana</span>
         </nav>
-        <h1 class="text-2xl sm:text-4xl font-black tracking-tight">Fasilitas &amp; Sarana Kampus</h1>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight">Fasilitas &amp; Sarana Sekolah</h1>
         <p class="text-xs sm:text-sm text-indigo-100 mt-1.5 sm:mt-2 font-light max-w-2xl">
             Infrastruktur dan sarana prasarana modern, asri, dan islami yang disiapkan khusus untuk mendukung kenyamanan siswa {{ $info['name'] }}.
         </p>
@@ -122,7 +122,7 @@
                 @if($codeLower === 'smait')
                     Pembangunan sarana belajar modern, laboratorium digital, dan fasilitas pendukung pembelajaran SMA IT Robbani sedang dipersiapkan secara komprehensif.
                 @else
-                    Data fasilitas kampus unit {{ $info['name'] }} sedang diperbarui.
+                    Data fasilitas sekolah unit {{ $info['name'] }} sedang diperbarui.
                 @endif
             </p>
         </div>
@@ -148,7 +148,7 @@
                     {{-- FLOATING BADGE --}}
                     <div class="absolute top-3 left-3">
                         <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/90 backdrop-blur-md text-unit-primary shadow-md border border-white/30">
-                            {{ $info['code'] ?? 'SIT' }} Kampus
+                            {{ $info['code'] ?? 'SIT' }} Robbani
                         </span>
                     </div>
                 </div>

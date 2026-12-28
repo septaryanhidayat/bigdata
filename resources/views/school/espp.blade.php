@@ -61,6 +61,7 @@
     
     <!-- Google Fonts & Alpine.js -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <style>
@@ -155,7 +156,7 @@
                     <span class="text-xs transition-transform group-hover:translate-x-1 font-black">➔</span>
                 </a>
                 <a href="{{ route('school.berita') }}" class="group flex items-center justify-between px-4 py-3 rounded-2xl font-extrabold text-xs text-slate-800 dark:text-slate-100 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-700">
-                    <span class="flex items-center gap-2"><span>📰</span> <span>Berita Kampus</span></span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-newspaper text-emerald-600"></i> <span>Berita Sekolah</span></span>
                     <span class="text-xs transition-transform group-hover:translate-x-1 font-black">➔</span>
                 </a>
                 <a href="{{ route('school.artikel') }}" class="group flex items-center justify-between px-4 py-3 rounded-2xl font-extrabold text-xs text-slate-800 dark:text-slate-100 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-700">
@@ -163,7 +164,7 @@
                     <span class="text-xs transition-transform group-hover:translate-x-1 font-black">➔</span>
                 </a>
                 <a href="{{ route('school.fasilitas') }}" class="group flex items-center justify-between px-4 py-3 rounded-2xl font-extrabold text-xs text-slate-800 dark:text-slate-100 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-emerald-700">
-                    <span class="flex items-center gap-2"><span>🏢</span> <span>Fasilitas Kampus</span></span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-building text-emerald-600"></i> <span>Fasilitas Sekolah</span></span>
                     <span class="text-xs transition-transform group-hover:translate-x-1 font-black">➔</span>
                 </a>
                 <a href="{{ route('school.espp') }}" class="group flex items-center justify-between px-4 py-3 rounded-2xl font-extrabold text-xs bg-emerald-700 text-white shadow-md">

@@ -65,11 +65,11 @@
                     </div>
                     <!-- Tagline Resmi Sekolah (Rounded-XL Agar Tidak Terpotong Saat Wrap) -->
                     <div class="mt-2.5 inline-flex flex-wrap items-center justify-center md:justify-start gap-1.5 sm:gap-2 px-3.5 py-2 rounded-xl bg-slate-900/95 border border-amber-400/40 text-[10px] font-extrabold uppercase tracking-wider shadow-sm mx-auto md:mx-0">
-                        <span class="text-amber-400 flex items-center gap-1"><i class="fa-solid fa-bolt text-[9px]"></i> MANDIRI</span>
+                        <span class="text-cyan-400 flex items-center gap-1"><i class="fa-solid fa-laptop-code text-[9px]"></i> JAGO IT</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-amber-400 flex items-center gap-1"><i class="fa-solid fa-star text-[9px]"></i> MANDIRI</span>
                         <span class="text-slate-600">•</span>
                         <span class="text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-book-quran text-[9px]"></i> PINTER NGAJI</span>
-                        <span class="text-slate-600">•</span>
-                        <span class="text-cyan-400 flex items-center gap-1"><i class="fa-solid fa-laptop text-[9px]"></i> JAGO IT!</span>
                     </div>
                 </div>
             </div>

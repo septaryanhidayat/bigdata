@@ -1,7 +1,7 @@
 @extends('school.unit.layouts.master')
 
 @section('title', 'Hubungi Kami & Layanan Informasi - ' . ($info['name'] ?? 'Sekolah Islam Terpadu'))
-@section('meta_description', 'Kontak resmi, alamat kampus, layanan WhatsApp hotline, dan lokasi peta ' . ($info['name'] ?? 'Sekolah Islam Terpadu') . '. Kami siap melayani informasi pendidikan ananda.')
+@section('meta_description', 'Kontak resmi, alamat sekolah, layanan WhatsApp hotline, dan lokasi peta ' . ($info['name'] ?? 'Sekolah Islam Terpadu') . '. Kami siap melayani informasi pendidikan ananda.')
 
 @php
     $uTheme = $info['theme'] ?? [
@@ -46,7 +46,7 @@
                 <div class="w-12 h-12 rounded-2xl bg-slate-50 text-unit-primary flex items-center justify-center text-xl mb-4 border border-indigo-100">
                     <i class="fa-solid fa-location-dot"></i>
                 </div>
-                <h4 class="text-xs font-black uppercase tracking-wider text-gray-400 mb-1">Alamat Kampus</h4>
+                <h4 class="text-xs font-black uppercase tracking-wider text-gray-400 mb-1">Alamat Sekolah</h4>
                 <p class="text-xs text-gray-800 font-medium leading-relaxed">
                     {{ $schoolAddress }}
                 </p>
@@ -213,7 +213,7 @@
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-xs font-black uppercase tracking-wider text-unit-primary flex items-center gap-2">
                         <i class="fa-solid fa-map-location-dot"></i>
-                        Peta Lokasi Kampus
+                        Peta Lokasi Sekolah
                     </h3>
                     <a href="https://maps.google.com/?q={{ urlencode($schoolAddress) }}" target="_blank" rel="noopener" class="text-[11px] font-bold text-unit-primary hover:underline">
                         Buka di Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>

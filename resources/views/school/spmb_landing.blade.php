@@ -18,12 +18,13 @@
     <meta property="og:title" content="SPMB Online 2026/2027 - Sekolah Islam Terpadu Robbani Ogan Ilir">
     <meta property="og:description" content="Penerimaan Murid Baru SIT Robbani Ogan Ilir T.A 2026/2027. Sekolah Berbasis Digital Pertama dengan Pendidikan Karakter di Ogan Ilir.">
     <meta property="og:image" content="{{ asset('images/logo robbani light.png') }}">
-    <meta name="theme-color" content="#047857">
+    <meta name="theme-color" content="#00843d">
 
     <!-- Fonts & Scripts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -32,9 +33,10 @@
         [x-cloak] { display: none !important; }
         
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: #f8fafc;
             color: #0f172a;
+            overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -74,70 +76,65 @@
             box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
         }
 
-        /* Hero Background with Islamic Pattern & Modern Depth */
+        /* Hero Background aligned with PPRU Islamic Green */
         .hero-bg {
-            background-color: #064e3b;
+            background-color: #053d1c;
             background-image: 
-                radial-gradient(rgba(16, 185, 129, 0.22) 1.5px, transparent 1.5px),
-                radial-gradient(rgba(245, 158, 11, 0.12) 1.5px, #033d2e 1.5px);
-            background-size: 32px 32px;
-            background-position: 0 0, 16px 16px;
+                radial-gradient(rgba(0, 132, 61, 0.35) 1.5px, transparent 1.5px),
+                radial-gradient(rgba(245, 158, 11, 0.14) 1.5px, #042f16 1.5px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
         }
     </style>
 </head>
 <body class="antialiased" x-data="spmbLandingApp()">
 
-    <!-- 1. TOP ANNOUNCEMENT BAR (DESKTOP ONLY, HAPUS DI HP AGAR TIDAK TERPOTONG) -->
-    <div class="hidden sm:block bg-emerald-950 text-emerald-200 text-xs py-1.5 sm:py-2 px-3 sm:px-4 border-b border-emerald-900/60">
-        <div class="max-w-6xl mx-auto flex items-center justify-between text-xs gap-2">
-            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink">
-                <span class="px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black bg-amber-400 text-slate-950 uppercase tracking-wide whitespace-nowrap shrink-0 inline-flex items-center leading-normal shadow-xs">
+    <!-- 1. TOP ANNOUNCEMENT BAR (SENADA #053d1c) -->
+    <div class="hidden sm:block bg-[#053d1c] text-emerald-100 text-xs py-2 px-4 border-b border-green-900/70">
+        <div class="max-w-7xl mx-auto flex items-center justify-between text-xs gap-3">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#f59e0b] text-slate-950 uppercase tracking-wide whitespace-nowrap shrink-0 inline-flex items-center leading-normal shadow-xs">
                     {{ $spmb['announcement_badge'] ?? 'Gelombang 1' }}
                 </span>
-                <span class="font-bold text-[11px] sm:text-xs text-white truncate">
+                <span class="font-semibold text-xs text-white">
                     {{ $spmb['announcement_date'] ?? '12 Sept – 31 Des 2026' }}
                 </span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <a href="{{ $spmb['wa_link'] ?? 'https://wa.me/62811747472' }}" target="_blank" class="text-[11px] sm:text-xs font-bold text-emerald-300 hover:text-white transition-colors flex items-center gap-1 whitespace-nowrap">
-                    <span>💬</span>
+                <a href="{{ $spmb['wa_link'] ?? 'https://wa.me/62811747472' }}" target="_blank" rel="noopener" class="text-xs font-semibold text-emerald-100 hover:text-[#fcd116] transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="fa-brands fa-whatsapp text-emerald-400"></i>
                     <span>WA Panitia: {{ $spmb['wa_number'] ?? '0811-747-472' }}</span>
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- 2. HEADER NAVIGASI (LOGO SAJA DI KIRI ATAS - UKURAN SLEEK & PROPORSIONAL) -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
-        <div class="max-w-6xl mx-auto px-3 sm:px-6">
-            <div class="flex items-center justify-between h-14 sm:h-16 gap-2">
-                <!-- Brand / Logo (Logo Saja Tanpa Teks) -->
+    <!-- 2. HEADER NAVIGASI (SENADA PPRU #00843d) -->
+    <header class="sticky top-0 z-40 bg-[#00843d] border-b border-emerald-600/50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-[72px] sm:h-20 gap-3">
+                <!-- Brand Logo -->
                 <a href="{{ url('/') }}" class="flex items-center shrink-0" title="Beranda SPMB SIT Robbani">
-                    <img src="{{ asset('images/logo robbani light.png') }}" alt="Logo SIT Robbani" class="h-7 sm:h-8.5 w-auto object-contain shrink-0" onerror="this.src='{{ asset('favicon.png') }}'">
+                    <img src="{{ asset('images/logo-robbani-official.png') }}" alt="Logo SIT Robbani" class="h-10 sm:h-11 w-auto object-contain shrink-0 drop-shadow-md" onerror="this.src='{{ asset('favicon.png') }}'">
                 </a>
 
                 <!-- Desktop Nav Links -->
-                <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-600">
-                    <a href="#daftar" class="hover:text-emerald-700 transition-colors">Pilihan Unit</a>
-                    <a href="#program" class="hover:text-emerald-700 transition-colors">Program</a>
-                    <a href="#syarat-biaya" class="hover:text-emerald-700 transition-colors">Syarat Berkas</a>
-                    <a href="#cek-status" class="hover:text-emerald-700 transition-colors">Cek Status</a>
+                <nav class="hidden md:flex items-center gap-1 text-[13px] font-bold text-white">
+                    <a href="#daftar" class="px-3.5 py-2 rounded-xl hover:bg-black/20 hover:text-[#fcd116] transition-colors whitespace-nowrap">Pilihan Unit</a>
+                    <a href="#program" class="px-3.5 py-2 rounded-xl hover:bg-black/20 hover:text-[#fcd116] transition-colors whitespace-nowrap">Program</a>
+                    <a href="#syarat-biaya" class="px-3.5 py-2 rounded-xl hover:bg-black/20 hover:text-[#fcd116] transition-colors whitespace-nowrap">Syarat &amp; Biaya</a>
+                    <a href="#cek-status" class="px-3.5 py-2 rounded-xl hover:bg-black/20 hover:text-[#fcd116] transition-colors whitespace-nowrap">Cek Status</a>
                 </nav>
 
-                <!-- Actions (Responsive: Never Wraps or Overlaps) -->
-                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <a href="https://sitrobbani.sch.id" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-700 hover:text-emerald-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all whitespace-nowrap shrink-0" title="Kunjungi Website Utama SIT Robbani">
-                        <span>🌐 Web Utama</span>
+                <!-- Actions -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="https://sitrobbani.sch.id" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all whitespace-nowrap" title="Website Utama SIT Robbani">
+                        <i class="fa-solid fa-globe text-amber-300 text-xs"></i>
+                        <span class="hidden sm:inline">Web Utama</span>
                     </a>
-                    <a href="https://sitrobbani.sch.id" class="sm:hidden px-2 py-1.5 text-[11px] font-extrabold text-slate-700 hover:text-emerald-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-all shrink-0 whitespace-nowrap flex items-center gap-1" title="Website Utama SIT Robbani">
-                        <span>🌐</span>
-                        <span class="text-[10px]">Web</span>
-                    </a>
-                    <a href="#cek-status" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all shrink-0 whitespace-nowrap">
-                        <span>Cek Status</span>
-                    </a>
-                    <a href="#daftar" class="px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-black text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-xs transition-all shrink-0 whitespace-nowrap">
-                        Daftar
+                    <a href="#daftar" class="px-4 py-2 text-xs font-black text-slate-950 bg-[#f59e0b] hover:bg-[#d97706] rounded-full shadow-md transition-all whitespace-nowrap inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-graduation-cap text-xs"></i>
+                        <span>Daftar</span>
                     </a>
                 </div>
             </div>
@@ -151,9 +148,9 @@
                 
                 <!-- Teks Hero -->
                 <div class="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start">
-                    <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-emerald-800/90 border border-emerald-600/60 text-emerald-200 text-[10px] sm:text-xs font-bold shadow-sm max-w-full text-center">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                        <span class="truncate sm:whitespace-normal">{{ $spmb['hero_badge'] ?? 'SPMB Online SIT Robbani T.A. 2026/2027' }}</span>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00843d]/90 border border-white/25 text-white text-[11px] sm:text-xs font-bold shadow-sm max-w-full text-center">
+                        <span class="w-2 h-2 rounded-full bg-[#fcd116] animate-pulse shrink-0"></span>
+                        <span class="leading-snug">{{ $spmb['hero_badge'] ?? 'SPMB Online SIT Robbani T.A. 2026/2027' }}</span>
                     </div>
 
                     <h1 class="text-xl sm:text-3xl lg:text-5xl font-black text-white leading-snug sm:leading-tight tracking-tight text-center lg:text-left max-w-2xl">
@@ -197,13 +194,13 @@
                                 onerror="this.src='{{ asset('images/spmb/robot-mascot-hero.png') }}'"
                             >
                             
-                            <!-- Tagline Resmi Sekolah Di Bawah Maskot (Menggantikan Robbi) -->
-                            <div class="absolute -bottom-3 sm:bottom-0 left-1/2 -translate-x-1/2 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full bg-slate-950/90 backdrop-blur-md border border-amber-400/80 text-[9px] sm:text-xs font-black uppercase tracking-wider shadow-2xl flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap max-w-[95%]">
-                                <span class="text-amber-400">⚡ MANDIRI</span>
+                            <!-- Tagline Resmi Sekolah: JAGO IT • MANDIRI • PINTER NGAJI -->
+                            <div class="mt-3 sm:mt-0 sm:absolute sm:bottom-0 sm:left-1/2 sm:-translate-x-1/2 px-3.5 sm:px-5 py-2 rounded-full bg-slate-950/95 backdrop-blur-md border border-amber-400/80 text-[10px] sm:text-xs font-black uppercase tracking-wider shadow-2xl flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-full">
+                                <span class="text-cyan-400 whitespace-nowrap"><i class="fa-solid fa-laptop-code mr-1"></i>JAGO IT</span>
                                 <span class="text-slate-500">•</span>
-                                <span class="text-emerald-400">📖 PINTER NGAJI</span>
+                                <span class="text-amber-400 whitespace-nowrap"><i class="fa-solid fa-star mr-1"></i>MANDIRI</span>
                                 <span class="text-slate-500">•</span>
-                                <span class="text-cyan-400">💻 JAGO IT!</span>
+                                <span class="text-emerald-400 whitespace-nowrap"><i class="fa-solid fa-book-quran mr-1"></i>PINTER NGAJI</span>
                             </div>
                         </div>
                     </div>
@@ -333,15 +330,15 @@
 
                     <!-- Sisi Kanan: Kartu Nominal Potongan (Grid Responsif Rapi Tanpa Teks Terpotong) -->
                     <div class="grid grid-cols-2 gap-2 sm:gap-3 w-full md:w-auto shrink-0">
-                        <div class="px-3.5 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xs text-center border border-white/90 flex flex-col justify-center min-w-[130px] sm:min-w-[145px]">
-                            <span class="text-[10px] font-black uppercase tracking-wide text-slate-500">SD, SMP & SMA</span>
-                            <div class="text-xs sm:text-sm font-black text-emerald-800 font-mono tracking-tight whitespace-nowrap mt-0.5">
+                        <div class="px-3 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xs text-center border border-white/90 flex flex-col justify-center min-w-0 sm:min-w-[140px]">
+                            <span class="text-[10px] font-black uppercase tracking-wide text-slate-500">SD, SMP &amp; SMA</span>
+                            <div class="text-xs sm:text-sm font-black text-emerald-800 font-mono tracking-tight mt-0.5 leading-tight">
                                 Potongan 1 Juta<span class="text-rose-600 font-black text-xs">*</span>
                             </div>
                         </div>
-                        <div class="px-3.5 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xs text-center border border-white/90 flex flex-col justify-center min-w-[130px] sm:min-w-[145px]">
-                            <span class="text-[10px] font-black uppercase tracking-wide text-slate-500">KB & TK</span>
-                            <div class="text-xs sm:text-sm font-black text-emerald-800 font-mono tracking-tight whitespace-nowrap mt-0.5">
+                        <div class="px-3 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xs text-center border border-white/90 flex flex-col justify-center min-w-0 sm:min-w-[140px]">
+                            <span class="text-[10px] font-black uppercase tracking-wide text-slate-500">KB &amp; TK</span>
+                            <div class="text-xs sm:text-sm font-black text-emerald-800 font-mono tracking-tight mt-0.5 leading-tight">
                                 Potongan 500 Rb<span class="text-rose-600 font-black text-xs">*</span>
                             </div>
                         </div>
@@ -571,8 +568,8 @@
 
                             <!-- Tombol Daftar Sekarang Sesuai Desain Referensi -->
                             <div class="pt-2">
-                                <a href="{{ url('/daftar?unit=' . ($unit['code'] ?? $uCode)) }}" class="w-full py-3.5 px-6 rounded-2xl bg-[#004532] hover:bg-[#065f46] text-white font-extrabold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group/btn">
-                                    <span class="text-base">👆</span>
+                                <a href="{{ url('/daftar?unit=' . ($unit['code'] ?? $uCode)) }}" class="w-full py-3.5 px-6 rounded-2xl bg-[#00843d] hover:bg-[#00632e] text-white font-extrabold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group/btn">
+                                    <i class="fa-solid fa-pen-to-square"></i>
                                     <span>Daftar Sekarang</span>
                                 </a>
                             </div>
@@ -876,7 +873,7 @@
     </section>
 
     <!-- 10. FOOTER (MODERN 4-COLUMN INSTITUTIONAL FOOTER - RATA TENGAH DI HP) -->
-    <footer class="bg-slate-950 text-slate-300 text-xs pt-14 sm:pt-16 pb-12 border-t border-slate-800/80">
+    <footer class="bg-[#0b131f] text-slate-300 text-xs pt-14 sm:pt-16 pb-12 border-t-4 border-[#f59e0b]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-12">
             <!-- 4 Columns Grid (Rata Tengah di HP, Rata Kiri di Desktop) -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 text-center md:text-left">
@@ -889,10 +886,13 @@
                     <p class="text-xs text-slate-400 leading-relaxed max-w-sm mx-auto md:mx-0">
                         Di bawah naungan <strong>Yayasan Generasi Robbani Sumatera Selatan</strong>. Menyelenggarakan pendidikan Islam terpadu yang unggul, berakhlak karimah, dan berwawasan global.
                     </p>
-                    <div class="pt-1 flex justify-center md:justify-start">
+            <div class="pt-1 flex justify-center md:justify-start">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-700/60 text-emerald-300 text-[11px] font-bold shadow-xs">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                            <span>Afiliasi JSIT Indonesia</span>
+                            <span class="text-cyan-400">Jago IT</span>
+                            <span class="text-slate-600">•</span>
+                            <span class="text-amber-400">Mandiri</span>
+                            <span class="text-slate-600">•</span>
+                            <span class="text-emerald-400">Pinter Ngaji</span>
                         </span>
                     </div>
                 </div>

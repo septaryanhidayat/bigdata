@@ -1,156 +1,93 @@
-<!DOCTYPE html>
-<html lang="id" 
-      class="scroll-smooth" 
-      x-data="{ 
-          darkMode: localStorage.getItem('theme_mode') === 'dark', 
-          mobileMenuOpen: false 
-      }" 
-      x-init="$watch('darkMode', val => { 
-          localStorage.setItem('theme_mode', val ? 'dark' : 'light'); 
-          if (val) { document.documentElement.classList.add('dark'); } 
-          else { document.documentElement.classList.remove('dark'); } 
-      })" 
-      :class="darkMode ? 'dark' : ''">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>
-        if (localStorage.getItem('theme_mode') === 'dark') {
-            document.documentElement.classList.add('dark');
-        } else if (localStorage.getItem('theme_mode') === 'light') {
-            document.documentElement.classList.remove('dark');
-        }
-    </script>
-    <title>Portal Artikel Keislaman &amp; Edukasi | {{ $settings['school_name'] }}</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        theme: {
-                            emerald: '#059669',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ["Inter", "sans-serif"],
-                        headline: ["Montserrat", "sans-serif"],
-                        body: ["Inter", "sans-serif"],
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <!-- Google Fonts & Alpine.js -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+@extends('school.layouts.master')
 
-    <style>
-        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s, color 0.3s; }
-        .font-headline { font-family: 'Montserrat', sans-serif; }
-        [x-cloak] { display: none !important; }
-    </style>
+@section('title', 'Artikel Edukasi & Keislaman | ' . ($settings['school_name'] ?? 'SIT Robbani Ogan Ilir'))
+@section('meta_description', 'Kumpulan artikel edukasi, fiqih ibadah, dan parenting Islami dari SIT Robbani Ogan Ilir.')
 
-    <!-- Smooth Scroll Reveal Animation Styles -->
-    <style>
-        .scroll-reveal, .reveal-fade-up, .reveal-scale-up, .reveal-slide-left, .reveal-slide-right {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform;
-        }
-        .reveal-scale-up { transform: scale(0.93); }
-        .reveal-slide-left { transform: translateX(-35px); }
-        .reveal-slide-right { transform: translateX(35px); }
+@section('content')
+<div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2">
+            <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
+            <span>/</span>
+            <span>Informasi</span>
+            <span>/</span>
+            <span class="text-amber-300 font-semibold">Artikel Edukasi</span>
+        </nav>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Artikel Fiqih, Ibadah &amp; Parenting</h1>
+        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl">
+            Literasi islami, panduan pendidikan karakter, dan wawasan parenting bagi keluarga besar SIT Robbani.
+        </p>
+    </div>
+</div>
 
-        .scroll-reveal.is-visible, .reveal-fade-up.is-visible, .reveal-scale-up.is-visible,
-        .reveal-slide-left.is-visible, .reveal-slide-right.is-visible, .revealed {
-            opacity: 1 !important;
-            transform: translateY(0) scale(1) translateX(0) !important;
-        }
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8"
+     x-data="{ activeCategory: '{{ $activeCategory ?? 'all' }}', searchQuery: '' }">
 
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
-        .delay-400 { transition-delay: 400ms; }
-        .delay-500 { transition-delay: 500ms; }
-    </style>
-</head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col justify-between">
-
-    @include('school.partials.header')
-
-    <!-- Main Content -->
-    <main class="py-8 sm:py-12 max-w-6xl mx-auto px-4 sm:px-6 space-y-8 flex-1">
-        <div class="text-center max-w-2xl mx-auto space-y-3">
-            <span class="px-3.5 py-1 rounded-full bg-emerald-100 dark:bg-slate-800 border border-emerald-300 dark:border-slate-700 text-emerald-800 dark:text-emerald-400 font-black text-xs uppercase shadow-xs">
-                LITERASI ROBBANI
-            </span>
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
-                Artikel Fiqih, Ibadah &amp; Parenting Islami
-            </h1>
-            <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm font-semibold">
-                Panduan fiqih ibadah sunnah dan pembentukan karakter generasi Rabbani.
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            @foreach($articleList as $article)
-            <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500 transition-all space-y-4 flex flex-col justify-between group">
-                <div class="space-y-3">
-                    <div class="h-48 rounded-2xl bg-slate-900 overflow-hidden">
-                        <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='/images/logo-robbani-official.png'; this.className='w-full h-full object-contain p-4 bg-white';">
-                    </div>
-                    <span class="px-2.5 py-1 rounded-md bg-emerald-700 text-white font-black text-[10px] uppercase inline-block shadow-xs">
-                        {{ $article['category'] ?? 'Artikel' }}
-                    </span>
-                    <span class="text-xs text-slate-400 font-bold block">📅 {{ $article['date'] }} • {{ $article['author'] }}</span>
-                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors leading-snug">{{ $article['title'] }}</h3>
-                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium line-clamp-3">{{ $article['excerpt'] }}</p>
-                </div>
-                <div class="pt-2">
-                    <a href="{{ route('school.artikel.show', $article['slug']) }}" class="inline-block px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition-colors">
-                        Baca Artikel Lengkap ➔
-                    </a>
-                </div>
-            </div>
+    <div class="bg-white dark:bg-[#111a2e] rounded-3xl p-4 sm:p-5 shadow-sm border border-gray-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+            @foreach([
+                ['key' => 'all', 'label' => 'Semua Artikel'],
+                ['key' => 'tkit', 'label' => 'KB/TKIT'],
+                ['key' => 'sdit', 'label' => 'SDIT'],
+                ['key' => 'smpit', 'label' => 'SMPIT'],
+                ['key' => 'smait', 'label' => 'SMAIT'],
+                ['key' => 'yayasan', 'label' => 'Umum / Yayasan'],
+            ] as $tab)
+                <button type="button" @click="activeCategory = '{{ $tab['key'] }}'"
+                        :class="activeCategory === '{{ $tab['key'] }}' ? 'bg-[#00843d] text-white border-[#00843d] shadow-sm' : 'bg-gray-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-gray-200 dark:border-slate-700 hover:border-[#00843d]'"
+                        class="px-4 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer">
+                    {{ $tab['label'] }}
+                </button>
             @endforeach
         </div>
-    </main>
+        <div class="relative w-full lg:w-72 shrink-0">
+            <input type="text" x-model="searchQuery" placeholder="Cari judul artikel..."
+                   class="w-full rounded-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 pl-9 pr-4 py-2 text-xs focus:ring-2 focus:ring-[#00843d] focus:border-[#00843d]">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-2.5 text-gray-400 text-xs"></i>
+        </div>
+    </div>
 
-    @include('school.partials.footer')
-
-    <!-- Robbani AI Assistant Chat Widget -->
-    @include('components.chat-ai-widget')
-
-
-    <!-- Universal Smooth Scroll Reveal IntersectionObserver -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px 0px -40px 0px',
-                threshold: 0.05
-            };
-
-            const revealObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        entry.target.classList.add('revealed');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-
-            const selectors = '.scroll-reveal, .reveal-fade-up, .reveal-scale-up, .reveal-slide-left, .reveal-slide-right';
-            document.querySelectorAll(selectors).forEach(el => revealObserver.observe(el));
-        });
-    </script>
-</body>
-</html>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        @foreach($articleList as $article)
+            @php
+                $u = strtolower($article['unit'] ?? 'yayasan');
+                $rawCat = strtolower($article['category'] ?? 'artikel');
+                $rawTitle = strtolower($article['title'] ?? '');
+            @endphp
+            <article x-show="(activeCategory === 'all' || activeCategory === '{{ $u }}' || {{ Js::from($rawCat) }}.includes(activeCategory)) && (!searchQuery || {{ Js::from($rawTitle) }}.includes(searchQuery.toLowerCase()))"
+                     class="bg-white dark:bg-[#111a2e] border border-gray-100 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:border-[#00843d]/50 transition-all flex flex-col justify-between group">
+                <div>
+                    <a href="{{ route('school.artikel.show', $article['slug']) }}" class="block h-48 bg-slate-900 overflow-hidden relative">
+                        <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}" loading="lazy"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.onerror=null; this.src='/images/logo-robbani-official.png'; this.className='w-full h-full object-contain p-4 bg-white';">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#00843d] text-white font-bold text-[10px] shadow-sm">
+                            {{ $article['category'] ?? 'Artikel' }}
+                        </span>
+                    </a>
+                    <div class="p-6 space-y-2.5">
+                        <div class="text-[11px] text-gray-400 flex items-center gap-2 flex-wrap">
+                            <span><i class="fa-regular fa-calendar text-[#00843d] mr-1"></i>{{ $article['date'] ?? '' }}</span>
+                            @if(!empty($article['author']))
+                                <span>• {{ $article['author'] }}</span>
+                            @endif
+                        </div>
+                        <h2 class="text-base font-extrabold text-gray-900 dark:text-white group-hover:text-[#00843d] dark:group-hover:text-emerald-400 transition leading-snug line-clamp-2">
+                            <a href="{{ route('school.artikel.show', $article['slug']) }}">{{ $article['title'] }}</a>
+                        </h2>
+                        <p class="text-xs text-gray-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                            {{ $article['excerpt'] ?? '' }}
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6 pt-3 border-t border-gray-100 dark:border-slate-800">
+                    <a href="{{ route('school.artikel.show', $article['slug']) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00843d] dark:text-emerald-400 hover:underline">
+                        <span>Baca Artikel Lengkap</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </article>
+        @endforeach
+    </div>
+</div>
+@endsection

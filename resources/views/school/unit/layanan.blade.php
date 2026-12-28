@@ -123,7 +123,7 @@
                     Sewa Sarana &amp; Fasilitas
                 </h3>
                 <p class="text-xs text-gray-600 leading-relaxed">
-                    Peminjaman dan penyewaan fasilitas kampus seperti Aula Serbaguna, Lapangan Olahraga, Laboratorium Komputer CBT, serta sarana pendukung kegiatan tabligh akbar dan perlombaan Islami.
+                    Peminjaman dan penyewaan fasilitas sekolah seperti Aula Serbaguna, Lapangan Olahraga, Laboratorium Komputer CBT, serta sarana pendukung kegiatan tabligh akbar dan perlombaan Islami.
                 </p>
             </div>
             <div class="pt-6 border-t border-gray-100 mt-6">

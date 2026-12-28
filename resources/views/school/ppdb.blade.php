@@ -17,20 +17,22 @@
     <meta property="og:title" content="Formulir SPMB Online 2026/2027 | SIT Robbani">
     <meta property="og:description" content="Sistem Penerimaan Murid Baru (SPMB) SIT Robbani Ogan Ilir Jenjang TPA, KB, TKIT, SDIT, SMPIT, dan SMAIT T.A 2026/2027.">
     <meta property="og:image" content="{{ asset('images/logo robbani light.png') }}">
-    <meta name="theme-color" content="#047857">
+    <meta name="theme-color" content="#00843d">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
 
     <style>
         [x-cloak] { display: none !important; }
         body { 
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
             background-color: #f8fafc; 
             color: #1e293b; 
+            overflow-x: hidden;
         }
         .form-card {
             background-color: #ffffff;
@@ -44,12 +46,12 @@
             transition: all 0.2s ease;
         }
         .form-input:focus {
-            border-color: #047857;
-            box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15);
+            border-color: #00843d;
+            box-shadow: 0 0 0 3px rgba(0, 132, 61, 0.15);
             outline: none;
         }
         .step-pill-active {
-            background-color: #047857 !important;
+            background-color: #00843d !important;
             color: #ffffff !important;
             font-weight: 800;
         }
@@ -64,21 +66,23 @@
 </head>
 <body class="antialiased min-h-screen pb-16 flex flex-col justify-between">
 
-    <!-- Header Navigation Bar -->
-    <header class="py-2.5 sm:py-3 px-3 sm:px-8 sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-            <!-- Brand Logo (Logo Saja Tanpa Teks) -->
+    <!-- Header Navigation Bar (Senada PPRU #00843d) -->
+    <header class="py-3 px-4 sm:px-8 sticky top-0 z-50 bg-[#00843d] border-b border-emerald-600/50 shadow-lg">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
             <a href="{{ url('/') }}" class="flex items-center shrink-0" title="Beranda SPMB SIT Robbani">
-                <img src="{{ asset('images/logo robbani light.png') }}" alt="Logo SIT Robbani" class="h-8 sm:h-10 w-auto object-contain">
+                <img src="{{ asset('images/logo-robbani-official.png') }}" alt="Logo SIT Robbani" class="h-9 sm:h-10 w-auto object-contain drop-shadow-md">
             </a>
 
             <!-- Right Controls -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <a href="https://sitrobbani.sch.id" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors whitespace-nowrap" title="Kunjungi Website Utama SIT Robbani">
-                    <span>🌐 Web Utama</span>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="https://sitrobbani.sch.id" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs transition-colors whitespace-nowrap" title="Kunjungi Website Utama SIT Robbani">
+                    <i class="fa-solid fa-globe text-amber-300 text-xs"></i>
+                    <span>Web Utama</span>
                 </a>
-                <a href="{{ url('/') }}" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs transition-colors flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-                    <span>← SPMB</span>
+                <a href="{{ route((request()->routeIs('subdomain.spmb*') || str_starts_with(request()->getHost(), 'spmb.') || str_starts_with(request()->getHost(), 'ppdb.')) ? 'subdomain.spmb' : 'school.spmb') }}" class="px-4 py-2 rounded-full bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 font-black text-xs transition-colors inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap shadow">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                    <span>SPMB</span>
                 </a>
             </div>
         </div>

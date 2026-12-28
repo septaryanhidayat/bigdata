@@ -338,7 +338,7 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-gray-200 text-center sm:text-left">
         <div class="space-y-1">
             <span class="text-xs font-black uppercase tracking-wider text-unit-primary block">Kabar Terkini</span>
-            <h2 class="text-xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">Warta &amp; Informasi Kampus</h2>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">Warta &amp; Informasi Sekolah</h2>
         </div>
         <a href="{{ url('/unit/' . $codeLower . '/artikel') }}" 
            class="inline-flex items-center justify-center sm:justify-start space-x-1 text-xs font-bold text-unit-primary hover:underline group shrink-0">
@@ -713,14 +713,14 @@
                     'category' => 'Wali Murid',
                     'date' => '02 Sep 2026',
                     'title' => 'Pertemuan Parenting & Laporan Perkembangan Karakter Siswa',
-                    'summary' => 'Undangan silaturahmi akbar dan parenting bersama pakar pendidikan keluarga Islam di kampus SIT Robbani.'
+                    'summary' => 'Undangan silaturahmi akbar dan parenting bersama pakar pendidikan keluarga Islam di SIT Robbani.'
                 ]
             ];
 
             $agendas = !empty($unitAgendas) ? array_slice($unitAgendas, 0, 3) : [
-                ['title' => 'Munaqosah & Ujian Tahfidz Al-Qur\'an', 'date_day' => '05', 'date_month' => 'JUL', 'location' => 'Masjid Kampus'],
+                ['title' => 'Munaqosah & Ujian Tahfidz Al-Qur\'an', 'date_day' => '05', 'date_month' => 'JUL', 'location' => 'Masjid Sekolah'],
                 ['title' => 'Pendaftaran SPMB Gelombang Exclusive', 'date_day' => '25', 'date_month' => 'JUN', 'location' => 'Kantor SPMB / Online'],
-                ['title' => 'Pembukaan Class Meeting Semester Genap', 'date_day' => '17', 'date_month' => 'JUN', 'location' => 'Lapangan Kampus']
+                ['title' => 'Pembukaan Class Meeting Semester Genap', 'date_day' => '17', 'date_month' => 'JUN', 'location' => 'Lapangan Sekolah']
             ];
         @endphp
 
@@ -732,7 +732,7 @@
                         <span>Pengumuman Resmi</span>
                     </h3>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-unit-primary dark:text-cyan-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full">
-                        Warta Kampus
+                        Warta Sekolah
                     </span>
                 </div>
                 <div class="space-y-3">

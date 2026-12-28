@@ -227,9 +227,28 @@ Route::domain('{subdomain}.sitrobbani.sch.id')->group(function () {
     });
 });
 
-// Public School / Foundation Profile Website (Standard Routes)
+// Public School / Foundation Profile Website (Standard Multi-Page Routes)
 Route::get('/', [SchoolWebsiteController::class, 'index'])->name('home');
 Route::get('/profil', [SchoolWebsiteController::class, 'profil'])->name('school.profil');
+Route::get('/tentang-kami', [SchoolWebsiteController::class, 'profil']);
+Route::get('/sambutan', [SchoolWebsiteController::class, 'sambutan'])->name('school.sambutan');
+Route::get('/sambutan-ketua-yayasan', [SchoolWebsiteController::class, 'sambutan']);
+Route::get('/visi-misi', [SchoolWebsiteController::class, 'visiMisi'])->name('school.visi-misi');
+Route::get('/visi-dan-misi', [SchoolWebsiteController::class, 'visiMisi']);
+Route::get('/sejarah', [SchoolWebsiteController::class, 'sejarah'])->name('school.sejarah');
+Route::get('/pimpinan', [SchoolWebsiteController::class, 'pimpinan'])->name('school.pimpinan');
+Route::get('/struktur-organisasi', [SchoolWebsiteController::class, 'pimpinan']);
+Route::get('/unit', [SchoolWebsiteController::class, 'unitIndex'])->name('school.unit.index');
+Route::get('/galeri', [SchoolWebsiteController::class, 'galeri'])->name('school.galeri');
+Route::get('/galeri-foto', [SchoolWebsiteController::class, 'galeri']);
+Route::get('/video', [SchoolWebsiteController::class, 'video'])->name('school.video');
+Route::get('/galeri-video', [SchoolWebsiteController::class, 'video']);
+Route::get('/agenda', [SchoolWebsiteController::class, 'agenda'])->name('school.agenda');
+Route::get('/pengumuman', [SchoolWebsiteController::class, 'pengumuman'])->name('school.pengumuman');
+Route::get('/testimoni', [SchoolWebsiteController::class, 'testimoni'])->name('school.testimoni');
+Route::get('/testimonial', [SchoolWebsiteController::class, 'testimoni']);
+Route::get('/kontak', [SchoolWebsiteController::class, 'kontak'])->name('school.kontak');
+Route::get('/hubungi', [SchoolWebsiteController::class, 'kontak']);
 Route::get('/unit/{code}', [SchoolWebsiteController::class, 'unitProfile'])->name('school.unit');
 Route::get('/unit/{code}/profil', [SchoolWebsiteController::class, 'unitProfilPage'])->name('school.unit.profil');
 Route::get('/unit/{code}/tentang-kami', [SchoolWebsiteController::class, 'unitProfilPage'])->name('school.unit.tentang-kami');

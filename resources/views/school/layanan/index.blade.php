@@ -57,14 +57,14 @@
     </script>
 
     <!-- Google Fonts, Material Symbols & Alpine.js -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <style>
-        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s, color 0.3s; }
-        .font-headline { font-family: 'Montserrat', sans-serif; }
+        body { font-family: 'Poppins', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        .font-headline { font-family: 'Poppins', sans-serif; }
         [x-cloak] { display: none !important; }
 
         .reveal-fade-up {
@@ -84,8 +84,8 @@
     @include('school.partials.header')
 
     <main class="flex-grow">
-        {{-- SUBPAGE HERO HEADER (PERSIS DENGAN HALAMAN UNIT) --}}
-        <div class="bg-gradient-to-r from-emerald-950 via-[#004532] to-slate-950 border-b border-emerald-900 text-white py-10 sm:py-14 relative overflow-hidden">
+        {{-- SUBPAGE HERO HEADER (SENADA PPRU #00843d) --}}
+        <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 border-b border-emerald-700 text-white py-12 relative overflow-hidden">
             <div class="absolute top-0 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2 overflow-x-auto no-scrollbar whitespace-nowrap">
@@ -201,7 +201,7 @@
                             Sewa Sarana &amp; Fasilitas
                         </h3>
                         <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                            Peminjaman dan penyewaan fasilitas kampus SIT Robbani seperti Aula Serbaguna, Lapangan Olahraga, Laboratorium Komputer CBT, serta sarana pendukung kegiatan tabligh akbar dan perlombaan Islami.
+                            Peminjaman dan penyewaan fasilitas sekolah SIT Robbani seperti Aula Serbaguna, Lapangan Olahraga, Laboratorium Komputer CBT, serta sarana pendukung kegiatan tabligh akbar dan perlombaan Islami.
                         </p>
                     </div>
                     <div class="pt-6 border-t border-slate-100 dark:border-[#1a381c] mt-6">

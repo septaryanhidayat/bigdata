@@ -51,7 +51,7 @@
             ],
             [
                 'title' => 'Keseruan Robbani Science & Innovation Day: Membuka Cakrawala Riset Generasi Muda',
-                'category' => 'Kegiatan Kampus',
+                'category' => 'Kegiatan Sekolah',
                 'date' => '28 Agustus 2026',
                 'author' => 'Tim Kesiswaan',
                 'image' => '/images/mockup_desktop_4.png',
@@ -104,7 +104,7 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-gray-200">
         <div>
             <span class="text-xs font-black uppercase tracking-wider text-unit-primary block mb-1">
-                Publikasi &amp; Literasi Kampus
+                Publikasi &amp; Literasi Sekolah
             </span>
             <h2 class="text-xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
                 Koleksi Wacana &amp; Berita ({{ count($combinedList) }})
@@ -266,7 +266,7 @@
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <h5 class="text-xs font-bold text-gray-900 dark:text-white truncate">{{ $ag['title'] ?? 'Agenda' }}</h5>
-                                    <p class="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot text-[9px] mr-1"></i> {{ $ag['location'] ?? 'Kampus' }}</p>
+                                    <p class="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot text-[9px] mr-1"></i> {{ $ag['location'] ?? 'SIT Robbani' }}</p>
                                 </div>
                             </div>
                         @endforeach

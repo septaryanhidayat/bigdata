@@ -124,7 +124,7 @@
             <button @click="sendMessage('Berapa biaya SPP dan cara mengeceknya?')" class="px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 shrink-0 shadow-2xs transition-colors">
                 Rincian Biaya SPP
             </button>
-            <button @click="sendMessage('Dimana lokasi kampus dan kontak WhatsApp?')" class="px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 shrink-0 shadow-2xs transition-colors">
+            <button @click="sendMessage('Dimana lokasi sekolah dan kontak WhatsApp?')" class="px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 shrink-0 shadow-2xs transition-colors">
                 Alamat &amp; Kontak
             </button>
         </div>

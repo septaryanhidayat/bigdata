@@ -359,6 +359,7 @@
         .delay-400 { transition-delay: 400ms; }
         .delay-500 { transition-delay: 500ms; }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
 </head>
 <body class="bg-slate-50 dark:bg-[#060e07] text-slate-900 dark:text-[#f7fee7] antialiased min-h-screen pb-24 lg:pb-12 transition-colors duration-300">
 
@@ -583,7 +584,7 @@
                     </div>
                 </div>
 
-                <!-- WIDGET 3: Agenda & Event Kampus Terdekat -->
+                <!-- WIDGET 3: Agenda & Event Sekolah Terdekat -->
                 <div class="bg-white dark:bg-[#07170a] p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-[#1a3d1e] shadow-sm space-y-3">
                     <h4 class="font-black text-xs text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 dark:border-[#143319] pb-2.5">
                         <span>📅</span> Agenda &amp; Event Terdekat
@@ -598,7 +599,7 @@
                             </div>
                             <div class="min-w-0 space-y-0.5 flex-1">
                                 <h5 class="text-xs font-extrabold text-slate-900 dark:text-white truncate">{{ $agenda['title'] }}</h5>
-                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium block truncate">📍 {{ $agenda['location'] ?? 'Kampus Robbani' }}</span>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium block truncate"><i class="fa-solid fa-location-dot text-emerald-600 mr-1"></i> {{ $agenda['location'] ?? 'SIT Robbani' }}</span>
                             </div>
                         </div>
                         @endforeach
@@ -609,7 +610,7 @@
                 <div class="bg-white dark:bg-[#07170a] p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-[#1a3d1e] shadow-sm space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 dark:border-[#143319] pb-2.5">
                         <h4 class="font-black text-xs text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-                            <span>📢</span> Pengumuman Kampus
+                            <span><i class="fa-solid fa-bullhorn text-amber-500"></i></span> Pengumuman Sekolah
                         </h4>
                         <a href="{{ route('school.berita') }}" class="text-[10px] font-bold text-emerald-600 dark:text-[#c6f634] hover:underline">Semua</a>
                     </div>

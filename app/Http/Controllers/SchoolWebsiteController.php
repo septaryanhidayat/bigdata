@@ -274,9 +274,223 @@ class SchoolWebsiteController extends Controller
     {
         $settings = $this->getSettings();
         $headerMenus = $this->getHeaderMenus();
-        $schools = School::where('is_active', true)->get();
+        $schools = School::withCount(['students', 'employees', 'classrooms'])->where('is_active', true)->get();
         $foundationProfile = $this->getFoundationProfile();
-        return view('school.profil', compact('settings', 'headerMenus', 'schools', 'foundationProfile'));
+        $unitProfiles = $this->getUnitProfilesSummary();
+        $recentNews = array_slice($this->getNewsData(), 0, 4);
+        return view('school.profil', compact('settings', 'headerMenus', 'schools', 'foundationProfile', 'unitProfiles', 'recentNews'));
+    }
+
+    public function getTestimonialData()
+    {
+        return [
+            [
+                'name' => 'ECILIA OKTARINA, SE., MM.',
+                'title' => 'Bapenda Provinsi Sumsel',
+                'text' => 'Tenaga pendidik profesional dan berkompeten sangat menunjang pembelajaran. Terjalinnya kedekatan antara guru, anak, dan orang tua. Pelajaran ilmu agama serta sopan santun yang diajarkan sangat menonjol. Sekolah Robbani adalah pilihan tepat di masa globalisasi.',
+                'avatar' => '/images/avatar-gray-person.svg'
+            ],
+            [
+                'name' => 'RENNI SUSANTI, A.Md. Kep.',
+                'title' => 'Perawat RSUD Ogan Ilir',
+                'text' => 'Sekolah Robbani merupakan sekolah pilihan terbaik saat ini. Pembelajarannya sangat bagus, gurunya muda dan berkompeten, serta fondasi agamanya sangat kuat. Hubungan silaturahmi antara guru, siswa, dan ortu sangat erat.',
+                'avatar' => '/images/avatar-gray-person.svg'
+            ],
+            [
+                'name' => 'Bunda Mazaya',
+                'title' => 'Wali Murid Alumni SDIT Robbani',
+                'text' => 'Alhamdulillah selama anak saya Mazaya bersekolah di sini, banyak ilmu yang didapat terutama pengetahuan Agama, hafalan Al-Qur\'an bertambah, dan sering ikut perlombaan sehingga bertambah percaya dirinya.',
+                'avatar' => '/images/avatar-gray-person.svg'
+            ],
+            [
+                'name' => 'Calvin',
+                'title' => 'Siswa SDIT Robbani',
+                'text' => 'Sekolah di Robbani enak, punya banyak teman, sekolahnya nyaman, fasilitasnya bagus, gurunya baik dan ramah, ada satpam yang stay terus jadi sekolahnya aman.',
+                'avatar' => '/images/avatar-gray-person.svg'
+            ],
+            [
+                'name' => 'Faiz',
+                'title' => 'Siswa SDIT Robbani',
+                'text' => 'Sekolahnya menyenangkan, gurunya ramah, ruang kelas ber-AC jadi sangat nyaman saat belajar.',
+                'avatar' => '/images/avatar-gray-person.svg'
+            ],
+            [
+                'name' => 'Anaya Tahta',
+                'title' => 'Alumni SIT Robbani TA 2020/2021',
+                'text' => 'Selama sekolah di ROBBANI saya mendapatkan banyak ilmu bermanfaat, dapat menyelesaikan hafalan beberapa juz, serta diajarkan disiplin dan bertanggung jawab. Terimakasih ustadz dan bunda atas bimbingannya.',
+                'avatar' => '/images/avatar-gray-person.svg'
+            ]
+        ];
+    }
+
+    public function getUnitProfilesSummary()
+    {
+        $unitCodes = ['tkit', 'sdit', 'smpit', 'smait'];
+        $unitProfiles = [];
+
+        $unitDefaults = [
+            'tkit' => [
+                'code' => 'tkit',
+                'name' => 'KB/TKIT Robbani',
+                'level' => 'PAUD / TK',
+                'badge' => 'Akreditasi A',
+                'category_type' => 'Sentra & Bermain',
+                'logo' => '/images/logo_tkit.png',
+                'principal_name' => 'Ani Oktar Yansi, S.Pd.I',
+                'principal_title' => 'Kepala KB/TKIT Robbani',
+                'principal_photo' => '/uploads/media/kepsek_tk_ani-oktar-yansi-spd-i-scaled_0a6337c9.jpg',
+                'desc' => 'Kelompok Bermain & TK Islam Terpadu Terakreditasi A berbasis sentra dan pembiasaan adab islami.'
+            ],
+            'sdit' => [
+                'code' => 'sdit',
+                'name' => 'SDIT Robbani',
+                'level' => 'Sekolah Dasar',
+                'badge' => 'Akreditasi B',
+                'category_type' => 'Fullday School',
+                'logo' => '/images/logo_sdit.png',
+                'principal_name' => 'Nur Amalia, S.Pd.,Gr',
+                'principal_title' => 'Kepala SDIT Robbani',
+                'principal_photo' => '/uploads/media/kepsek_sd_nur-amalia-s-pd_99acbccf.png',
+                'desc' => 'Sekolah Dasar Islam Terpadu Terakreditasi B dengan penguatan Tahfidz Al-Qur\'an, sains, dan karakter.'
+            ],
+            'smpit' => [
+                'code' => 'smpit',
+                'name' => 'SMPIT Robbani',
+                'level' => 'SMP',
+                'badge' => 'Akreditasi B',
+                'category_type' => 'Fullday School',
+                'logo' => '/images/logo_smpit.png',
+                'principal_name' => 'Tia Wulandari, S.Pd., Gr.',
+                'principal_title' => 'Kepala SMPIT Robbani Ogan Ilir',
+                'principal_photo' => '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg',
+                'desc' => 'Sekolah Menengah Pertama Islam Terpadu berstandar JSIT dengan fokus kepemimpinan, tahfidz, dan digital.'
+            ],
+            'smait' => [
+                'code' => 'smait',
+                'name' => 'SMAIT Robbani',
+                'level' => 'SMA',
+                'badge' => 'Pengembangan',
+                'category_type' => 'Sains & IT',
+                'logo' => '/images/logo_smait.png',
+                'principal_name' => '—',
+                'principal_title' => 'Kepala SMAIT Robbani',
+                'principal_photo' => '',
+                'desc' => 'Sekolah Menengah Atas Islam Terpadu dengan program unggulan sains, IT, dan persiapan PTN favorit.'
+            ],
+        ];
+
+        foreach ($unitCodes as $c) {
+            $json = SiteSetting::get("unit_profile_{$c}");
+            $parsed = $json ? json_decode($json, true) : [];
+            $filtered = array_filter($parsed ?? [], fn($v) => !is_null($v) && $v !== '');
+            if (!empty($filtered['principal_photo']) && (str_contains($filtered['principal_photo'], 'press-release-employee-10') || str_contains($filtered['principal_photo'], 'kepsek_smpit') || str_contains($filtered['principal_photo'], 'avatar'))) {
+                unset($filtered['principal_photo']);
+            }
+            $unitProfiles[$c] = array_merge($unitDefaults[$c], $filtered);
+        }
+
+        return $unitProfiles;
+    }
+
+    public function sambutan()
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $foundationProfile = $this->getFoundationProfile();
+        $recentNews = array_slice($this->getNewsData(), 0, 4);
+        return view('school.sambutan', compact('settings', 'headerMenus', 'foundationProfile', 'recentNews'));
+    }
+
+    public function visiMisi()
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $foundationProfile = $this->getFoundationProfile();
+        $recentNews = array_slice($this->getNewsData(), 0, 4);
+        return view('school.visi-misi', compact('settings', 'headerMenus', 'foundationProfile', 'recentNews'));
+    }
+
+    public function sejarah()
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $foundationProfile = $this->getFoundationProfile();
+        $recentNews = array_slice($this->getNewsData(), 0, 4);
+        return view('school.sejarah', compact('settings', 'headerMenus', 'foundationProfile', 'recentNews'));
+    }
+
+    public function pimpinan()
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $foundationProfile = $this->getFoundationProfile();
+        $unitProfiles = $this->getUnitProfilesSummary();
+        $schools = School::withCount(['students', 'employees', 'classrooms'])->where('is_active', true)->get();
+        return view('school.pimpinan', compact('settings', 'headerMenus', 'foundationProfile', 'unitProfiles', 'schools'));
+    }
+
+    public function unitIndex()
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $unitProfiles = $this->getUnitProfilesSummary();
+        $allSchoolsList = School::withCount(['students', 'employees', 'classrooms'])->get();
+        $schoolsKeyed = $allSchoolsList->keyBy(fn($s) => strtoupper($s->code));
+        return view('school.unit-index', compact('settings', 'headerMenus', 'unitProfiles', 'schoolsKeyed'));
+    }
+
+    public function galeri(Request $request)
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $galleryList = $this->getGalleryData();
+        $activeCategory = $request->query('category', 'all');
+        $categories = collect($galleryList)->pluck('category')->filter()->unique()->values()->all();
+        return view('school.galeri', compact('settings', 'headerMenus', 'galleryList', 'categories', 'activeCategory'));
+    }
+
+    public function video(Request $request)
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $videoList = $this->getVideoData();
+        $activeCategory = $request->query('category', 'all');
+        $categories = collect($videoList)->pluck('category')->filter()->unique()->values()->all();
+        return view('school.video', compact('settings', 'headerMenus', 'videoList', 'categories', 'activeCategory'));
+    }
+
+    public function agenda()
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $agendaList = $this->getAgendaData();
+        $announcementList = $this->getAnnouncementData();
+        return view('school.agenda', compact('settings', 'headerMenus', 'agendaList', 'announcementList'));
+    }
+
+    public function pengumuman()
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $announcementList = $this->getAnnouncementData();
+        $agendaList = $this->getAgendaData();
+        return view('school.pengumuman', compact('settings', 'headerMenus', 'announcementList', 'agendaList'));
+    }
+
+    public function testimoni()
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $testimonialList = $this->getTestimonialData();
+        return view('school.testimoni', compact('settings', 'headerMenus', 'testimonialList'));
+    }
+
+    public function kontak()
+    {
+        $settings = $this->getSettings();
+        $headerMenus = $this->getHeaderMenus();
+        $schools = School::where('is_active', true)->get();
+        return view('school.kontak', compact('settings', 'headerMenus', 'schools'));
     }
 
     public function getUnitData($code)
