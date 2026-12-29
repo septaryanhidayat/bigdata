@@ -55,24 +55,25 @@
                 @php
                     $up = $unitProfiles[$code] ?? [];
                     $uName = $up['name'] ?? ($code === 'smait' ? 'SMA IT Plus Robbani' : (strtoupper($code) . ' Robbani'));
-                    $pPhoto = $up['principal_photo'] ?? '';
-                    $hasPhoto = !empty($pPhoto) && !str_contains($pPhoto, 'avatar-gray-person');
+                    $pPhoto = $up['principal_photo'] ?? ($code === 'smait' ? '/images/principals/kepsek-smait-gray.svg' : '');
+                    $isGrayAvatar = str_contains($pPhoto, 'gray') || str_contains($pPhoto, 'avatar');
+                    $hasPhoto = !empty($pPhoto);
                 @endphp
                 <div class="bg-white dark:bg-[#111a2e] rounded-3xl p-4 shadow-md border border-gray-100 dark:border-slate-800 text-center flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
-                        <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-[#053d1c] via-emerald-900 to-slate-950">
+                        <div class="aspect-[4/5] rounded-2xl overflow-hidden {{ $isGrayAvatar ? 'bg-slate-200 dark:bg-slate-800' : 'bg-gradient-to-b from-[#053d1c] via-emerald-900 to-slate-950' }}">
                             @if($hasPhoto)
-                                <img src="{{ asset(ltrim($pPhoto, '/')) }}" alt="{{ $up['principal_name'] ?? 'Kepala Unit' }}" class="w-full h-full object-cover object-top" onerror="this.onerror=null;this.src='/images/avatar-gray-person.svg'">
+                                <img src="{{ asset(ltrim($pPhoto, '/')) }}" alt="{{ $up['principal_name'] ?? 'Kepala Unit' }}" class="w-full h-full object-cover object-top" onerror="this.onerror=null;this.src='/images/principals/kepsek-smait-gray.svg'">
                             @else
                                 <div class="w-full h-full flex flex-col items-center justify-center p-6 text-white">
                                     <img src="{{ asset(ltrim($up['logo'] ?? '/images/logo-robbani-official.png', '/')) }}" alt="{{ $uName }}" class="w-20 h-20 object-contain mb-3">
                                     <span class="text-xs font-bold text-amber-300">{{ $uName }}</span>
-                                    <span class="text-[11px] text-emerald-100/80 mt-1">{{ $up['principal_name'] ?? 'Segera Hadir' }}</span>
+                                    <span class="text-[11px] text-emerald-100/80 mt-1">{{ $up['principal_name'] ?? 'Fulan' }}</span>
                                 </div>
                             @endif
                         </div>
                         <div class="px-1">
-                            <h3 class="font-extrabold text-sm text-gray-900 dark:text-white">{{ $up['principal_name'] ?? 'Segera Hadir' }}</h3>
+                            <h3 class="font-extrabold text-sm text-gray-900 dark:text-white">{{ $up['principal_name'] ?? ($code === 'smait' ? 'Fulan' : 'Segera Hadir') }}</h3>
                             <p class="text-xs text-[#00843d] dark:text-emerald-400 font-semibold mt-0.5">{{ $up['principal_title'] ?? ('Kepala ' . $uName) }}</p>
                         </div>
                     </div>

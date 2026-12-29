@@ -34,9 +34,10 @@
                 $schoolObj = isset($schoolsKeyed) ? ($schoolsKeyed[strtoupper($code)] ?? null) : null;
                 $uName = $up['name'] ?? ($code === 'smait' ? 'SMA IT Plus Robbani' : (strtoupper($code) . ' Robbani'));
                 $uLogo = $up['logo'] ?? '/images/logo-robbani-official.png';
-                $kepsekPhoto = $up['principal_photo'] ?? '';
-                $hasRealPhoto = !empty($kepsekPhoto) && !str_contains($kepsekPhoto, 'avatar-gray-person');
-                $kepsekName = $up['principal_name'] ?? 'Segera Hadir';
+                $kepsekPhoto = $up['principal_photo'] ?? ($code === 'smait' ? '/images/principals/kepsek-smait-gray.svg' : '');
+                $isGrayAvatar = str_contains($kepsekPhoto, 'gray') || str_contains($kepsekPhoto, 'avatar');
+                $hasRealPhoto = !empty($kepsekPhoto);
+                $kepsekName = $up['principal_name'] ?? ($code === 'smait' ? 'Fulan' : 'Segera Hadir');
                 $kepsekTitle = $up['principal_title'] ?? ('Kepala ' . $uName);
                 $sCount = $schoolObj ? ($schoolObj->students_count ?? 0) : ($up['students_count'] ?? 0);
                 $eCount = $schoolObj ? ($schoolObj->employees_count ?? 0) : ($up['employees_count'] ?? 0);
@@ -44,13 +45,13 @@
             @endphp
             <div class="bg-white dark:bg-[#111a2e] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-gray-100 dark:border-slate-800 hover:border-[#00843d]/60 transition grid grid-cols-1 sm:grid-cols-12 group">
                 {{-- Left: Kepala Sekolah Portrait (5 cols) --}}
-                <a href="{{ route('school.unit', $code) }}" class="sm:col-span-5 aspect-[4/5] sm:aspect-auto sm:min-h-full relative overflow-hidden bg-gradient-to-b from-[#053d1c] via-emerald-900 to-slate-950 block">
+                <a href="{{ route('school.unit', $code) }}" class="sm:col-span-5 aspect-[4/5] sm:aspect-auto sm:min-h-full relative overflow-hidden {{ $isGrayAvatar ? 'bg-slate-200 dark:bg-slate-800' : 'bg-gradient-to-b from-[#053d1c] via-emerald-900 to-slate-950' }} block">
                     @if($hasRealPhoto)
                         <img src="{{ asset(ltrim($kepsekPhoto, '/')) }}"
                              alt="{{ $kepsekName }} - {{ $uName }}"
                              loading="lazy"
                              class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-500"
-                             onerror="this.onerror=null;this.src='/images/logo-robbani-official.png';">
+                             onerror="this.onerror=null;this.src='/images/principals/kepsek-smait-gray.svg';">
                     @else
                         <div class="w-full h-full min-h-[280px] flex flex-col items-center justify-center p-6 text-center text-white">
                             <div class="w-20 h-20 rounded-2xl bg-white/95 p-2.5 shadow-lg border-2 border-[#f59e0b]/60 mb-3">

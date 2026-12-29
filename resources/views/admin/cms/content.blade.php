@@ -556,10 +556,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
             @foreach($unitProfiles as $uItem)
             <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col justify-between shadow-xs">
+                @php
+                    $isAdminGrayAvatar = str_contains($uItem['principal_photo'] ?? '', 'gray') || str_contains($uItem['principal_photo'] ?? '', 'avatar');
+                @endphp
                 <div>
-                    <div class="aspect-[4/5] w-full bg-gradient-to-b from-emerald-900 to-slate-900 relative overflow-hidden">
-                        @if(!empty($uItem['principal_photo']) && !str_contains($uItem['principal_photo'], 'avatar-gray-person'))
-                        <img src="{{ asset(ltrim($uItem['principal_photo'], '/')) }}" alt="{{ $uItem['principal_name'] }}" class="w-full h-full object-cover object-top" onerror="this.src='/images/avatar-gray-person.svg'">
+                    <div class="aspect-[4/5] w-full {{ $isAdminGrayAvatar ? 'bg-slate-200' : 'bg-gradient-to-b from-emerald-900 to-slate-900' }} relative overflow-hidden">
+                        @if(!empty($uItem['principal_photo']))
+                        <img src="{{ asset(ltrim($uItem['principal_photo'], '/')) }}" alt="{{ $uItem['principal_name'] }}" class="w-full h-full object-cover object-top" onerror="this.src='/images/principals/kepsek-smait-gray.svg'">
                         @else
                         <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 text-white/80">
                             <img src="{{ asset(ltrim($uItem['logo'] ?? '/images/logo-robbani-official.png', '/')) }}" alt="{{ $uItem['name'] }}" class="w-20 h-20 object-contain mb-3 opacity-90">

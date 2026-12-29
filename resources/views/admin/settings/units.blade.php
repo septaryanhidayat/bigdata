@@ -40,15 +40,16 @@
         @php
             $uCode = strtolower($sc->code);
             $uProfile = $unitSummaryMap->get($uCode, []);
-            $kepsekPhoto = $uProfile['principal_photo'] ?? '/images/avatar-gray-person.svg';
+            $kepsekPhoto = $uProfile['principal_photo'] ?? '/images/principals/kepsek-smait-gray.svg';
+            $isGrayAvatar = str_contains($kepsekPhoto, 'gray') || str_contains($kepsekPhoto, 'avatar');
             $kepsekName = $uProfile['principal_name'] ?? $sc->principal_name;
             $displayName = $uProfile['name'] ?? $sc->name;
         @endphp
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
             <div>
-                <div class="aspect-[4/5] w-full bg-gradient-to-b from-emerald-900 to-slate-900 relative overflow-hidden">
-                    @if(!empty($kepsekPhoto) && !str_contains($kepsekPhoto, 'avatar-gray-person'))
-                    <img src="{{ asset(ltrim($kepsekPhoto, '/')) }}" alt="{{ $kepsekName }}" class="w-full h-full object-cover object-top" onerror="this.src='/images/avatar-gray-person.svg'">
+                <div class="aspect-[4/5] w-full {{ $isGrayAvatar ? 'bg-slate-200' : 'bg-gradient-to-b from-emerald-900 to-slate-900' }} relative overflow-hidden">
+                    @if(!empty($kepsekPhoto))
+                    <img src="{{ asset(ltrim($kepsekPhoto, '/')) }}" alt="{{ $kepsekName }}" class="w-full h-full object-cover object-top" onerror="this.src='/images/principals/kepsek-smait-gray.svg'">
                     @else
                     <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white">
                         <img src="{{ asset(ltrim($uProfile['logo'] ?? ($sc->logo_url ?: '/images/logo-robbani-official.png'), '/')) }}" alt="{{ $displayName }}" class="w-20 h-20 object-contain mb-3">

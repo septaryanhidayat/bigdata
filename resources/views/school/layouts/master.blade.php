@@ -294,15 +294,6 @@
 
     @include('components.chat-ai-widget')
 
-    <!-- Back to Top Button -->
-    <button id="backToTopBtn"
-            type="button"
-            onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-            aria-label="Kembali ke atas"
-            class="fixed bottom-20 right-5 z-30 w-10 h-10 rounded-full bg-[#00843d] hover:bg-[#00632e] text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 cursor-pointer border border-white/20">
-        <i class="fa-solid fa-chevron-up text-sm"></i>
-    </button>
-
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const reveals = document.querySelectorAll('.reveal-fade-up');
@@ -334,19 +325,6 @@
                     }
                 });
             }, 80);
-
-            const backBtn = document.getElementById('backToTopBtn');
-            if (backBtn) {
-                window.addEventListener('scroll', function () {
-                    if (window.scrollY > 320) {
-                        backBtn.classList.remove('opacity-0', 'pointer-events-none');
-                        backBtn.classList.add('opacity-100', 'pointer-events-auto');
-                    } else {
-                        backBtn.classList.add('opacity-0', 'pointer-events-none');
-                        backBtn.classList.remove('opacity-100', 'pointer-events-auto');
-                    }
-                });
-            }
         });
     </script>
 

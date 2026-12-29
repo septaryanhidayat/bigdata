@@ -439,7 +439,7 @@ class SchoolWebsiteController extends Controller
                 'logo' => '/images/logo_tkit.png',
                 'principal_name' => 'Ani Oktar Yansi, S.Pd.I',
                 'principal_title' => 'Kepala KB/TKIT Robbani',
-                'principal_photo' => '/uploads/media/kepsek_tk_ani-oktar-yansi-spd-i-scaled_0a6337c9.jpg',
+                'principal_photo' => '/images/principals/kepsek-tkit-robbani.webp',
                 'desc' => 'Kelompok Bermain & TK Islam Terpadu Terakreditasi A berbasis sentra dan pembiasaan adab islami.'
             ],
             'sdit' => [
@@ -451,7 +451,7 @@ class SchoolWebsiteController extends Controller
                 'logo' => '/images/logo_sdit.png',
                 'principal_name' => 'Nur Amalia, S.Pd., Gr.',
                 'principal_title' => 'Kepala SD IT Robbani',
-                'principal_photo' => '/uploads/media/kepsek_sd_nur-amalia-s-pd_99acbccf.png',
+                'principal_photo' => '/images/principals/kepsek-sdit-robbani.webp',
                 'desc' => 'Sekolah Dasar Islam Terpadu Terakreditasi B dengan penguatan Tahfidz Al-Qur\'an, sains, dan karakter.'
             ],
             'smpit' => [
@@ -463,7 +463,7 @@ class SchoolWebsiteController extends Controller
                 'logo' => '/images/logo_smpit.png',
                 'principal_name' => 'Tia Wulandari, S.Pd., Gr.',
                 'principal_title' => 'Kepala SMP IT Robbani',
-                'principal_photo' => '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg',
+                'principal_photo' => '/images/principals/kepsek-smpit-robbani.webp',
                 'desc' => 'Sekolah Menengah Pertama Islam Terpadu berstandar JSIT dengan fokus kepemimpinan, tahfidz, dan digital.'
             ],
             'smait' => [
@@ -473,9 +473,9 @@ class SchoolWebsiteController extends Controller
                 'badge' => 'Tahap Persiapan',
                 'category_type' => 'Boarding & Fullday',
                 'logo' => '/images/logo_smait.png',
-                'principal_name' => 'Segera Hadir',
+                'principal_name' => 'Fulan',
                 'principal_title' => 'Kepala SMA IT Plus Robbani',
-                'principal_photo' => '',
+                'principal_photo' => '/images/principals/kepsek-smait-gray.svg',
                 'desc' => 'Sekolah Menengah Atas Islam Terpadu Plus dengan program unggulan sains, IT, tahfidz, dan persiapan PTN favorit.'
             ],
         ];
@@ -498,12 +498,21 @@ class SchoolWebsiteController extends Controller
             if (empty($filtered['principal_name']) && $schoolRow && !empty($schoolRow->principal_name) && strtolower($schoolRow->principal_name) !== 'coming soon') {
                 $merged['principal_name'] = $schoolRow->principal_name;
             }
+            if ($c === 'smait') {
+                $pNameLower = strtolower(trim((string) ($merged['principal_name'] ?? '')));
+                if ($pNameLower === '' || str_contains($pNameLower, 'segera hadir') || str_contains($pNameLower, 'tahap persiapan') || str_contains($pNameLower, 'coming soon') || str_contains($pNameLower, 'ridwan')) {
+                    $merged['principal_name'] = 'Fulan';
+                }
+                if (empty($merged['principal_photo']) || str_contains($merged['principal_photo'], 'logo-robbani') || str_contains($merged['principal_photo'], 'avatar-gray-person')) {
+                    $merged['principal_photo'] = '/images/principals/kepsek-smait-gray.svg';
+                }
+            }
 
             $merged['akreditasi'] = $merged['akreditasi'] ?? ($merged['badge'] ?? 'Terakreditasi');
             $merged['badge'] = $merged['akreditasi'];
             $merged['npsn'] = $merged['npsn'] ?? ($schoolRow->npsn ?? '-');
             $merged['students_count'] = $schoolRow ? (int) ($schoolRow->students_count ?? 0) : (int) ($merged['students_count'] ?? 0);
-            $merged['employees_count'] = $schoolRow ? (int) ($schoolRow->employees_count ?? 0) : (int) ($merged['employees_count'] ?? 0);
+            $merged['employees_count'] = $schoolRow && (int) ($schoolRow->employees_count ?? 0) > 0 ? (int) $schoolRow->employees_count : (int) ($merged['employees_count'] ?? ($c === 'smait' ? 8 : 0));
             $merged['classrooms_count'] = $schoolRow ? (int) ($schoolRow->classrooms_count ?? 0) : (int) ($merged['classrooms_count'] ?? 0);
 
             $merged['logo'] = $this->resolvePublicImage($merged['logo'] ?? '', $defaultRow['logo']);
@@ -752,7 +761,7 @@ class SchoolWebsiteController extends Controller
         $hasCustomContent = !empty($customUnit['teachers']) || !empty($customUnit['programs']) || !empty($customUnit['facilities']);
 
         if ($cleanCode === 'smait' && $unitStatus === 'BELUM_DIBUKA' && !$hasCustomContent) {
-            $info['teachers'] = [];
+            $info['teachers'] = !empty($info['teachers']) ? $info['teachers'] : ($defaultInfo['teachers'] ?? []);
             $info['facilities'] = [];
             $info['ekskul'] = [];
             $info['programs'] = [];
@@ -763,12 +772,18 @@ class SchoolWebsiteController extends Controller
             $info['alumni'] = [];
             $info['prestasi'] = [];
             $info['students_count'] = 0;
-            $info['employees_count'] = 0;
+            $info['employees_count'] = count($info['teachers']);
             $info['classrooms_count'] = 0;
             $info['status'] = 'BELUM_DIBUKA';
             $info['tagline'] = $info['tagline'] ?? 'Sekolah Menengah Atas Islam Terpadu - Segera Dibuka';
-            $info['principal_name'] = $info['principal_name'] ?? 'Tahap Persiapan Operasional';
-            $info['principal_title'] = $info['principal_title'] ?? 'Kepala Sekolah';
+            $pNameCheck = strtolower(trim((string) ($info['principal_name'] ?? '')));
+            if ($pNameCheck === '' || str_contains($pNameCheck, 'tahap persiapan') || str_contains($pNameCheck, 'segera hadir') || str_contains($pNameCheck, 'ridwan')) {
+                $info['principal_name'] = 'Fulan';
+            }
+            if (empty($info['principal_photo']) || str_contains($info['principal_photo'], 'logo-robbani') || str_contains($info['principal_photo'], 'avatar-gray-person')) {
+                $info['principal_photo'] = '/images/principals/kepsek-smait-gray.svg';
+            }
+            $info['principal_title'] = $info['principal_title'] ?? 'Kepala SMA IT Plus Robbani';
             $info['principal_greeting'] = $info['principal_greeting'] ?? 'Pendidikan jenjang SMA IT Plus Robbani saat ini sedang dalam tahap persiapan sarana prasarana dan perizinan operasional resmi. Insya Allah segera hadir untuk melahirkan generasi pemimpin bangsa yang Qur\'ani dan berwawasan teknologi global.';
             $info['description'] = $info['description'] ?? 'SMA IT Plus Robbani saat ini dalam tahap persiapan pembukaan dan perizinan operasional. Program pendidikan dirancang untuk mempersiapkan siswa menuju perguruan tinggi unggulan dan penguasaan ilmu syar\'i serta sains teknologi modern.';
 
@@ -816,7 +831,7 @@ class SchoolWebsiteController extends Controller
             }
 
             // Sanitasi dan validasi foto kepala sekolah & banner (hanya fallback jika file tidak ada di server)
-            $defaultKepsekFallback = $defaultInfo['principal_photo'] ?? ($cleanCode === 'smpit' ? '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg' : '/images/avatar-gray-person.svg');
+            $defaultKepsekFallback = $defaultInfo['principal_photo'] ?? ($cleanCode === 'smpit' ? '/images/principals/kepsek-smpit-robbani.webp' : '/images/avatar-gray-person.svg');
             $info['principal_photo'] = $this->resolvePublicImage($info['principal_photo'] ?? '', $defaultKepsekFallback);
             $info['hero_bg_image'] = $this->resolvePublicImage($info['hero_bg_image'] ?? '', $defaultInfo['hero_bg_image'] ?? '/uploads/cms/banner-hero.webp');
             $info['hero_image'] = $this->resolvePublicImage($info['hero_image'] ?? '', $defaultInfo['hero_image'] ?? $info['hero_bg_image']);
@@ -1050,7 +1065,16 @@ class SchoolWebsiteController extends Controller
                 $val = '/images/avatar-gray-person.svg';
             }
         });
-        $defaultKepsekFallback = $defaultInfo['principal_photo'] ?? ($cleanCode === 'smpit' ? '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg' : '/images/avatar-gray-person.svg');
+        $defaultKepsekFallback = $defaultInfo['principal_photo'] ?? ($cleanCode === 'smpit' ? '/images/principals/kepsek-smpit-robbani.webp' : '/images/principals/kepsek-smait-gray.svg');
+        if ($cleanCode === 'smait') {
+            $pNameNorm = strtolower(trim((string) ($info['principal_name'] ?? '')));
+            if ($pNameNorm === '' || str_contains($pNameNorm, 'tahap persiapan') || str_contains($pNameNorm, 'segera hadir') || str_contains($pNameNorm, 'ridwan')) {
+                $info['principal_name'] = 'Fulan';
+            }
+            if (empty($info['principal_photo']) || str_contains($info['principal_photo'], 'logo-robbani') || str_contains($info['principal_photo'], 'avatar-gray-person')) {
+                $info['principal_photo'] = '/images/principals/kepsek-smait-gray.svg';
+            }
+        }
         $info['principal_photo'] = $this->resolvePublicImage($info['principal_photo'] ?? '', $defaultKepsekFallback);
 
         if ($school) {
@@ -3674,11 +3698,14 @@ class SchoolWebsiteController extends Controller
         }
 
         // If agendas or announcements empty for unit, pull fallback from SIT main XML
-        if (empty($agendas) && file_exists($xmlMap['sit'])) {
+        $sitXmlPath = file_exists(storage_path('app/xml/' . $xmlFiles['sit']))
+            ? storage_path('app/xml/' . $xmlFiles['sit'])
+            : public_path('uploads/xml/' . $xmlFiles['sit']);
+        if ($cleanCode !== 'sit' && empty($agendas) && file_exists($sitXmlPath)) {
             $sitData = $this->getXmlUnitEventsAndAnnouncements('sit');
             $agendas = array_slice($sitData['agenda'], 0, 5);
         }
-        if (empty($announcements) && file_exists($xmlMap['sit'])) {
+        if ($cleanCode !== 'sit' && empty($announcements) && file_exists($sitXmlPath)) {
             $sitData = isset($sitData) ? $sitData : $this->getXmlUnitEventsAndAnnouncements('sit');
             $announcements = array_slice($sitData['announcements'], 0, 4);
         }
@@ -3699,7 +3726,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'tagline' => 'Tumbuh Ceria, Berakhlak Mulia, & Hafiz Juz 30 Cilik',
                 'principal_name' => 'Ani Oktar Yansi, S.Pd.I',
                 'principal_title' => 'Kepala KB/TKIT Robbani',
-                'principal_photo' => '/uploads/media/0a6337c9cb242ba8dfdca2fe9001e634.webp',
+                'principal_photo' => '/images/principals/kepsek-tkit-robbani.webp',
                 'principal_greeting' => 'Assalamu\'alaikum Warahmatullahi Wabarakatuh. Selamat datang di KB/TKIT Robbani Ogan Ilir. Masa usia dini adalah masa keemasan (golden age) untuk menanamkan pondasi aqidah, adab islami, serta kecintaan pada Al-Qur\'an melalui suasana bermain yang edukatif dan menggembirakan.',
                 'description' => 'Kelompok Bermain & Taman Kanak-Kanak Islam Terpadu Terakreditasi A di Ogan Ilir. Membina fitrah anak sejak dini dengan pendekatan sentra, pembiasaan hafalan surat-surat pendek Juz 30, doa harian, kemandirian, dan stimulasi motorik terpadu.',
                 'vision' => 'Menjadi Lembaga PAUD Islam Terpadu Unggulan dalam Membentuk Karakter Anak Sholeh, Ceria, dan Berakhlak Qur\'ani.',
@@ -3766,7 +3793,7 @@ public function getDefaultUnitMap(array $themeTokens): array
   array (
     'name' => 'Ani Oktar Yansi, S. Pd I',
     'role' => 'Kepala Sekolah',
-    'photo' => '/uploads/media/0a6337c9cb242ba8dfdca2fe9001e634.webp',
+    'photo' => '/images/principals/kepsek-tkit-robbani.webp',
     'bio' => '',
   ),
   1 => 
@@ -4028,7 +4055,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'tagline' => 'Mencetak Generasi Qur\'ani, Berakhlak Mulia, & Cerdas Sains',
                 'principal_name' => 'Nur Amalia, S.Pd.Gr',
                 'principal_title' => 'Kepala Sekolah SD IT Robbani Ogan Ilir',
-                'principal_photo' => '/uploads/media/99acbccf4209ca4a2b23e2b9a53f2b4e.webp',
+                'principal_photo' => '/images/principals/kepsek-sdit-robbani.webp',
                 'principal_greeting' => 'Assalamu\'alaikum Warahmatullahi Wabarakatuh. Selamat datang di SD IT Robbani. Kami berkomitmen memberikan pendidikan dasar terbaik yang menyeimbangkan antara capaian hafalan Al-Qur\'an, akademik sains unggulan, serta kepemimpinan berakhlak mulia.',
                 'description' => 'Sekolah Dasar Islam Terpadu berakreditasi B di Ogan Ilir. Memadukan Kurikulum Merdeka Nasional dengan Kekhasan JSIT (Jaringan Sekolah Islam Terpadu), Tahfidz Al-Qur\'an 3-5 Juz Mutqin, Sains Olimpic Club, Koding Digital, & Pembentukan Karakter Islam.',
                 'vision' => 'Menjadi Sekolah Dasar Islam Terpadu Model dalam Mencetak Generasi Qur\'ani, Cerdas Berakhlak, dan Berprestasi Nasional.',
@@ -4116,7 +4143,7 @@ public function getDefaultUnitMap(array $themeTokens): array
   array (
     'name' => 'Nur Amalia, S.Pd',
     'role' => 'Kepala Sekolah',
-    'photo' => '/uploads/media/99acbccf4209ca4a2b23e2b9a53f2b4e.webp',
+    'photo' => '/images/principals/kepsek-sdit-robbani.webp',
     'bio' => '',
   ),
   4 => 
@@ -4370,7 +4397,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'tagline' => 'Because Every Child is Unique (Berbasis Digital & Pendidikan Karakter)',
                 'principal_name' => 'Tia Wulandari, S.Pd., Gr.',
                 'principal_title' => 'Kepala SMP IT Robbani Ogan Ilir',
-                'principal_photo' => '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg',
+                'principal_photo' => '/images/principals/kepsek-smpit-robbani.webp',
                 'principal_greeting' => 'Assalamu\'alaikum Warahmatullahi Wabarakatuh. Selamat datang di portal resmi SMP IT Robbani Ogan Ilir. Kami memadukan kecerdasan digital, pembinaan akhlak mulia, tahfidz Al-Qur\'an, dan pembelajaran berpusat pada keunikan setiap siswa (Because Every Child is Unique) untuk melahirkan generasi robbani yang beriman, bertaqwa, unggul dalam IPTEK, serta berwawasan global.',
                 'description' => 'SMP IT Robbani adalah sekolah menengah pertama Islam terpadu unggulan di Ogan Ilir yang memadukan kecerdasan digital (SIPAKAR V2), kemuliaan akhlak, tahfidz Al-Qur\'an, dan pendidikan karakter islami (Fullday School). Alamat: Jln. Sarjana Padang Guci, Kelurahan Timbangan, Kecamatan Indralaya Utara, Kabupaten Ogan Ilir, Sumatera Selatan.',
                 'vision' => 'Terwujudnya Generasi Robbani yang Beriman, Mandiri, Kreatif, Adaptif, dan Bernalar Kritis dalam penguasaan ilmu pengetahuan dan teknologi.',
@@ -4403,7 +4430,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'hero_image' => '/uploads/media/smpit_post_IMG-20260713-WA0032-scaled_b6afa939.jpg',
                 'principal_name' => 'Tia Wulandari, S.Pd., Gr.',
                 'principal_title' => 'Kepala SMP IT Robbani Ogan Ilir',
-                'principal_photo' => '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg',
+                'principal_photo' => '/images/principals/kepsek-smpit-robbani.webp',
                 'students_count' => 58,
                 'employees_count' => 12,
                 'classrooms_count' => 3,
@@ -4440,7 +4467,7 @@ public function getDefaultUnitMap(array $themeTokens): array
   array (
     'name' => 'Tia Wulandari, S.Pd., Gr.',
     'role' => 'Kepala SMP IT Robbani',
-    'photo' => '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg',
+    'photo' => '/images/principals/kepsek-smpit-robbani.webp',
     'bio' => 'Kepala Sekolah SMP IT Robbani berdedikasi memimpin pendidikan Islam terpadu berkualitas.',
   ),
   1 => 
@@ -4674,9 +4701,9 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'sub_badge' => 'KABUPATEN OGAN ILIR - Tahap Persiapan Operasional',
                 'kurikulum' => 'Merdeka & Kekhasan JSIT',
                 'tagline' => 'Sekolah Menengah Atas Islam Terpadu - Segera Dibuka',
-                'principal_name' => 'Tahap Persiapan Operasional',
-                'principal_title' => 'Kepala Sekolah',
-                'principal_photo' => '/images/logo-robbani-official.png',
+                'principal_name' => 'Fulan',
+                'principal_title' => 'Kepala SMA IT Plus Robbani',
+                'principal_photo' => '/images/principals/kepsek-smait-gray.svg',
                 'principal_greeting' => 'Pendidikan tingkat SMA IT Plus Robbani saat ini sedang dalam tahap persiapan sarana prasarana dan perizinan operasional resmi. Insya Allah segera hadir untuk melahirkan generasi pemimpin bangsa yang Qur\'ani dan berwawasan teknologi global.',
                 'description' => 'SMA IT Plus Robbani saat ini dalam tahap persiapan pembukaan dan perizinan operasional resmi. Program pendidikan dirancang untuk mempersiapkan siswa menuju perguruan tinggi unggulan dan penguasaan ilmu syar\'i serta sains teknologi modern.',
                 'vision' => 'Menjadi Lembaga Pendidikan Menengah Atas Islam Terkemuka yang Mencetak Cendekia Qur\'ani, Unggul dalam Riset Sains & Teknologi, serta Berkarakter Pemimpin Global.',
@@ -4708,12 +4735,21 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'hero_bg_image' => '',
                 'hero_image' => '',
                 'students_count' => 0,
-                'employees_count' => 0,
+                'employees_count' => 8,
                 'classrooms_count' => 0,
                 'target_hafalan' => '10 - 30 Juz',
                 'theme' => $themeTokens['smait'] ?? [],
                 'programs' => [],
-                'teachers' => [],
+                'teachers' => [
+                    ['name' => 'Fulan', 'role' => 'Kepala SMA IT Plus Robbani', 'photo' => '/images/principals/kepsek-smait-gray.svg', 'bio' => 'Pimpinan satuan pendidikan SMA IT Plus Robbani.'],
+                    ['name' => 'Fulanah', 'role' => 'Wakil Kepala Sekolah Bidang Kurikulum', 'photo' => '/images/principals/kepsek-smait-gray.svg', 'bio' => 'Koordinator pengembangan kurikulum terpadu JSIT & persiapan PTN.'],
+                    ['name' => 'Fulan', 'role' => 'Koordinator Al-Qur\'an & Tahfidz', 'photo' => '/images/principals/kepsek-smait-gray.svg', 'bio' => 'Pembina program tahsin dan tahfidzul Qur\'an mutqin.'],
+                    ['name' => 'Fulanah', 'role' => 'Guru Matematika & Sains', 'photo' => '/images/principals/kepsek-smait-gray.svg', 'bio' => 'Pendidik bidang sains, riset ilmiah, dan penalaran kuantitatif.'],
+                    ['name' => 'Fulan', 'role' => 'Guru Informatika & Teknologi Digital', 'photo' => '/images/principals/kepsek-smait-gray.svg', 'bio' => 'Pendidik bidang informatika, pemrograman, dan literasi digital.'],
+                    ['name' => 'Fulanah', 'role' => 'Guru Bahasa Inggris & Literasi', 'photo' => '/images/principals/kepsek-smait-gray.svg', 'bio' => 'Pendidik kecakapan bahasa asing dan literasi akademik.'],
+                    ['name' => 'Fulan', 'role' => 'Guru PAI & Pembina BPI', 'photo' => '/images/principals/kepsek-smait-gray.svg', 'bio' => 'Pembina karakter Bina Pribadi Islami dan adab siswa.'],
+                    ['name' => 'Fulanah', 'role' => 'Staf Administrasi & Tata Usaha', 'photo' => '/images/principals/kepsek-smait-gray.svg', 'bio' => 'Pelayanan administrasi akademik dan kesekretariatan SMA IT Plus Robbani.'],
+                ],
                 'facilities' => [],
                 'ekskul' => [],
                 'prestasi' => [],

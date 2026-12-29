@@ -190,7 +190,7 @@ class ProductionHardeningTest extends TestCase
 
         $response = $this->actingAs($admin)->get(route('admin.dashboard'));
         $response->assertStatus(200);
-        $response->assertSee('Dashboard Analytics');
+        $response->assertSee('Dashboard Yayasan');
         $response->assertSee('Tren Penerimaan SPP');
         $response->assertSee('Data Transaksi');
     }
@@ -310,5 +310,31 @@ class ProductionHardeningTest extends TestCase
         $viewResponse->assertStatus(200);
         $viewResponse->assertSee('102-BANK');
         $viewResponse->assertSee('Bank Syariah Mandiri');
+    }
+
+    /**
+     * Test 10: Main web mobile 4x2 quick menu, single back-to-top button, unified principal photos, and SMA Fulan/Fulanah teachers.
+     */
+    public function test_mobile_quick_menu_principals_and_smait_teachers()
+    {
+        $home = $this->get('/');
+        $home->assertStatus(200);
+        $home->assertSee('grid-cols-4 lg:grid-cols-8', false);
+        $home->assertDontSee('id="backToTopBtn"', false);
+        $home->assertSee('kepsek-tkit-robbani.webp', false);
+        $home->assertSee('kepsek-sdit-robbani.webp', false);
+        $home->assertSee('kepsek-smpit-robbani.webp', false);
+        $home->assertSee('kepsek-smait-gray.svg', false);
+
+        foreach (['tkit', 'sdit', 'smpit', 'smait'] as $unitCode) {
+            $unitPage = $this->get('/unit/' . $unitCode);
+            $unitPage->assertStatus(200);
+        }
+
+        $smaTeachers = $this->get('/unit/smait/dewan-guru');
+        $smaTeachers->assertStatus(200);
+        $smaTeachers->assertSee('Fulan');
+        $smaTeachers->assertSee('Fulanah');
+        $smaTeachers->assertSee('kepsek-smait-gray.svg', false);
     }
 }

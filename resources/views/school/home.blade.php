@@ -315,8 +315,8 @@
 {{-- ========================================================
      SECTION 2: FLOATING QUICK MENU (Dynamic CRUD via Admin CMS)
      ======================================================== --}}
-<div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-30 -mt-8 sm:-mt-10 mb-8 sm:mb-12 reveal-fade-up">
-    <div class="bg-white dark:bg-[#111a2e] rounded-3xl shadow-2xl border border-gray-100 dark:border-slate-800 p-4 sm:p-6 md:p-7">
+<div class="max-w-6xl mx-auto px-3 sm:px-6 relative z-30 -mt-8 sm:-mt-10 mb-8 sm:mb-12 reveal-fade-up">
+    <div class="bg-white dark:bg-[#111a2e] rounded-3xl shadow-2xl border border-gray-100 dark:border-slate-800 p-3.5 sm:p-6 md:p-7">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 sm:mb-5 border-b border-gray-100 dark:border-slate-800">
             <div class="text-center sm:text-left">
                 <h2 class="text-base sm:text-lg font-black text-gray-900 dark:text-white tracking-tight flex items-center justify-center sm:justify-start gap-2">
@@ -346,18 +346,18 @@
             ];
         @endphp
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2.5 sm:gap-3 text-center">
+        <div class="grid grid-cols-4 lg:grid-cols-8 gap-1.5 sm:gap-3 text-center">
             @foreach($qmItems as $qm)
                 @php
                     $qmBadgeCls = $qmColorMap[$qm['color'] ?? 'emerald'] ?? $qmColorMap['emerald'];
                 @endphp
                 <a href="{{ $qm['url'] ?? '/' }}"
-                   class="group w-full flex flex-col items-center justify-between text-center p-2.5 sm:py-3.5 sm:px-2 rounded-2xl border border-slate-200/90 dark:border-slate-700 hover:border-[#00843d] bg-white dark:bg-slate-900 hover:bg-gradient-to-b hover:from-[#00632e] hover:to-emerald-950 shadow-xs hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 min-h-[96px] sm:min-h-[108px]">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border {{ $qmBadgeCls }} group-hover:bg-[#00843d] group-hover:text-white group-hover:border-emerald-400 flex items-center justify-center mx-auto mb-1.5 shadow-xs group-hover:scale-110 transition-all">
+                   class="group w-full flex flex-col items-center justify-start sm:justify-between text-center px-1 py-2 sm:py-3.5 sm:px-2 rounded-2xl border border-slate-100 sm:border-slate-200/90 dark:border-slate-800 sm:dark:border-slate-700 hover:border-[#00843d] bg-slate-50/50 sm:bg-white dark:bg-slate-900 hover:bg-gradient-to-b hover:from-[#00632e] hover:to-emerald-950 shadow-2xs sm:shadow-xs hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 sm:min-h-[108px]">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border {{ $qmBadgeCls }} group-hover:bg-[#00843d] group-hover:text-white group-hover:border-emerald-400 flex items-center justify-center mx-auto mb-1.5 shadow-xs group-hover:scale-110 transition-all shrink-0">
                         <i class="{{ $qm['icon'] ?? 'fa-solid fa-compass' }} text-base sm:text-lg"></i>
                     </div>
-                    <div class="w-full">
-                        <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 dark:text-slate-100 group-hover:text-white leading-tight block w-full transition-colors">
+                    <div class="w-full min-w-0">
+                        <span class="text-[10px] sm:text-xs font-bold sm:font-extrabold tracking-tight text-slate-800 dark:text-slate-100 group-hover:text-white leading-tight line-clamp-2 break-words block w-full transition-colors">
                             {{ $qm['title'] ?? ($qm['name'] ?? 'Menu') }}
                         </span>
                         @if(!empty($qm['subtitle']))
@@ -539,9 +539,10 @@
                     $unitLevel = $up['level'] ?? $meta['level'];
                     $unitBadge = $up['akreditasi'] ?? ($up['badge'] ?? $meta['badge']);
                     $unitCategory = $up['category_type'] ?? $meta['type'];
-                    $kepsekPhoto = $up['principal_photo'] ?? '';
-                    $hasRealKepsekPhoto = !empty($kepsekPhoto) && !str_contains($kepsekPhoto, 'avatar-gray-person');
-                    $kepsekName = $up['principal_name'] ?? 'Segera Hadir';
+                    $kepsekPhoto = $up['principal_photo'] ?? ($code === 'smait' ? '/images/principals/kepsek-smait-gray.svg' : '');
+                    $isGrayAvatar = str_contains($kepsekPhoto, 'gray') || str_contains($kepsekPhoto, 'avatar');
+                    $hasKepsekPhoto = !empty($kepsekPhoto);
+                    $kepsekName = $up['principal_name'] ?? ($code === 'smait' ? 'Fulan' : 'Segera Hadir');
                     $kepsekTitle = $up['principal_title'] ?? ('Kepala ' . $unitName);
                     $studentCount = $schoolObj ? ($schoolObj->students_count ?? 0) : ($up['students_count'] ?? 0);
                     $teacherCount = $schoolObj ? ($schoolObj->employees_count ?? 0) : ($up['employees_count'] ?? 0);
@@ -549,13 +550,13 @@
                 <div class="bg-white dark:bg-[#111a2e] rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl border border-gray-200/80 dark:border-slate-800 hover:border-[#00843d]/70 transition-all duration-300 flex flex-col justify-between group transform hover:-translate-y-1.5 reveal-fade-up delay-{{ $idx + 1 }}">
                     <div>
                         {{-- Portrait Kepala Sekolah Frame (4:5) --}}
-                        <a href="{{ route('school.unit', $code) }}" class="block relative aspect-[4/5] w-full overflow-hidden bg-gradient-to-b from-[#053d1c] via-emerald-900 to-slate-950">
-                            @if($hasRealKepsekPhoto)
+                        <a href="{{ route('school.unit', $code) }}" class="block relative aspect-[4/5] w-full overflow-hidden {{ $isGrayAvatar ? 'bg-slate-200 dark:bg-slate-800' : 'bg-gradient-to-b from-[#053d1c] via-emerald-900 to-slate-950' }}">
+                            @if($hasKepsekPhoto)
                                 <img src="{{ asset(ltrim($kepsekPhoto, '/')) }}"
                                      alt="{{ $kepsekName }} - {{ $unitName }}"
                                      loading="lazy"
                                      class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-500"
-                                     onerror="this.onerror=null;this.src='/images/logo-robbani-official.png';this.className='w-24 h-24 m-auto object-contain';">
+                                     onerror="this.onerror=null;this.src='/images/principals/kepsek-smait-gray.svg';">
                             @else
                                 <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative">
                                     <div class="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:20px_20px] opacity-15"></div>

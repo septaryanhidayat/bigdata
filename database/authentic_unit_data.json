@@ -7,7 +7,7 @@
         "tagline": "Membina Generasi Qur'ani, Mandiri, Berkarakter Sejak Usia Dini",
         "principal_name": "Ani Oktar Yansi, S.Pd.I",
         "principal_title": "Kepala KB & TKIT Robbani Ogan Ilir",
-        "principal_photo": "/uploads/media/tkit_post_Ani-Oktar-Yansi-S_Pd__I-scaled_0a6337c9.jpg",
+        "principal_photo": "/images/principals/kepsek-tkit-robbani.webp",
         "principal_greeting": "Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di portal resmi KB & TKIT Robbani Ogan Ilir. Pendidikan anak usia dini adalah fondasi terpenting dalam menanamkan akidah lurus, adab islami, dan kemandirian ananda. Kami hadir mendampingi tumbuh kembang ananda dengan kasih sayang dan metode belajar yang menyenangkan.",
         "description": "KB & TKIT Robbani Ogan Ilir adalah lembaga pendidikan usia dini Islam Terpadu unggulan di Indralaya, membina fitrah siswa melalui penanaman akidah, adab islami, hafalan Al-Qur'an, dan kemandirian.",
         "vision": "Terwujudnya Generasi Qur'ani yang Berakhlak Mulia, Mandiri, Kreatif, dan Sehat Sejak Usia Dini.",
@@ -37,8 +37,8 @@
         "teachers": [
             {
                 "name": "Ani Oktar Yansi, S. Pd I",
-                "role": "Guru TKIT Robbani",
-                "photo": "/uploads/media/tkit_post_Ani-Oktar-Yansi-S_Pd__I-scaled_0a6337c9.jpg",
+                "role": "Kepala KB/TKIT Robbani",
+                "photo": "/images/principals/kepsek-tkit-robbani.webp",
                 "bio": "Pendidik berdedikasi membimbing ananda usia dini berakhlak mulia."
             },
             {
@@ -636,7 +636,7 @@
         "tagline": "Sekolah Karakter Qur'ani, Cerdas, dan Berprestasi Nasional",
         "principal_name": "Nur Amalia, S.Pd.,Gr",
         "principal_title": "Kepala SD IT Robbani Ogan Ilir",
-        "principal_photo": "/uploads/media/sdit_post_Nur-Amalia-S_-Pd_99acbccf.png",
+        "principal_photo": "/images/principals/kepsek-sdit-robbani.webp",
         "principal_greeting": "Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di SD IT Robbani Ogan Ilir. Kami bertekad mewujudkan generasi yang beriman kokoh, hafidz Al-Qur'an, cerdas dalam sains dan teknologi, serta berakhlak mulia. Dengan kurikulum terpadu JSIT dan Kurikulum Merdeka, ananda siap menjadi pemimpin masa depan.",
         "description": "Sekolah Dasar Islam Terpadu (SD IT) Robbani Ogan Ilir mendidik ananda dengan kurikulum integratif nasional & kekhasan JSIT, membina tahfidz Al-Qur'an, olimpiade sains, serta kecakapan hidup abad 21.",
         "vision": "Terwujudnya Generasi Qur'ani yang Berakhlak Karimah, Cerdas, Mandiri, dan Berprestasi Unggul di Kancah Nasional.",
@@ -684,8 +684,8 @@
             },
             {
                 "name": "Nur Amalia, S.Pd",
-                "role": "Guru SD IT Robbani",
-                "photo": "/images/avatar-gray-person.svg",
+                "role": "Kepala SD IT Robbani",
+                "photo": "/images/principals/kepsek-sdit-robbani.webp",
                 "bio": "Pendidik berdedikasi membentuk generasi qurani dan cerdas berprestasi."
             },
             {
@@ -1177,7 +1177,7 @@
         "tagline": "Sekolah Pemimpin Muda Berkarakter Qur'ani, Cerdas Sains, dan Berprestasi Internasional",
         "principal_name": "Tia Wulandari, S.Pd., Gr.",
         "principal_title": "Kepala SMP IT Robbani Ogan Ilir",
-        "principal_photo": "/uploads/media/094bd24f5cbf61735c098a3e594dd544.webp",
+        "principal_photo": "/images/principals/kepsek-smpit-robbani.webp",
         "principal_greeting": "Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di laman resmi SMP IT Robbani Ogan Ilir. Di usia remaja yang krusial, siswa membutuhkan pendampingan yang kokoh dalam akidah, penempaan akhlak karimah, dan wadah akselerasi potensi akademik. Bersama para asatidz berdedikasi dan fasilitas modern terpadu, kami mendidik calon pemimpin umat yang berdaya saing global.",
         "description": "Sekolah Menengah Pertama Islam Terpadu (SMP IT) Robbani Ogan Ilir adalah kawah candradimuka bagi generasi muda muslim, memadukan kurikulum terpadu JSIT, sains teknologi, tahfidz Al-Qur'an, dan kepemimpinan masa depan.",
         "vision": "Terwujudnya Generasi Pemimpin Masa Depan yang Berkarakter Qur'ani, Unggul dalam IPTEK, Berwawasan Lingkungan, dan Berdaya Saing Global.",
@@ -1208,7 +1208,7 @@
             {
                 "name": "Tia Wulandari, S.Pd., Gr.",
                 "role": "Kepala SMP IT Robbani",
-                "photo": "/uploads/media/094bd24f5cbf61735c098a3e594dd544.webp",
+                "photo": "/images/principals/kepsek-smpit-robbani.webp",
                 "bio": "Kepala Sekolah SMP IT Robbani berdedikasi memimpin pendidikan Islam terpadu berkualitas."
             },
             {
@@ -1915,9 +1915,9 @@
         "npsn": "69989912",
         "akreditasi": "Terakreditasi B",
         "tagline": "Sekolah Menengah Atas Islam Terpadu - Segera Dibuka",
-        "principal_name": "Tahap Persiapan Operasional",
-        "principal_title": "Kepala Sekolah",
-        "principal_photo": "/images/avatar-gray-person.svg",
+        "principal_name": "Fulan",
+        "principal_title": "Kepala SMA IT Plus Robbani",
+        "principal_photo": "/images/principals/kepsek-smait-gray.svg",
         "principal_greeting": "Pendidikan tingkat SMA IT Plus Robbani saat ini sedang dalam tahap persiapan sarana prasarana dan perizinan operasional resmi. Insya Allah segera hadir untuk melahirkan generasi pemimpin bangsa yang Qur'ani dan berwawasan teknologi global.",
         "description": "SMA IT Plus Robbani saat ini dalam tahap persiapan pembukaan dan perizinan operasional. Program pendidikan dirancang untuk mempersiapkan siswa menuju perguruan tinggi unggulan dan penguasaan ilmu syar'i serta sains teknologi modern.",
         "vision": "Menjadi Lembaga Pendidikan Menengah Atas Islam Terkemuka yang Mencetak Cendekia Qur'ani, Unggul dalam Riset Sains & Teknologi, serta Berkarakter Pemimpin Global.",
@@ -1941,10 +1941,59 @@
         ],
         "phone": "0811747472",
         "students_count": 0,
-        "employees_count": 0,
+        "employees_count": 8,
         "classrooms_count": 0,
         "target_hafalan": "10 - 30 Juz",
-        "teachers": [],
+        "teachers": [
+            {
+                "name": "Fulan",
+                "role": "Kepala SMA IT Plus Robbani",
+                "photo": "/images/principals/kepsek-smait-gray.svg",
+                "bio": "Pimpinan satuan pendidikan SMA IT Plus Robbani."
+            },
+            {
+                "name": "Fulanah",
+                "role": "Wakil Kepala Sekolah Bidang Kurikulum",
+                "photo": "/images/principals/kepsek-smait-gray.svg",
+                "bio": "Koordinator pengembangan kurikulum terpadu JSIT & persiapan PTN."
+            },
+            {
+                "name": "Fulan",
+                "role": "Koordinator Al-Qur'an & Tahfidz",
+                "photo": "/images/principals/kepsek-smait-gray.svg",
+                "bio": "Pembina program tahsin dan tahfidzul Qur'an mutqin."
+            },
+            {
+                "name": "Fulanah",
+                "role": "Guru Matematika & Sains",
+                "photo": "/images/principals/kepsek-smait-gray.svg",
+                "bio": "Pendidik bidang sains, riset ilmiah, dan penalaran kuantitatif."
+            },
+            {
+                "name": "Fulan",
+                "role": "Guru Informatika & Teknologi Digital",
+                "photo": "/images/principals/kepsek-smait-gray.svg",
+                "bio": "Pendidik bidang informatika, pemrograman, dan literasi digital."
+            },
+            {
+                "name": "Fulanah",
+                "role": "Guru Bahasa Inggris & Literasi",
+                "photo": "/images/principals/kepsek-smait-gray.svg",
+                "bio": "Pendidik kecakapan bahasa asing dan literasi akademik."
+            },
+            {
+                "name": "Fulan",
+                "role": "Guru PAI & Pembina BPI",
+                "photo": "/images/principals/kepsek-smait-gray.svg",
+                "bio": "Pembina karakter Bina Pribadi Islami dan adab siswa."
+            },
+            {
+                "name": "Fulanah",
+                "role": "Staf Administrasi & Tata Usaha",
+                "photo": "/images/principals/kepsek-smait-gray.svg",
+                "bio": "Pelayanan administrasi akademik dan kesekretariatan SMA IT Plus Robbani."
+            }
+        ],
         "facilities": [],
         "ekskul": [],
         "prestasi": [],

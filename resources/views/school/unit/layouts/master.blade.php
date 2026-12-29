@@ -398,17 +398,19 @@
                 });
             }, 80);
 
-            // Back to Top Visibility
+            // Back to Top Visibility (handled by chat-ai-widget; guard legacy backToTopBtn if present)
             const backBtn = document.getElementById('backToTopBtn');
-            window.addEventListener('scroll', function () {
-                if (window.scrollY > 300) {
-                    backBtn.classList.remove('opacity-0', 'pointer-events-none');
-                    backBtn.classList.add('opacity-100', 'pointer-events-auto');
-                } else {
-                    backBtn.classList.add('opacity-0', 'pointer-events-none');
-                    backBtn.classList.remove('opacity-100', 'pointer-events-auto');
-                }
-            });
+            if (backBtn) {
+                window.addEventListener('scroll', function () {
+                    if (window.scrollY > 300) {
+                        backBtn.classList.remove('opacity-0', 'pointer-events-none');
+                        backBtn.classList.add('opacity-100', 'pointer-events-auto');
+                    } else {
+                        backBtn.classList.add('opacity-0', 'pointer-events-none');
+                        backBtn.classList.remove('opacity-100', 'pointer-events-auto');
+                    }
+                });
+            }
         });
     </script>
 
