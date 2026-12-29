@@ -313,18 +313,38 @@ class ProductionHardeningTest extends TestCase
     }
 
     /**
-     * Test 10: Main web mobile 4x2 quick menu, single back-to-top button, unified principal photos, and SMA Fulan/Fulanah teachers.
+     * Test 10: Main web mobile 4x2 quick menu, single back-to-top button, unified principal photos (even when legacy CMS paths exist in site_settings), and SMA Fulan/Fulanah teachers.
      */
     public function test_mobile_quick_menu_principals_and_smait_teachers()
     {
+        // Simulate pre-existing live DB site_settings pointing to legacy mismatched files that still exist on disk
+        \App\Models\SiteSetting::set('unit_profile_tkit', json_encode([
+            'name' => 'KB & TKIT Robbani Ogan Ilir',
+            'principal_name' => 'Ani Oktar Yansi, S.Pd.I',
+            'principal_photo' => '/uploads/media/kepsek_tk_ani-oktar-yansi-spd-i-scaled_0a6337c9.jpg',
+        ]));
+        \App\Models\SiteSetting::set('unit_profile_sdit', json_encode([
+            'name' => 'SD IT Robbani Ogan Ilir',
+            'principal_name' => 'Nur Amalia, S.Pd., Gr.',
+            'principal_photo' => '/uploads/media/kepsek_sd_nur-amalia-s-pd_99acbccf.png',
+        ]));
+        \App\Models\SiteSetting::set('unit_profile_smpit', json_encode([
+            'name' => 'SMP ISLAM TERPADU ROBBANI',
+            'principal_name' => 'Tia Wulandari, S.Pd., Gr.',
+            'principal_photo' => '/uploads/cms/kepsek_smpit_6a82d15c426e7_6a82d15c45439.webp?v=1798540000',
+        ]));
+
         $home = $this->get('/');
         $home->assertStatus(200);
         $home->assertSee('grid-cols-4 lg:grid-cols-8', false);
         $home->assertDontSee('id="backToTopBtn"', false);
-        $home->assertSee('kepsek-tkit-robbani.webp', false);
-        $home->assertSee('kepsek-sdit-robbani.webp', false);
-        $home->assertSee('kepsek-smpit-robbani.webp', false);
-        $home->assertSee('kepsek-smait-gray.svg', false);
+        $home->assertSee('images/principals/kepsek-tkit-robbani.webp?v=2', false);
+        $home->assertSee('images/principals/kepsek-sdit-robbani.webp?v=2', false);
+        $home->assertSee('images/principals/kepsek-smpit-robbani.webp?v=2', false);
+        $home->assertSee('images/principals/kepsek-smait-gray.svg?v=2', false);
+        $home->assertDontSee('kepsek_smpit_6a82d15c426e7', false);
+        $home->assertDontSee('kepsek_sd_nur-amalia', false);
+        $home->assertDontSee('kepsek_tk_ani-oktar', false);
 
         foreach (['tkit', 'sdit', 'smpit', 'smait'] as $unitCode) {
             $unitPage = $this->get('/unit/' . $unitCode);
@@ -335,6 +355,6 @@ class ProductionHardeningTest extends TestCase
         $smaTeachers->assertStatus(200);
         $smaTeachers->assertSee('Fulan');
         $smaTeachers->assertSee('Fulanah');
-        $smaTeachers->assertSee('kepsek-smait-gray.svg', false);
+        $smaTeachers->assertSee('images/principals/kepsek-smait-gray.svg', false);
     }
 }

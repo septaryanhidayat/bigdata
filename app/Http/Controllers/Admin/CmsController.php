@@ -461,9 +461,11 @@ class CmsController extends Controller
 
         $defaultInfo = $this->getUnitDefaultProfileData($cleanCode);
         $unitSetting = SiteSetting::get("unit_profile_{$cleanCode}");
-        $savedData = $unitSetting ? json_decode($unitSetting, true) : [];
+        $savedData = $unitSetting ? (SiteSetting::decodeCleanJson($unitSetting) ?: []) : [];
 
         $unitData = array_merge($defaultInfo, array_filter($savedData ?: []));
+        $unitData['principal_photo'] = app(\App\Http\Controllers\SchoolWebsiteController::class)
+            ->resolveUnifiedPrincipalPhoto($cleanCode, $unitData['principal_photo'] ?? '');
         $arrayKeys = [
             'programs', 'facilities', 'ekskul', 'teachers', 'prestasi', 'agenda',
             'announcements', 'gallery', 'videos', 'alumni', 'downloads', 'ebooks',
@@ -935,14 +937,16 @@ class CmsController extends Controller
 
         // 17. Process Kepsek Photo upload
         if ($request->hasFile('principal_photo')) {
-            $compressedPhoto = \App\Services\ImageOptimizer::compress($request->file('principal_photo'), 'uploads/cms', 'kepsek_' . $cleanCode . '_' . uniqid());
+            $compressedPhoto = \App\Services\ImageOptimizer::compress($request->file('principal_photo'), 'uploads/cms', 'kepsek_custom_' . $cleanCode . '_' . uniqid());
             if ($compressedPhoto) {
                 $data['principal_photo'] = $compressedPhoto . '?v=' . time();
             }
         } elseif ($request->filled('principal_photo_url')) {
-            $data['principal_photo'] = $request->input('principal_photo_url');
+            $data['principal_photo'] = app(\App\Http\Controllers\SchoolWebsiteController::class)
+                ->resolveUnifiedPrincipalPhoto($cleanCode, $request->input('principal_photo_url'));
         } elseif (isset($exData['principal_photo'])) {
-            $data['principal_photo'] = $exData['principal_photo'];
+            $data['principal_photo'] = app(\App\Http\Controllers\SchoolWebsiteController::class)
+                ->resolveUnifiedPrincipalPhoto($cleanCode, $exData['principal_photo']);
         }
 
         // 18. Process Hero BG Image (Foto Gedung / Masjid)

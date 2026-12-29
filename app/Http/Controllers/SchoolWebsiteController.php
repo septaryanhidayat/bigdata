@@ -29,6 +29,28 @@ class SchoolWebsiteController extends Controller
         return $fallback;
     }
 
+    public function resolveUnifiedPrincipalPhoto(string $unitCode, ?string $savedPhoto): string
+    {
+        $code = strtolower(trim($unitCode));
+        if ($code === 'kbtkit') {
+            $code = 'tkit';
+        }
+        $unifiedMap = [
+            'tkit' => '/images/principals/kepsek-tkit-robbani.webp?v=2',
+            'sdit' => '/images/principals/kepsek-sdit-robbani.webp?v=2',
+            'smpit' => '/images/principals/kepsek-smpit-robbani.webp?v=2',
+            'smait' => '/images/principals/kepsek-smait-gray.svg?v=2',
+        ];
+        $unifiedDefault = $unifiedMap[$code] ?? '/images/principals/kepsek-smait-gray.svg?v=2';
+
+        $raw = trim((string) $savedPhoto);
+        if ($raw !== '' && str_contains($raw, 'kepsek_custom_')) {
+            return $this->resolvePublicImage($raw, $unifiedDefault);
+        }
+
+        return $unifiedDefault;
+    }
+
     public function index()
     {
         $settings = $this->getSettings();
@@ -482,7 +504,7 @@ class SchoolWebsiteController extends Controller
 
         foreach ($unitCodes as $c) {
             $json = SiteSetting::get("unit_profile_{$c}");
-            $parsed = $json ? json_decode($json, true) : [];
+            $parsed = $json ? (SiteSetting::decodeCleanJson($json) ?: []) : [];
             $filtered = array_filter($parsed ?? [], fn($v) => !is_null($v) && $v !== '');
             $defaultRow = $unitDefaults[$c];
             $schoolRow = $schoolsMap[$c] ?? null;
@@ -503,9 +525,6 @@ class SchoolWebsiteController extends Controller
                 if ($pNameLower === '' || str_contains($pNameLower, 'segera hadir') || str_contains($pNameLower, 'tahap persiapan') || str_contains($pNameLower, 'coming soon') || str_contains($pNameLower, 'ridwan')) {
                     $merged['principal_name'] = 'Fulan';
                 }
-                if (empty($merged['principal_photo']) || str_contains($merged['principal_photo'], 'logo-robbani') || str_contains($merged['principal_photo'], 'avatar-gray-person')) {
-                    $merged['principal_photo'] = '/images/principals/kepsek-smait-gray.svg';
-                }
             }
 
             $merged['akreditasi'] = $merged['akreditasi'] ?? ($merged['badge'] ?? 'Terakreditasi');
@@ -516,11 +535,7 @@ class SchoolWebsiteController extends Controller
             $merged['classrooms_count'] = $schoolRow ? (int) ($schoolRow->classrooms_count ?? 0) : (int) ($merged['classrooms_count'] ?? 0);
 
             $merged['logo'] = $this->resolvePublicImage($merged['logo'] ?? '', $defaultRow['logo']);
-            if (!empty($merged['principal_photo']) || !empty($defaultRow['principal_photo'])) {
-                $merged['principal_photo'] = $this->resolvePublicImage($merged['principal_photo'] ?? '', $defaultRow['principal_photo']);
-            } else {
-                $merged['principal_photo'] = '';
-            }
+            $merged['principal_photo'] = $this->resolveUnifiedPrincipalPhoto($c, $merged['principal_photo'] ?? '');
 
             $unitProfiles[$c] = $merged;
         }
@@ -643,13 +658,7 @@ class SchoolWebsiteController extends Controller
 
         // Get dynamic unit profile override from SiteSetting if available
         $dynamicUnitSetting = SiteSetting::get("unit_profile_{$cleanCode}");
-        $customUnit = null;
-        if ($dynamicUnitSetting) {
-            $customUnit = json_decode($dynamicUnitSetting, true);
-            if (!$customUnit && is_string($dynamicUnitSetting)) {
-                $customUnit = json_decode(stripcslashes($dynamicUnitSetting), true);
-            }
-        }
+        $customUnit = $dynamicUnitSetting ? SiteSetting::decodeCleanJson($dynamicUnitSetting) : null;
 
         if (!$customUnit) {
             $cachePath = database_path('authentic_unit_data.json');
@@ -1065,17 +1074,43 @@ class SchoolWebsiteController extends Controller
                 $val = '/images/avatar-gray-person.svg';
             }
         });
-        $defaultKepsekFallback = $defaultInfo['principal_photo'] ?? ($cleanCode === 'smpit' ? '/images/principals/kepsek-smpit-robbani.webp' : '/images/principals/kepsek-smait-gray.svg');
         if ($cleanCode === 'smait') {
             $pNameNorm = strtolower(trim((string) ($info['principal_name'] ?? '')));
             if ($pNameNorm === '' || str_contains($pNameNorm, 'tahap persiapan') || str_contains($pNameNorm, 'segera hadir') || str_contains($pNameNorm, 'ridwan')) {
                 $info['principal_name'] = 'Fulan';
             }
-            if (empty($info['principal_photo']) || str_contains($info['principal_photo'], 'logo-robbani') || str_contains($info['principal_photo'], 'avatar-gray-person')) {
-                $info['principal_photo'] = '/images/principals/kepsek-smait-gray.svg';
+            if (empty($info['teachers']) || !is_array($info['teachers'])) {
+                $info['teachers'] = $defaultInfo['teachers'] ?? [];
+            } else {
+                foreach ($info['teachers'] as &$smaTc) {
+                    $smaTcName = strtolower(trim((string) ($smaTc['name'] ?? '')));
+                    if ($smaTcName === '' || str_contains($smaTcName, 'ridwan') || str_contains($smaTcName, 'abdullah') || str_contains($smaTcName, 'farhan')) {
+                        $smaTc['name'] = 'Fulan';
+                    }
+                    if (empty($smaTc['photo']) || !str_contains((string) $smaTc['photo'], 'kepsek_custom_')) {
+                        $smaTc['photo'] = '/images/principals/kepsek-smait-gray.svg?v=2';
+                    }
+                }
+                unset($smaTc);
             }
         }
-        $info['principal_photo'] = $this->resolvePublicImage($info['principal_photo'] ?? '', $defaultKepsekFallback);
+        $info['principal_photo'] = $this->resolveUnifiedPrincipalPhoto($cleanCode, $info['principal_photo'] ?? '');
+
+        $principalNameMatchMap = [
+            'tkit' => 'ani oktar',
+            'sdit' => 'nur amalia',
+            'smpit' => 'tia wulandari',
+        ];
+        if (isset($principalNameMatchMap[$cleanCode]) && !empty($info['teachers']) && is_array($info['teachers'])) {
+            $needle = $principalNameMatchMap[$cleanCode];
+            foreach ($info['teachers'] as &$uTc) {
+                $tcLower = strtolower(trim((string) ($uTc['name'] ?? '')));
+                if (str_contains($tcLower, $needle)) {
+                    $uTc['photo'] = $this->resolveUnifiedPrincipalPhoto($cleanCode, $uTc['photo'] ?? '');
+                }
+            }
+            unset($uTc);
+        }
 
         if ($school) {
             $school->name = $info['name'];
