@@ -12,14 +12,14 @@
 
 <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2">
+        <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
             <span class="text-amber-300 font-semibold">Profil Yayasan</span>
         </nav>
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">{{ $foundationProfile['name'] ?? $settings['school_name'] }}</h1>
-        <p class="text-sm text-emerald-100 mt-2 font-light max-w-3xl">
-            {{ $foundationProfile['tagline'] ?? '' }} — Didirikan tahun {{ $foundationProfile['founded_year'] ?? '2014' }} di Indralaya, Kabupaten Ogan Ilir, Sumatera Selatan.
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-center sm:text-left">{{ $foundationProfile['name'] ?? $settings['school_name'] }}</h1>
+        <p class="text-sm text-emerald-100 mt-2 font-light max-w-3xl mx-auto sm:mx-0 text-center sm:text-left">
+            {{ $foundationProfile['tagline'] ?? '' }} - Didirikan tahun {{ $foundationProfile['founded_year'] ?? '2014' }} di Indralaya, Kabupaten Ogan Ilir, Sumatera Selatan.
         </p>
     </div>
 </div>
@@ -38,15 +38,15 @@
                 </span>
             </div>
         </div>
-        <div class="lg:col-span-8 space-y-4">
+        <div class="lg:col-span-8 space-y-4 text-center sm:text-left">
             <span class="inline-block px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-xs font-bold uppercase">Kata Sambutan Resmi</span>
             <h2 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white leading-tight">
-                Membangun Peradaban Rabbani Berbasis Al-Qur'an &amp; Sains Digital
+                Membangun Peradaban Robbani Berbasis Al-Qur'an &amp; Sains Digital
             </h2>
-            <div class="prose-content text-sm leading-relaxed border-l-4 border-[#00843d] pl-4">
-                {!! $foundationProfile['chairman_greeting'] !!}
+            <div class="prose-content text-sm leading-relaxed sm:border-l-4 sm:border-[#00843d] sm:pl-4 text-center sm:text-left">
+                {!! \App\Services\HtmlSanitizer::cleanRichHtml($foundationProfile['chairman_greeting'] ?? '') !!}
             </div>
-            <div class="pt-2 flex flex-wrap gap-3">
+            <div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-3">
                 <a href="{{ route('school.spmb') }}" class="px-6 py-3 rounded-full bg-[#00843d] hover:bg-emerald-800 text-white font-bold text-xs shadow transition inline-flex items-center gap-2">
                     <i class="fa-solid fa-graduation-cap"></i><span>Daftar SPMB Online</span>
                 </a>
@@ -101,7 +101,7 @@
         <a href="{{ route('school.unit.index') }}" class="bg-white dark:bg-[#111a2e] p-6 rounded-3xl border border-gray-100 dark:border-slate-800 hover:border-[#00843d] shadow-sm transition group">
             <i class="fa-solid fa-building-columns text-2xl text-indigo-600 mb-3 block"></i>
             <h3 class="font-bold text-sm text-gray-900 dark:text-white group-hover:text-[#00843d]">4 Unit Pendidikan</h3>
-            <p class="text-xs text-gray-500 dark:text-slate-400 mt-1">KB/TKIT, SDIT, SMPIT &amp; SMAIT.</p>
+            <p class="text-xs text-gray-500 dark:text-slate-400 mt-1">KB/TKIT, SD IT, SMP IT &amp; SMA IT Plus.</p>
         </a>
     </div>
 </div>

@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Kelola Lengkap Web Unit ' . strtoupper($cleanCode))
+@section('title', 'Web Unit ' . strtoupper($cleanCode))
 
 @section('content')
 @php
@@ -51,7 +51,7 @@
 @endphp
 
 <div class="space-y-6" x-data="{
-    activeTab: 'identitas',
+    activeTab: new URLSearchParams(window.location.search).get('tab') || 'identitas',
     teachers: {{ Js::from($teachersList) }},
     programs: {{ Js::from($programsList) }},
     facilities: {{ Js::from($facilitiesList) }},
@@ -75,19 +75,19 @@
         this.teachers.splice(idx, 1);
     },
     addProgram() {
-        this.programs.push({ title: '', icon: '📖', desc: '' });
+        this.programs.push({ title: '', icon: '', desc: '' });
     },
     removeProgram(idx) {
         this.programs.splice(idx, 1);
     },
     addFacility() {
-        this.facilities.push({ title: '', badge: 'Fasilitas Unit', icon: '🏫', desc: '', image: '/images/mockup_desktop_1.png' });
+        this.facilities.push({ title: '', badge: 'Fasilitas Unit', icon: '', desc: '', image: '/images/mockup_desktop_1.png' });
     },
     removeFacility(idx) {
         this.facilities.splice(idx, 1);
     },
     addEkskul() {
-        this.ekskul.push({ title: '', badge: 'Ekstrakurikuler', icon: '⭐', desc: '', image: '/images/mockup_desktop_2.png' });
+        this.ekskul.push({ title: '', badge: 'Ekstrakurikuler', icon: '', desc: '', image: '/images/mockup_desktop_2.png' });
     },
     removeEkskul(idx) {
         this.ekskul.splice(idx, 1);
@@ -168,7 +168,7 @@
                 <span class="text-slate-300">•</span>
                 <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-black text-[10px] uppercase">PORTAL CMS LENGKAP UNIT {{ strtoupper($cleanCode) }}</span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">Kelola Seluruh Tampilan &amp; Menu Web Unit {{ strtoupper($cleanCode) }}</h1>
+            <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">Web Unit {{ strtoupper($cleanCode) }}</h1>
             <p class="text-xs text-slate-600 font-medium mt-0.5">Semua teks, foto, dokumen, video, kurikulum, dan struktur di web unit dapat diedit langsung secara mandiri di sini tanpa hardcode.</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -181,7 +181,6 @@
 
     @if(session('success'))
     <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold flex items-center gap-3 shadow-xs">
-        <span class="text-xl">✅</span>
         <div class="flex-1">
             <div class="font-black text-emerald-950">Berhasil Disimpan!</div>
             <div class="font-normal text-emerald-800">{{ session('success') }}</div>
@@ -196,46 +195,46 @@
         <!-- Tabs Navigation -->
         <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-1 overflow-x-auto no-scrollbar">
             <button type="button" @click="activeTab = 'identitas'" :class="activeTab === 'identitas' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>🏛️</span> <span>Identitas &amp; Kontak</span>
+                <i class="fa-solid fa-landmark"></i> <span>Identitas &amp; Kontak</span>
             </button>
             <button type="button" @click="activeTab = 'hero_status'" :class="activeTab === 'hero_status' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>🎨</span> <span>Banner Hero &amp; Status</span>
+                <i class="fa-solid fa-panorama"></i> <span>Banner Hero &amp; Status</span>
             </button>
             <button type="button" @click="activeTab = 'sambutan'" :class="activeTab === 'sambutan' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>👤</span> <span>Kepala Sekolah</span>
+                <i class="fa-solid fa-user-tie"></i> <span>Kepala Sekolah</span>
             </button>
             <button type="button" @click="activeTab = 'visi_sejarah'" :class="activeTab === 'visi_sejarah' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>🎯</span> <span>Visi, Misi &amp; Sejarah</span>
+                <i class="fa-solid fa-compass"></i> <span>Visi, Misi &amp; Sejarah</span>
             </button>
             <button type="button" @click="activeTab = 'guru'" :class="activeTab === 'guru' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>👨‍🏫</span> <span>Dewan Guru (<span x-text="teachers.length"></span>)</span>
+                <i class="fa-solid fa-chalkboard-user"></i> <span>Dewan Guru (<span x-text="teachers.length"></span>)</span>
             </button>
             <button type="button" @click="activeTab = 'struktur'" :class="activeTab === 'struktur' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>🏢</span> <span>Struktur Organisasi</span>
+                <i class="fa-solid fa-sitemap"></i> <span>Struktur Organisasi</span>
             </button>
             <button type="button" @click="activeTab = 'program_fasilitas'" :class="activeTab === 'program_fasilitas' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>⭐</span> <span>Program &amp; Fasilitas</span>
+                <i class="fa-solid fa-award"></i> <span>Program &amp; Fasilitas</span>
             </button>
             <button type="button" @click="activeTab = 'prestasi'" :class="activeTab === 'prestasi' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>🏆</span> <span>Prestasi (<span x-text="prestasi.length"></span>)</span>
+                <i class="fa-solid fa-trophy"></i> <span>Prestasi (<span x-text="prestasi.length"></span>)</span>
             </button>
             <button type="button" @click="activeTab = 'agenda_pengumuman'" :class="activeTab === 'agenda_pengumuman' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>📅</span> <span>Agenda &amp; Pengumuman</span>
+                <i class="fa-regular fa-calendar-check"></i> <span>Agenda &amp; Pengumuman</span>
             </button>
             <button type="button" @click="activeTab = 'galeri_video'" :class="activeTab === 'galeri_video' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>🖼️</span> <span>Galeri &amp; Video</span>
+                <i class="fa-regular fa-images"></i> <span>Galeri &amp; Video</span>
             </button>
             <button type="button" @click="activeTab = 'unduhan_ebook'" :class="activeTab === 'unduhan_ebook' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>📥</span> <span>Unduhan &amp; E-Book</span>
+                <i class="fa-solid fa-file-arrow-down"></i> <span>Unduhan &amp; E-Book</span>
             </button>
             <button type="button" @click="activeTab = 'mars_logo'" :class="activeTab === 'mars_logo' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>🎵</span> <span>Mars, Hymne &amp; Logo</span>
+                <i class="fa-solid fa-music"></i> <span>Mars, Hymne &amp; Logo</span>
             </button>
             <button type="button" @click="activeTab = 'testimoni'" :class="activeTab === 'testimoni' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>💬</span> <span>Testimoni (<span x-text="alumni.length"></span>)</span>
+                <i class="fa-solid fa-quote-left"></i> <span>Testimoni (<span x-text="alumni.length"></span>)</span>
             </button>
             <button type="button" @click="activeTab = 'statistik'" :class="activeTab === 'statistik' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1.5 cursor-pointer">
-                <span>📊</span> <span>Statistik</span>
+                <i class="fa-solid fa-chart-column"></i> <span>Statistik</span>
             </button>
         </div>
 
@@ -245,7 +244,7 @@
         <div x-show="activeTab === 'identitas'" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-4">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                    <span>🏛️</span> <span>Identitas Utama &amp; Kontak Resmi Unit</span>
+                    <span>Identitas Utama &amp; Kontak Resmi Unit</span>
                 </h3>
                 <p class="text-xs text-slate-500 mt-0.5">Nama sekolah, nomor pokok sekolah nasional (NPSN), akreditasi, dan kanal kontak resmi.</p>
             </div>
@@ -269,6 +268,17 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Slogan / Tagline Khas Unit</label>
                     <input type="text" name="tagline" value="{{ old('tagline', $unitData['tagline'] ?? '') }}" class="w-full text-xs font-semibold rounded-xl border-slate-300 focus:border-emerald-500 focus:ring-emerald-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Label Jenjang Pendidikan</label>
+                    <input type="text" name="level" value="{{ old('level', $unitData['level'] ?? '') }}" placeholder="Contoh: Sekolah Dasar / Sekolah Menengah Pertama" class="w-full text-xs font-semibold rounded-xl border-slate-300 focus:border-emerald-500 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Sistem Pendidikan (Badge Kartu Unit)</label>
+                    <input type="text" name="category_type" value="{{ old('category_type', $unitData['category_type'] ?? 'Fullday School') }}" placeholder="Contoh: Fullday School / Boarding & Fullday" class="w-full text-xs font-semibold rounded-xl border-slate-300 focus:border-emerald-500 focus:ring-emerald-500">
                 </div>
             </div>
 
@@ -299,7 +309,7 @@
 
             <!-- Social Media Section -->
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <span class="text-xs font-black text-slate-800 uppercase tracking-wider block">🔗 Akun Media Sosial Resmi Unit</span>
+                <span class="text-xs font-black text-slate-800 uppercase tracking-wider block">Akun Media Sosial Resmi Unit</span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Instagram URL</label>
@@ -327,14 +337,14 @@
         <div x-show="activeTab === 'hero_status'" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-4">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                    <span>🎨</span> <span>Kustomisasi Banner Hero &amp; Status Operasional Unit</span>
+                    <span>Kustomisasi Banner Hero &amp; Status Operasional Unit</span>
                 </h3>
                 <p class="text-xs text-slate-500 mt-0.5">Atur status pembukaan unit sekolah dan foto-foto representatif di banner utama.</p>
             </div>
 
             <!-- Status Unit Selector -->
             <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
-                <span class="text-xs font-black text-amber-950 uppercase tracking-wider block">⚙️ Status Operasional Unit Web</span>
+                <span class="text-xs font-black text-amber-950 uppercase tracking-wider block">⚙ Status Operasional Unit Web</span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label class="flex items-center gap-2 p-3 bg-white rounded-xl border border-amber-200 cursor-pointer">
                         <input type="radio" name="status" value="AKTIF" {{ ($unitData['status'] ?? 'AKTIF') === 'AKTIF' ? 'checked' : '' }} class="text-emerald-600 focus:ring-emerald-500">
@@ -353,7 +363,7 @@
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold text-amber-900 mb-1">Pesan Pengumuman Status (Tampil jika Belum Dibuka):</label>
-                    <input type="text" name="status_alert_message" value="{{ old('status_alert_message', $unitData['status_alert_message'] ?? '') }}" placeholder="Contoh: SMA IT Robbani saat ini dalam tahap persiapan operasional pembukaan." class="w-full text-xs rounded-xl border-amber-300">
+                    <input type="text" name="status_alert_message" value="{{ old('status_alert_message', $unitData['status_alert_message'] ?? '') }}" placeholder="Contoh: SMA IT Plus Robbani saat ini dalam tahap persiapan operasional pembukaan." class="w-full text-xs rounded-xl border-amber-300">
                 </div>
             </div>
 
@@ -361,7 +371,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Hero BG -->
                 <div class="space-y-3 p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                    <label class="block text-xs font-black text-slate-800 uppercase">🏛️ Background Hero Banner (Gedung/Masjid):</label>
+                    <label class="block text-xs font-black text-slate-800 uppercase">Background Hero Banner (Gedung/Masjid):</label>
                     <div class="h-32 rounded-xl overflow-hidden border border-slate-300 bg-slate-900 flex items-center justify-center">
                         <img src="{{ asset($unitData['hero_bg_image'] ?? '/images/logo-robbani-official.png') }}" class="w-full h-full object-cover opacity-80" onerror="this.src='/images/logo-robbani-official.png'">
                     </div>
@@ -374,7 +384,7 @@
 
                 <!-- Hero Main Image -->
                 <div class="space-y-3 p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                    <label class="block text-xs font-black text-slate-800 uppercase">🎓 Foto Utama Hero Banner (Siswa / Visual):</label>
+                    <label class="block text-xs font-black text-slate-800 uppercase">Foto Utama Hero Banner (Siswa / Visual):</label>
                     <div class="h-32 rounded-xl overflow-hidden border border-slate-300 bg-slate-900 flex items-center justify-center">
                         <img src="{{ asset($unitData['hero_image'] ?? '/images/logo-robbani-official.png') }}" class="w-full h-full object-cover" onerror="this.src='/images/logo-robbani-official.png'">
                     </div>
@@ -387,7 +397,7 @@
 
                 <!-- Campus Photo -->
                 <div class="space-y-3 p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                    <label class="block text-xs font-black text-slate-800 uppercase">🏫 Foto Kampus / Lingkungan Sekolah:</label>
+                    <label class="block text-xs font-black text-slate-800 uppercase">Foto Kampus / Lingkungan Sekolah:</label>
                     <div class="h-32 rounded-xl overflow-hidden border border-slate-300 bg-slate-900 flex items-center justify-center">
                         <img src="{{ asset($unitData['campus_photo'] ?? '/images/logo-robbani-official.png') }}" class="w-full h-full object-cover" onerror="this.src='/images/logo-robbani-official.png'">
                     </div>
@@ -400,7 +410,7 @@
 
                 <!-- SPMB Flyer -->
                 <div class="space-y-3 p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                    <label class="block text-xs font-black text-slate-800 uppercase">🎯 Brosur / Flyer Resmi SPMB Unit:</label>
+                    <label class="block text-xs font-black text-slate-800 uppercase">Brosur / Flyer Resmi SPMB Unit:</label>
                     <div class="h-32 rounded-xl overflow-hidden border border-slate-300 bg-slate-900 flex items-center justify-center">
                         <img src="{{ asset($unitData['flyer'] ?? '/images/spmb/banner_spmb_official.jpg') }}" class="w-full h-full object-cover" onerror="this.src='/images/logo-robbani-official.png'">
                     </div>
@@ -419,7 +429,7 @@
         <div x-show="activeTab === 'sambutan'" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-4">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                    <span>👤</span> <span>Kepala Sekolah &amp; Sambutan Resmi</span>
+                    <span>Kepala Sekolah &amp; Sambutan Resmi</span>
                 </h3>
                 <p class="text-xs text-slate-500 mt-0.5">Informasi profil pimpinan unit serta teks sambutan yang tampil di halaman Sambutan dan Beranda.</p>
             </div>
@@ -436,12 +446,15 @@
             </div>
 
             <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                <label class="block text-xs font-bold text-slate-700 mb-2">Foto Kepala Sekolah:</label>
-                <div class="flex items-center gap-4">
-                    <img src="{{ asset($unitData['principal_photo'] ?? '/images/avatar-gray-person.svg') }}" class="w-16 h-16 rounded-2xl object-cover border border-slate-300 shrink-0" onerror="this.src='/images/avatar-gray-person.svg'">
-                    <div class="flex-1">
-                        <input type="file" name="principal_photo" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white">
+                <label class="block text-xs font-bold text-slate-700 mb-2">Foto Kepala Sekolah (Tampil di Beranda Web Utama, Halaman Unit &amp; Portal Unit):</label>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="w-28 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-emerald-500 bg-slate-900 shrink-0 shadow-sm">
+                        <img id="unitKepsekPreview" src="{{ asset(ltrim($unitData['principal_photo'] ?? '/images/avatar-gray-person.svg', '/')) }}" class="w-full h-full object-cover object-top" onerror="this.src='/images/avatar-gray-person.svg'">
+                    </div>
+                    <div class="flex-1 space-y-1.5">
+                        <input type="file" name="principal_photo"accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white file:font-bold cursor-pointer" onchange="if(this.files&&this.files[0]){const r=new FileReader();r.onload=e=> document.getElementById('unitKepsekPreview').src=e.target.result;r.readAsDataURL(this.files[0]);}">
                         <input type="hidden" name="principal_photo_url" value="{{ $unitData['principal_photo'] ?? '' }}">
+                        <p class="text-[11px] text-slate-500">Rasio potret 4:5 direkomendasikan agar foto Kepala Sekolah tampil proporsional di kartu Unit Pendidikan SIT Robbani.</p>
                     </div>
                 </div>
             </div>
@@ -458,7 +471,7 @@
         <div x-show="activeTab === 'visi_sejarah'" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-4">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                    <span>🎯</span> <span>Visi, Misi &amp; Sejarah Singkat Unit</span>
+                    <span>Visi, Misi &amp; Sejarah Singkat Unit</span>
                 </h3>
                 <p class="text-xs text-slate-500 mt-0.5">Pedoman filosofis institusi dan narasi sejarah perkembangan unit.</p>
             </div>
@@ -475,7 +488,7 @@
 
             <!-- History Section -->
             <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
-                <span class="text-xs font-black text-slate-800 uppercase tracking-wider block">📜 Jejak Langkah &amp; Sejarah Unit</span>
+                <span class="text-xs font-black text-slate-800 uppercase tracking-wider block">Jejak Langkah &amp; Sejarah Unit</span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Judul Sejarah</label>
@@ -510,7 +523,7 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                     <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                        <span>👨‍🏫</span> <span>Dewan Guru &amp; Tenaga Kependidikan Unit</span>
+                        <span>Dewan Guru &amp; Tenaga Kependidikan Unit</span>
                     </h3>
                     <p class="text-xs text-slate-500 mt-0.5">Kelola foto, nama guru, serta jabatan yang tampil di halaman Dewan Guru dan Beranda.</p>
                 </div>
@@ -524,7 +537,7 @@
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                         <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                             <span class="text-xs font-black text-slate-800" x-text="'Guru / Pendidik #' + (index + 1)"></span>
-                            <button type="button" @click="removeTeacher(index)" class="text-xs text-rose-600 hover:text-rose-800 font-bold">🗑️ Hapus</button>
+                            <button type="button" @click="removeTeacher(index)" class="text-xs text-rose-600 hover:text-rose-800 font-bold">Hapus</button>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
@@ -557,7 +570,7 @@
         <div x-show="activeTab === 'struktur'" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-4">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                    <span>🏢</span> <span>Bagan Struktur Organisasi Satuan Pendidikan</span>
+                    <span>Bagan Struktur Organisasi Satuan Pendidikan</span>
                 </h3>
                 <p class="text-xs text-slate-500 mt-0.5">Kelola nama pimpinan yayasan, komite sekolah, jajaran wakil kepala sekolah, dan pelaksana teknis.</p>
             </div>
@@ -565,12 +578,12 @@
             <!-- Yayasan & Komite -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-                    <span class="text-xs font-black text-slate-800 uppercase block">🏛️ Badan Penyelenggara (Yayasan)</span>
+                    <span class="text-xs font-black text-slate-800 uppercase block">Badan Penyelenggara (Yayasan)</span>
                     <input type="text" name="org_foundation_name" value="{{ old('org_foundation_name', $orgStructure['foundation_name'] ?? 'Yayasan Generasi Robbani') }}" placeholder="Nama Yayasan" class="w-full text-xs rounded-xl border-slate-300">
                     <input type="text" name="org_foundation_leader" value="{{ old('org_foundation_leader', $orgStructure['foundation_leader'] ?? 'Sughesti Wulandari, S.Pd') }}" placeholder="Nama Ketua Yayasan" class="w-full text-xs rounded-xl border-slate-300">
                 </div>
                 <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-                    <span class="text-xs font-black text-slate-800 uppercase block">🤝 Mitra Sinergi (Komite)</span>
+                    <span class="text-xs font-black text-slate-800 uppercase block">Mitra Sinergi (Komite)</span>
                     <input type="text" name="org_committee_name" value="{{ old('org_committee_name', $orgStructure['committee_name'] ?? 'Komite Sekolah') }}" placeholder="Nama Komite" class="w-full text-xs rounded-xl border-slate-300">
                     <input type="text" name="org_committee_sub" value="{{ old('org_committee_sub', $orgStructure['committee_sub'] ?? 'Perwakilan Orang Tua & Tokoh') }}" placeholder="Sub-keterangan" class="w-full text-xs rounded-xl border-slate-300">
                 </div>
@@ -579,7 +592,7 @@
             <!-- Jajaran Waka & Koordinator -->
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-black text-slate-800 uppercase">👥 Jajaran Wakil Kepala Sekolah (Waka)</span>
+                    <span class="text-xs font-black text-slate-800 uppercase">Jajaran Wakil Kepala Sekolah (Waka)</span>
                     <button type="button" @click="addOrgWaka()" class="text-xs text-emerald-600 hover:text-emerald-800 font-bold">➕ Tambah Waka</button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -600,7 +613,7 @@
             <!-- Pelaksana Teknis -->
             <div class="space-y-3 pt-2">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-black text-slate-800 uppercase">🛠️ Pelaksana Teknis &amp; Staf</span>
+                    <span class="text-xs font-black text-slate-800 uppercase">Pelaksana Teknis &amp; Staf</span>
                     <button type="button" @click="addOrgStaff()" class="text-xs text-emerald-600 hover:text-emerald-800 font-bold">➕ Tambah Staf Teknis</button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -627,7 +640,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>⭐</span> <span>Program Unggulan Khas Unit</span>
+                            <span>Program Unggulan Khas Unit</span>
                         </h3>
                         <p class="text-xs text-slate-500">Program khas pembeda satuan pendidikan (Tahfidz, Billingual, dsb).</p>
                     </div>
@@ -638,10 +651,10 @@
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-700" x-text="'Program #' + (index + 1)"></span>
-                                <button type="button" @click="removeProgram(index)" class="text-xs text-rose-600 font-bold">🗑️ Hapus</button>
+                                <button type="button" @click="removeProgram(index)" class="text-xs text-rose-600 font-bold">Hapus</button>
                             </div>
                             <div class="flex items-center gap-2">
-                                <input type="text" :name="'programs[' + index + '][icon]'" x-model="prog.icon" placeholder="📖" class="w-16 text-center text-xs font-bold rounded-xl border-slate-300">
+                                <input type="text" :name="'programs[' + index + '][icon]'" x-model="prog.icon" placeholder="" class="w-16 text-center text-xs font-bold rounded-xl border-slate-300">
                                 <input type="text" :name="'programs[' + index + '][title]'" x-model="prog.title" placeholder="Judul Program" class="w-full text-xs font-bold rounded-xl border-slate-300">
                             </div>
                             <textarea :name="'programs[' + index + '][desc]'" x-model="prog.desc" rows="2" placeholder="Uraian program..." class="w-full text-xs rounded-xl border-slate-300"></textarea>
@@ -655,7 +668,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>🏫</span> <span>Fasilitas &amp; Sarana Prasarana</span>
+                            <span>Fasilitas &amp; Sarana Prasarana</span>
                         </h3>
                         <p class="text-xs text-slate-500">Gedung, laboratorium, masjid, ruang kelas AC, lapangan dsb.</p>
                     </div>
@@ -666,10 +679,10 @@
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-700" x-text="'Fasilitas #' + (index + 1)"></span>
-                                <button type="button" @click="removeFacility(index)" class="text-xs text-rose-600 font-bold">🗑️ Hapus</button>
+                                <button type="button" @click="removeFacility(index)" class="text-xs text-rose-600 font-bold">Hapus</button>
                             </div>
                             <div class="grid grid-cols-3 gap-2">
-                                <input type="text" :name="'facilities[' + index + '][icon]'" x-model="fac.icon" placeholder="🏫" class="text-center text-xs font-bold rounded-xl border-slate-300">
+                                <input type="text" :name="'facilities[' + index + '][icon]'" x-model="fac.icon" placeholder="" class="text-center text-xs font-bold rounded-xl border-slate-300">
                                 <input type="text" :name="'facilities[' + index + '][badge]'" x-model="fac.badge" placeholder="Badge Kategori" class="col-span-2 text-xs rounded-xl border-slate-300">
                             </div>
                             <input type="text" :name="'facilities[' + index + '][title]'" x-model="fac.title" placeholder="Nama Fasilitas" class="w-full text-xs font-bold rounded-xl border-slate-300">
@@ -691,7 +704,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>🏹</span> <span>Ekstrakurikuler &amp; Life Skill</span>
+                            <span>Ekstrakurikuler &amp; Life Skill</span>
                         </h3>
                         <p class="text-xs text-slate-500">Pramuka SIT, Panahan, Futsal, Robotik, Karya Ilmiah dsb.</p>
                     </div>
@@ -702,10 +715,10 @@
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-700" x-text="'Ekskul #' + (index + 1)"></span>
-                                <button type="button" @click="removeEkskul(index)" class="text-xs text-rose-600 font-bold">🗑️ Hapus</button>
+                                <button type="button" @click="removeEkskul(index)" class="text-xs text-rose-600 font-bold">Hapus</button>
                             </div>
                             <div class="grid grid-cols-3 gap-2">
-                                <input type="text" :name="'ekskul[' + index + '][icon]'" x-model="eks.icon" placeholder="🏹" class="text-center text-xs font-bold rounded-xl border-slate-300">
+                                <input type="text" :name="'ekskul[' + index + '][icon]'" x-model="eks.icon" placeholder="" class="text-center text-xs font-bold rounded-xl border-slate-300">
                                 <input type="text" :name="'ekskul[' + index + '][badge]'" x-model="eks.badge" placeholder="Badge Kategori" class="col-span-2 text-xs rounded-xl border-slate-300">
                             </div>
                             <input type="text" :name="'ekskul[' + index + '][title]'" x-model="eks.title" placeholder="Nama Ekstrakurikuler" class="w-full text-xs font-bold rounded-xl border-slate-300">
@@ -730,7 +743,7 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                     <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                        <span>🏆</span> <span>Prestasi Siswa &amp; Santri Unit</span>
+                        <span>Prestasi Siswa &amp; Santri Unit</span>
                     </h3>
                     <p class="text-xs text-slate-500 mt-0.5">Kelola capaian juara kompetisi akademik, sains, tahfidz, dan olahraga.</p>
                 </div>
@@ -742,7 +755,7 @@
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-slate-700" x-text="'Prestasi #' + (index + 1)"></span>
-                            <button type="button" @click="removePrestasi(index)" class="text-xs text-rose-600 font-bold">🗑️ Hapus</button>
+                            <button type="button" @click="removePrestasi(index)" class="text-xs text-rose-600 font-bold">Hapus</button>
                         </div>
                         <input type="text" :name="'prestasi[' + index + '][title]'" x-model="pr.title" placeholder="Nama Prestasi & Kompetisi" class="w-full text-xs font-bold rounded-xl border-slate-300">
                         <div class="grid grid-cols-3 gap-2">
@@ -772,7 +785,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>📅</span> <span>Agenda &amp; Kalender Akademik</span>
+                            <span>Agenda &amp; Kalender Akademik</span>
                         </h3>
                         <p class="text-xs text-slate-500">Jadwal ujian, mabit, pembagian rapor, dan kegiatan sekolah.</p>
                     </div>
@@ -783,7 +796,7 @@
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-700" x-text="'Agenda #' + (index + 1)"></span>
-                                <button type="button" @click="removeAgenda(index)" class="text-xs text-rose-600 font-bold">🗑️ Hapus</button>
+                                <button type="button" @click="removeAgenda(index)" class="text-xs text-rose-600 font-bold">Hapus</button>
                             </div>
                             <input type="text" :name="'agenda[' + index + '][title]'" x-model="ag.title" placeholder="Nama Kegiatan / Agenda" class="w-full text-xs font-bold rounded-xl border-slate-300">
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -802,7 +815,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>📢</span> <span>Pengumuman Resmi Sekolah</span>
+                            <span>Pengumuman Resmi Sekolah</span>
                         </h3>
                         <p class="text-xs text-slate-500">Kabar resmi dari kepala sekolah dan tata usaha untuk wali murid & siswa.</p>
                     </div>
@@ -813,7 +826,7 @@
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-700" x-text="'Pengumuman #' + (index + 1)"></span>
-                                <button type="button" @click="removeAnnouncement(index)" class="text-xs text-rose-600 font-bold">🗑️ Hapus</button>
+                                <button type="button" @click="removeAnnouncement(index)" class="text-xs text-rose-600 font-bold">Hapus</button>
                             </div>
                             <input type="text" :name="'announcements[' + index + '][title]'" x-model="an.title" placeholder="Judul Surat Pengumuman" class="w-full text-xs font-bold rounded-xl border-slate-300">
                             <div class="grid grid-cols-2 gap-2">
@@ -836,7 +849,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>🖼️</span> <span>Galeri Foto Dokumentasi Unit</span>
+                            <span>Galeri Foto Dokumentasi Unit</span>
                         </h3>
                         <p class="text-xs text-slate-500">Momen pembelajaran, outbond, tahfidz camp, dan wisuda.</p>
                     </div>
@@ -847,7 +860,7 @@
                         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-700" x-text="'Foto #' + (index + 1)"></span>
-                                <button type="button" @click="removeGallery(index)" class="text-xs text-rose-600 font-bold">🗑️</button>
+                                <button type="button" @click="removeGallery(index)" class="text-xs text-rose-600 font-bold"></button>
                             </div>
                             <input type="text" :name="'gallery[' + index + '][title]'" x-model="gl.title" placeholder="Judul Foto" class="w-full text-xs font-bold rounded-xl border-slate-300">
                             <input type="text" :name="'gallery[' + index + '][category]'" x-model="gl.category" placeholder="Kategori Kegiatan" class="w-full text-xs rounded-xl border-slate-300">
@@ -868,7 +881,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>🎥</span> <span>Dokumentasi Video YouTube</span>
+                            <span>Dokumentasi Video YouTube</span>
                         </h3>
                         <p class="text-xs text-slate-500">Video profil, wisuda tahfidz, dan liputan kegiatan sekolah.</p>
                     </div>
@@ -879,7 +892,7 @@
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-700" x-text="'Video #' + (index + 1)"></span>
-                                <button type="button" @click="removeVideo(index)" class="text-xs text-rose-600 font-bold">🗑️ Hapus</button>
+                                <button type="button" @click="removeVideo(index)" class="text-xs text-rose-600 font-bold">Hapus</button>
                             </div>
                             <input type="text" :name="'videos[' + index + '][title]'" x-model="vd.title" placeholder="Judul Video" class="w-full text-xs font-bold rounded-xl border-slate-300">
                             <input type="url" :name="'videos[' + index + '][url]'" x-model="vd.url" placeholder="https://www.youtube.com/watch?v=..." class="w-full text-xs rounded-xl border-slate-300">
@@ -899,7 +912,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>📥</span> <span>Pusat Unduhan Berkas &amp; Formulir</span>
+                            <span>Pusat Unduhan Berkas &amp; Formulir</span>
                         </h3>
                         <p class="text-xs text-slate-500">Brosur SPMB, formulir pendaftaran, kalender pendidikan, dan panduan akademik.</p>
                     </div>
@@ -910,7 +923,7 @@
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-700" x-text="'Dokumen #' + (index + 1)"></span>
-                                <button type="button" @click="removeDownload(index)" class="text-xs text-rose-600 font-bold">🗑️ Hapus</button>
+                                <button type="button" @click="removeDownload(index)" class="text-xs text-rose-600 font-bold">Hapus</button>
                             </div>
                             <input type="text" :name="'downloads[' + index + '][title]'" x-model="dw.title" placeholder="Judul Dokumen / Brosur" class="w-full text-xs font-bold rounded-xl border-slate-300">
                             <div class="grid grid-cols-3 gap-2">
@@ -934,7 +947,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>📚</span> <span>Katalog E-Book &amp; Modul Ajar Digital</span>
+                            <span>Katalog E-Book &amp; Modul Ajar Digital</span>
                         </h3>
                         <p class="text-xs text-slate-500">Modul tematik, mutaba'ah BPI, panduan ibadah, dan e-book karya guru.</p>
                     </div>
@@ -945,7 +958,7 @@
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-700" x-text="'E-Book #' + (index + 1)"></span>
-                                <button type="button" @click="removeEbook(index)" class="text-xs text-rose-600 font-bold">🗑️ Hapus</button>
+                                <button type="button" @click="removeEbook(index)" class="text-xs text-rose-600 font-bold">Hapus</button>
                             </div>
                             <input type="text" :name="'ebooks[' + index + '][title]'" x-model="eb.title" placeholder="Judul Buku / Modul" class="w-full text-xs font-bold rounded-xl border-slate-300">
                             <div class="grid grid-cols-2 gap-2">
@@ -979,7 +992,7 @@
             <div class="space-y-4">
                 <div class="border-b border-slate-100 pb-3">
                     <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                        <span>🎵</span> <span>Mars JSIT Indonesia &amp; Hymne Sekolah</span>
+                        <span>Mars JSIT Indonesia &amp; Hymne Sekolah</span>
                     </h3>
                     <p class="text-xs text-slate-500">Pengaturan video resmi YouTube, pemutar audio, serta bait lirik resmi.</p>
                 </div>
@@ -1012,7 +1025,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>🛡️</span> <span>Identitas Visual &amp; Makna Elemen Logo</span>
+                            <span>Identitas Visual &amp; Makna Elemen Logo</span>
                         </h3>
                         <p class="text-xs text-slate-500">Filosofi setiap komponen lambang resmi unit.</p>
                     </div>
@@ -1048,7 +1061,7 @@
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-bold text-slate-700" x-text="'Elemen #' + (index + 1)"></span>
-                                <button type="button" @click="removeLogoComp(index)" class="text-xs text-rose-600 font-bold">🗑️</button>
+                                <button type="button" @click="removeLogoComp(index)" class="text-xs text-rose-600 font-bold"></button>
                             </div>
                             <div class="flex items-center gap-2">
                                 <input type="text" :name="'logo_components[' + index + '][icon]'" x-model="comp.icon" placeholder="fa-solid fa-mosque" class="w-40 text-xs rounded-xl border-slate-300">
@@ -1068,7 +1081,7 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                     <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                        <span>💬</span> <span>Testimoni Tokoh, Wali Murid &amp; Alumni</span>
+                        <span>Testimoni Tokoh, Wali Murid &amp; Alumni</span>
                     </h3>
                     <p class="text-xs text-slate-500 mt-0.5">Ulasan dan kesan positif dari wali murid dan alumni untuk memperkuat kepercayaan publik.</p>
                 </div>
@@ -1080,12 +1093,12 @@
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-slate-700" x-text="'Testimoni #' + (index + 1)"></span>
-                            <button type="button" @click="removeAlumni(index)" class="text-xs text-rose-600 font-bold">🗑️ Hapus</button>
+                            <button type="button" @click="removeAlumni(index)" class="text-xs text-rose-600 font-bold">Hapus</button>
                         </div>
                         <input type="text" :name="'alumni[' + index + '][name]'" x-model="al.name" placeholder="Nama Lengkap Wali / Alumni" class="w-full text-xs font-bold rounded-xl border-slate-300">
                         <div class="grid grid-cols-3 gap-2">
                             <input type="text" :name="'alumni[' + index + '][title]'" x-model="al.title" placeholder="Profesi / Status" class="col-span-2 text-xs rounded-xl border-slate-300">
-                            <input type="number" min="1" max="5" :name="'alumni[' + index + '][stars]'" x-model="al.stars" placeholder="⭐ (5)" class="text-center text-xs rounded-xl border-slate-300">
+                            <input type="number"min="1"max="5" :name="'alumni[' + index + '][stars]'" x-model="al.stars" placeholder="(5)" class="text-center text-xs rounded-xl border-slate-300">
                         </div>
                         <textarea :name="'alumni[' + index + '][text]'" x-model="al.text" rows="3" placeholder="Isi testimoni..." class="w-full text-xs rounded-xl border-slate-300"></textarea>
                         <div class="flex items-center gap-2 pt-1">
@@ -1106,7 +1119,7 @@
         <div x-show="activeTab === 'statistik'" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-4">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                    <span>📊</span> <span>Statistik &amp; Capaian Utama Unit</span>
+                    <span>Statistik &amp; Capaian Utama Unit</span>
                 </h3>
                 <p class="text-xs text-slate-500 mt-0.5">Angka metrik yang tampil di counter statistik beranda unit sekolah.</p>
             </div>

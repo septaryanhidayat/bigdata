@@ -1,9 +1,16 @@
 @php
     $phoneRaw = $settings['contact_phone'] ?? '0811-747-472';
     $phoneDigits = preg_replace('/[^0-9]/', '', $phoneRaw);
-    $waDigits = str_starts_with($phoneDigits, '0') ? ('62' . substr($phoneDigits, 1)) : ($phoneDigits ?: '62811747472');
+    $waRaw = preg_replace('/[^0-9]/', '', $settings['contact_whatsapp'] ?? '');
+    $waDigits = !empty($waRaw)
+        ? (str_starts_with($waRaw, '0') ? ('62' . substr($waRaw, 1)) : $waRaw)
+        : (str_starts_with($phoneDigits, '0') ? ('62' . substr($phoneDigits, 1)) : ($phoneDigits ?: '62811747472'));
     $emailOfficial = $settings['contact_email'] ?? 'info@sitrobbani.sch.id';
     $addressMini = $settings['contact_address'] ?? 'Indralaya, Kab. Ogan Ilir, Sumatera Selatan';
+    $socialYt = $settings['social_youtube'] ?? 'https://www.youtube.com/@sitrobbanioganilir8496';
+    $socialIg = $settings['social_instagram'] ?? 'https://instagram.com/sitrobbani';
+    $socialFb = $settings['social_facebook'] ?? 'https://facebook.com/sitrobbani';
+    $socialTt = $settings['social_tiktok'] ?? '';
 
     $isHome = request()->routeIs('home');
     $isProfil = request()->routeIs('school.profil', 'school.sambutan', 'school.visi-misi', 'school.sejarah', 'school.pimpinan', 'school.fasilitas');
@@ -34,15 +41,26 @@
         </div>
 
         <div class="flex items-center space-x-3 shrink-0">
-            <a href="https://www.youtube.com/@sitrobbanioganilir8496" target="_blank" rel="noopener" class="text-emerald-200 hover:text-[#f59e0b] transition" aria-label="YouTube SIT Robbani" title="YouTube">
+            @if(!empty($socialYt))
+            <a href="{{ $socialYt }}" target="_blank" rel="noopener" class="text-emerald-200 hover:text-[#f59e0b] transition" aria-label="YouTube SIT Robbani" title="YouTube">
                 <i class="fa-brands fa-youtube"></i>
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="text-emerald-200 hover:text-[#f59e0b] transition" aria-label="Instagram SIT Robbani" title="Instagram">
+            @endif
+            @if(!empty($socialIg))
+            <a href="{{ $socialIg }}" target="_blank" rel="noopener" class="text-emerald-200 hover:text-[#f59e0b] transition" aria-label="Instagram SIT Robbani" title="Instagram">
                 <i class="fa-brands fa-instagram"></i>
             </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="text-emerald-200 hover:text-[#f59e0b] transition" aria-label="Facebook SIT Robbani" title="Facebook">
+            @endif
+            @if(!empty($socialFb))
+            <a href="{{ $socialFb }}" target="_blank" rel="noopener" class="text-emerald-200 hover:text-[#f59e0b] transition" aria-label="Facebook SIT Robbani" title="Facebook">
                 <i class="fa-brands fa-facebook-f"></i>
             </a>
+            @endif
+            @if(!empty($socialTt))
+            <a href="{{ $socialTt }}" target="_blank" rel="noopener" class="text-emerald-200 hover:text-[#f59e0b] transition" aria-label="TikTok SIT Robbani" title="TikTok">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+            @endif
             <span class="text-emerald-800">|</span>
             <a href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener" class="text-emerald-200 hover:text-[#f59e0b] transition flex items-center space-x-1.5 font-semibold">
                 <i class="fa-brands fa-whatsapp text-emerald-400"></i>
@@ -136,9 +154,9 @@
                             @php
                                 $navUnits = [
                                     ['code' => 'tkit', 'name' => 'KB / TKIT Robbani', 'tag' => 'PAUD', 'sub' => 'Pendidikan Anak Usia Dini'],
-                                    ['code' => 'sdit', 'name' => 'SDIT Robbani', 'tag' => 'SD', 'sub' => 'Sekolah Dasar Islam Terpadu'],
-                                    ['code' => 'smpit', 'name' => 'SMPIT Robbani', 'tag' => 'SMP', 'sub' => 'Sekolah Menengah Pertama'],
-                                    ['code' => 'smait', 'name' => 'SMAIT Robbani', 'tag' => 'SMA', 'sub' => 'Sekolah Menengah Atas'],
+                                    ['code' => 'sdit', 'name' => 'SD IT Robbani', 'tag' => 'SD', 'sub' => 'Sekolah Dasar Islam Terpadu'],
+                                    ['code' => 'smpit', 'name' => 'SMP IT Robbani', 'tag' => 'SMP', 'sub' => 'Sekolah Menengah Pertama'],
+                                    ['code' => 'smait', 'name' => 'SMA IT Plus Robbani', 'tag' => 'SMA', 'sub' => 'Sekolah Menengah Atas'],
                                 ];
                             @endphp
                             @foreach($navUnits as $nu)
@@ -374,9 +392,9 @@
             <div class="pl-8 pt-1 pb-1 space-y-1 text-xs font-semibold">
                 <a @click="mobileMenuOpen = false" href="{{ route('school.unit.index') }}" class="block py-2 font-bold text-[#00843d] dark:text-emerald-400">Katalog Semua Unit</a>
                 <a @click="mobileMenuOpen = false" href="{{ route('school.unit', 'tkit') }}" class="block py-2 hover:text-[#00843d]">KB / TKIT Robbani</a>
-                <a @click="mobileMenuOpen = false" href="{{ route('school.unit', 'sdit') }}" class="block py-2 hover:text-[#00843d]">SDIT Robbani</a>
-                <a @click="mobileMenuOpen = false" href="{{ route('school.unit', 'smpit') }}" class="block py-2 hover:text-[#00843d]">SMPIT Robbani</a>
-                <a @click="mobileMenuOpen = false" href="{{ route('school.unit', 'smait') }}" class="block py-2 hover:text-[#00843d]">SMAIT Robbani</a>
+                <a @click="mobileMenuOpen = false" href="{{ route('school.unit', 'sdit') }}" class="block py-2 hover:text-[#00843d]">SD IT Robbani</a>
+                <a @click="mobileMenuOpen = false" href="{{ route('school.unit', 'smpit') }}" class="block py-2 hover:text-[#00843d]">SMP IT Robbani</a>
+                <a @click="mobileMenuOpen = false" href="{{ route('school.unit', 'smait') }}" class="block py-2 hover:text-[#00843d]">SMA IT Plus Robbani</a>
             </div>
         </details>
 

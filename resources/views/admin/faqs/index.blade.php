@@ -1,11 +1,11 @@
 @extends('admin.layout')
 
-@section('title', 'Kelola Pertanyaan FAQ')
+@section('title', 'FAQ')
 
 @section('content')
 <div class="space-y-6">
     <div>
-        <h1 class="text-2xl font-black text-slate-900 tracking-tight">Manajemen FAQ (Tanya Jawab)</h1>
+        <h1 class="text-2xl font-black text-slate-900 tracking-tight">FAQ</h1>
         <p class="text-xs text-slate-600 font-medium mt-1">Tambah atau hapus daftar pertanyaan yang sering diajukan pada landing page.</p>
     </div>
 

@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth light">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <title>Verifikasi & Akses Pendaftaran SPMB - {{ $registration->registration_number }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -34,6 +34,7 @@
         .delay-400 { transition-delay: 400ms; }
         .delay-500 { transition-delay: 500ms; }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body class="antialiased min-h-screen pb-16 flex flex-col justify-between">
 
@@ -120,13 +121,13 @@
         <!-- Detailed Summary Card -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-6 text-xs">
             <h3 class="text-sm font-black text-slate-900 border-b pb-3 border-slate-200 flex items-center justify-between">
-                <span>📋 Rincian Data Lengkap Pendaftaran Ananda</span>
+                <span>Rincian Data Lengkap Pendaftaran Ananda</span>
                 <span class="text-emerald-700 font-bold uppercase">UNIT {{ $registration->target_level }}</span>
             </h3>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <span class="font-black text-[10px] text-emerald-800 uppercase block">🎓 Data Calon Siswa (Ananda)</span>
+                    <span class="font-black text-[10px] text-emerald-800 uppercase block">Data Calon Siswa (Ananda)</span>
                     <p class="font-bold text-slate-900">Nama Akta: <span class="font-black text-slate-900">{{ $registration->full_name }}</span></p>
                     <p class="text-slate-600">NIK Siswa / NISN: <span class="font-mono font-bold text-slate-800">{{ $d['nik_siswa'] ?? '-' }} / {{ $d['nisn'] ?? '-' }}</span></p>
                     <p class="text-slate-600">TTL / JK: <span class="font-bold text-slate-800">{{ $d['tempat_lahir'] ?? '-' }}, {{ isset($d['tanggal_lahir']) ? \Carbon\Carbon::parse($d['tanggal_lahir'])->translatedFormat('d F Y') : '-' }} ({{ $d['jenis_kelamin'] ?? '-' }})</span></p>
@@ -134,7 +135,7 @@
                 </div>
 
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <span class="font-black text-[10px] text-orange-800 uppercase block">👨‍👩‍👦 Data Orang Tua Kandung</span>
+                    <span class="font-black text-[10px] text-orange-800 uppercase block">Data Orang Tua Kandung</span>
                     <p class="font-bold text-slate-900">Ayah Kandung: <span class="font-black text-slate-900">{{ $registration->parent_name }}</span></p>
                     <p class="text-slate-600">No. WhatsApp Ayah: <span class="font-mono font-bold text-slate-900">{{ $registration->phone_number }}</span></p>
                     <p class="text-slate-600">Ibu Kandung: <span class="font-bold text-slate-900">{{ $d['nama_ibu'] ?? '-' }}</span></p>
@@ -143,7 +144,7 @@
             </div>
 
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                <span class="font-black text-[10px] text-teal-800 uppercase block">🏡 Alamat Domisili Tempat Tinggal</span>
+                <span class="font-black text-[10px] text-teal-800 uppercase block">Alamat Domisili Tempat Tinggal</span>
                 <p class="font-bold text-slate-900">{{ $d['alamat'] ?? '-' }}</p>
                 <p class="text-slate-600">Kelurahan: {{ $d['kelurahan'] ?? '-' }} | Kecamatan: {{ $d['kecamatan'] ?? 'Indralaya Utara' }} | Kab: {{ $d['kabupaten'] ?? 'Ogan Ilir' }}</p>
             </div>
@@ -151,11 +152,11 @@
             <!-- Action Buttons: Download PDF & WhatsApp Panitia -->
             <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200">
                 <a href="{{ route('school.spmb.download-pdf', $registration->id) }}" target="_blank" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-xs shadow-lg transition-all flex items-center justify-center gap-2">
-                    <span>🖨️</span> Cetak / Re-Download Bukti Registrasi PDF
+                    Cetak / Re-Download Bukti Registrasi PDF
                 </a>
 
                 <a href="https://api.whatsapp.com/send?phone={{ $unitWa['clean'] }}&text=Halo%20Panitia%20SPMB%20SIT%20Robbani,%20saya%20sudah%20mengakses%20ulang%20pendaftaran%20No%20Reg:%20{{ $registration->registration_number }}" target="_blank" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-lg transition-all flex items-center justify-center gap-2">
-                    <span>💬</span> Hubungi Panitia WA ({{ $unitWa['formatted'] }})
+                    Hubungi Panitia WA ({{ $unitWa['formatted'] }})
                 </a>
             </div>
         </div>

@@ -11,10 +11,10 @@
 
         <div class="flex items-center gap-2">
             <a href="{{ route('admin.master.students.export') }}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-300 transition-colors inline-flex items-center gap-1">
-                📥 Export CSV Siswa
+                Export CSV Siswa
             </a>
             <button onclick="document.getElementById('importModal').classList.remove('hidden')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition-colors shadow">
-                📤 Import Data CSV
+                Import Data CSV
             </button>
         </div>
     </div>
@@ -65,16 +65,16 @@
                     <option value="100" {{ (string)request('per_page', $perPage ?? 25) === '100' ? 'selected' : '' }}>100 Siswa / Hal</option>
                     <option value="500" {{ (string)request('per_page', $perPage ?? 25) === '500' ? 'selected' : '' }}>500 Siswa / Hal</option>
                     <option value="1000" {{ (string)request('per_page', $perPage ?? 25) === '1000' ? 'selected' : '' }}>1.000 Siswa / Hal</option>
-                    <option value="all" {{ request('per_page') === 'all' ? 'selected' : '' }}>⭐ Tampilkan SEMUA</option>
+                    <option value="all" {{ request('per_page') === 'all' ? 'selected' : '' }}>Tampilkan SEMUA</option>
                 </select>
             </div>
 
             <div class="flex items-center gap-2 w-full sm:w-auto">
                 <a href="{{ route('admin.master.students') }}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-300 transition-colors">
-                    🔄 Reset
+                    Reset
                 </a>
                 <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition-colors">
-                    🔍 Filter Data
+                    Filter Data
                 </button>
             </div>
         </form>
@@ -100,7 +100,7 @@
                     <tr class="hover:bg-slate-50">
                         <td class="py-3.5 px-4">
                             <span class="font-extrabold text-slate-900 block">{{ $st->nis }}</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-600 border">🪪 {{ $st->rfid_tag ?? 'Belum Di-Tap' }}</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-600 border">{{ $st->rfid_tag ?? 'Belum Di-Tap' }}</span>
                         </td>
                         <td class="py-3.5 px-4">
                             <h4 class="font-bold text-slate-900">{{ $st->full_name }}</h4>

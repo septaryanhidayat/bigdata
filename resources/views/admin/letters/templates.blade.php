@@ -15,7 +15,7 @@
                 <span class="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                📝 Master Template Baku Surat Dinas
+                Master Template Baku Surat Dinas
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">
                 Standarisasi format baku surat tugas, surat edaran, nota dinas, surat keterangan aktif, dan undangan.

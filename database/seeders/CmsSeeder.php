@@ -31,7 +31,7 @@ class CmsSeeder extends Seeder
             'contact_address' => 'Indralaya, Kabupaten Ogan Ilir, Sumatera Selatan',
             'bpi_badge' => 'Bina Pribadi Islami & Character Building',
             'bpi_title' => 'Mutabaah Yaumiyah, Al-Qur\'an & Pembentukan Karakter',
-            'bpi_desc' => 'Program unggulan pembentukan karakter siswa Rabbani melalui Ibadah Yaumiyah, Tahfidz Al-Qur\'an, Bina Pribadi Islami (BPI), dan budaya ramah anak di Ogan Ilir.',
+            'bpi_desc' => 'Program unggulan pembentukan karakter siswa Robbani melalui Ibadah Yaumiyah, Tahfidz Al-Qur\'an, Bina Pribadi Islami (BPI), dan budaya ramah anak di Ogan Ilir.',
         ];
 
         foreach ($settings as $key => $val) {

@@ -2,9 +2,9 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>SPMB SIT Robbani Ogan Ilir T.A 2026/2027 | Sistem Penerimaan Murid Baru</title>
-    <meta name="description" content="Official Portal Sistem Penerimaan Murid Baru (SPMB) Sekolah Islam Terpadu Robbani Ogan Ilir T.A 2026/2027. Jenjang TPA, KB, TKIT, SDIT, SMPIT, dan SMAIT.">
+    <meta name="description" content="Official Portal Sistem Penerimaan Murid Baru (SPMB) Sekolah Islam Terpadu Robbani Ogan Ilir T.A 2026/2027. Jenjang TPA, KB, TKIT, SD IT, SMP IT, dan SMA IT Plus.">
     
     <!-- Favicon & Touch Icons -->
     <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('favicon.png') }}?v=12">
@@ -164,10 +164,10 @@
                     <!-- Tombol Aksi Hero (Teks Singkat, Bebas Terpotong, Rata Tengah di Mobile) -->
                     <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 w-full sm:w-auto">
                         <a href="#daftar" class="btn-responsive w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-xl shadow-amber-500/25 transition-all transform hover:-translate-y-0.5">
-                            <span>👉 Pilih Unit Sekolah</span>
+                            <span>Pilih Unit Sekolah</span>
                         </a>
                         <a href="#cek-status" class="btn-responsive w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-800/90 hover:bg-emerald-800 text-white border border-emerald-600/70 font-bold text-xs sm:text-sm transition-all">
-                            <span>🔍 Cek Status Pendaftaran</span>
+                            <span>Cek Status Pendaftaran</span>
                         </a>
                     </div>
 
@@ -226,7 +226,7 @@
                         {{-- INFORMASI BENEFIT & EVENT SISI KANAN --}}
                         <div class="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
                             <div class="inline-flex items-center space-x-2 bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider">
-                                <span>✨</span>
+                                
                                 <span>{{ $spmb['banner_badge'] ?? 'Pendaftaran Tahun Ajaran 2026/2027' }}</span>
                             </div>
                             <h2 class="text-xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight">
@@ -239,21 +239,21 @@
                             {{-- 3 KARTU BENEFIT --}}
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2 text-center sm:text-center">
                                 <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-3.5 border border-white/10 flex sm:flex-col items-center justify-center space-x-3 sm:space-x-0">
-                                    <span class="text-xl text-amber-400 mb-0 sm:mb-1 shrink-0">🏛️</span>
+                                    
                                     <div class="text-left sm:text-center">
                                         <h4 class="text-xs font-bold text-white">{{ $spmb['banner_benefit1_title'] ?? 'Kuota Terbatas' }}</h4>
                                         <p class="text-[10px] text-slate-200">{{ $spmb['banner_benefit1_sub'] ?? '24 Siswa / Kelas' }}</p>
                                     </div>
                                 </div>
                                 <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-3.5 border border-white/10 flex sm:flex-col items-center justify-center space-x-3 sm:space-x-0">
-                                    <span class="text-xl text-amber-400 mb-0 sm:mb-1 shrink-0">🎁</span>
+                                    
                                     <div class="text-left sm:text-center">
                                         <h4 class="text-xs font-bold text-white">{{ $spmb['banner_benefit2_title'] ?? 'Cashback SPMB' }}</h4>
                                         <p class="text-[10px] text-slate-200">{{ $spmb['banner_benefit2_sub'] ?? 'Potongan Uang Masuk' }}</p>
                                     </div>
                                 </div>
                                 <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-3.5 border border-white/10 flex sm:flex-col items-center justify-center space-x-3 sm:space-x-0">
-                                    <span class="text-xl text-amber-400 mb-0 sm:mb-1 shrink-0">🏆</span>
+                                    
                                     <div class="text-left sm:text-center">
                                         <h4 class="text-xs font-bold text-white">{{ $spmb['banner_benefit3_title'] ?? 'Class Meeting' }}</h4>
                                         <p class="text-[10px] text-slate-200">{{ $spmb['banner_benefit3_sub'] ?? 'Lomba Antar Sekolah' }}</p>
@@ -265,14 +265,14 @@
                             <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3 w-full sm:w-auto">
                                 <a href="#daftar" 
                                    class="w-full sm:w-auto px-7 py-3 rounded-full font-black text-xs uppercase tracking-wider bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-slate-950 shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 hover:scale-105 active:scale-95 transition duration-200 flex items-center justify-center space-x-2">
-                                    <span>🎓</span>
+                                    
                                     <span>{{ $spmb['banner_btn_primary_text'] ?? 'Daftar Sekarang' }}</span>
                                 </a>
                                 <a href="{{ $spmb['wa_link'] ?? 'https://wa.me/62811747472' }}" 
                                    target="_blank" 
                                    rel="noopener noreferrer"
                                    class="w-full sm:w-auto px-6 py-3 rounded-full font-bold text-xs uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md transition flex items-center justify-center space-x-2">
-                                    <span>💬</span>
+                                    
                                     <span>{{ $spmb['banner_btn_secondary_text'] ?? 'Hubungi Panitia SPMB' }}</span>
                                 </a>
                             </div>
@@ -309,7 +309,7 @@
                     <!-- Sisi Kiri: Informasi Promo -->
                     <div class="flex items-center gap-3.5 sm:gap-4 text-left w-full md:w-auto">
                         <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-950 text-amber-300 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-md">
-                            🎁
+                            <i class="fa-solid fa-circle-dot"></i>
                         </div>
                         <div class="space-y-0.5 min-w-0 flex-1">
                             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950 text-amber-300 text-[10px] font-black uppercase tracking-wider">
@@ -387,9 +387,7 @@
                                     <!-- 1. BIAYA PENDAFTARAN (Dibuat TERPISAH dari tabel dan diletakkan DI ATAS rincian biaya pendidikan) -->
                                     <div class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-300/80 flex items-center justify-between text-left shadow-2xs">
                                         <div class="flex items-center gap-2">
-                                            <span class="w-6 h-6 rounded-lg bg-amber-200/70 text-amber-900 flex items-center justify-center text-xs shrink-0">
-                                                📝
-                                            </span>
+                                            
                                             <span class="text-xs font-bold text-amber-950">
                                                 Uang Pendaftaran
                                             </span>
@@ -404,7 +402,7 @@
                                     <!-- 2. PROMO BADGE (Jika ada potongan 10 pendaftar pertama) -->
                                     @if(!empty($tuition['promo']))
                                         <div class="px-3 py-1.5 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-950 flex items-center justify-center gap-1.5 text-[11px] font-extrabold shadow-2xs text-center">
-                                            <span class="text-xs">🎉</span>
+                                            
                                             <span class="leading-none">{{ rtrim($tuition['promo'], '*') }}<span class="text-rose-600 font-black text-xs">*</span></span>
                                         </div>
                                     @endif
@@ -422,7 +420,7 @@
                                                 <div class="flex items-center gap-2">
                                                     <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs shrink-0 transition-colors"
                                                           :class="showTuition ? 'bg-white/20 text-white' : 'bg-emerald-200/80 text-emerald-900'">
-                                                        📋
+                                                        
                                                     </span>
                                                     <span class="text-xs font-extrabold tracking-tight" 
                                                           x-text="showTuition ? 'Sembunyikan Rincian Biaya' : 'Lihat Rincian Biaya Pendidikan'">
@@ -454,7 +452,7 @@
                                                     <!-- Header SMA dengan Toggle Tab Non Boarding / Boarding -->
                                                     <div class="bg-slate-100/90 p-2 border-b border-slate-200 flex items-center justify-between gap-1.5">
                                                         <span class="text-[10px] font-black uppercase tracking-wider text-slate-700 px-1 flex items-center gap-1">
-                                                            <span>📊</span> <span>Biaya SMA IT Plus Robbani</span>
+                                                            <span>Biaya SMA IT Plus Robbani</span>
                                                         </span>
                                                         <div class="inline-flex p-0.5 rounded-xl bg-slate-200/90 text-[10px] font-black">
                                                             <button type="button" 
@@ -525,10 +523,10 @@
                                                     </div>
 
                                                 @else
-                                                    <!-- Unit Tunggal (TPA, KB, TKIT, SDIT, SMPIT) -->
+                                                    <!-- Unit Tunggal (TPA, KB, TKIT, SD IT, SMP IT) -->
                                                     <div class="bg-slate-100/90 py-1.5 px-3 border-b border-slate-200 flex items-center justify-between">
                                                         <span class="text-[10px] font-black uppercase tracking-wider text-slate-700 flex items-center gap-1">
-                                                            <span>📊</span> <span>Rincian Biaya Pendidikan</span>
+                                                            <span>Rincian Biaya Pendidikan</span>
                                                         </span>
                                                         <span class="text-[9px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full">
                                                             {{ $unit['name'] ?? $uCode }}
@@ -640,9 +638,7 @@
                 <!-- Syarat & Berkas -->
                 <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5 fade-up delay-1 text-center sm:text-left">
                     <div class="flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start gap-3 border-b border-slate-100 pb-4 text-center sm:text-left">
-                        <span class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl font-bold shrink-0 mx-auto sm:mx-0">
-                            📋
-                        </span>
+                        
                         <div>
                             <h3 class="font-black text-lg text-slate-900">{{ $spmb['syarat_title'] ?? 'Kelengkapan Berkas Pendaftaran' }}</h3>
                             <p class="text-xs text-slate-500">{{ $spmb['syarat_desc'] ?? 'Cukup difoto menggunakan kamera HP Anda' }}</p>
@@ -666,7 +662,7 @@
                     </div>
 
                     <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2.5">
-                        <span class="text-lg shrink-0">💡</span>
+                        
                         <p class="leading-relaxed text-[11px]">
                             <strong>Tips untuk Orang Tua:</strong> {{ $spmb['syarat_tips'] ?? 'Tidak perlu mesin scanner atau pergi ke warnet. Semua dokumen cukup difoto dengan kamera HP Anda.' }}
                         </p>
@@ -676,9 +672,7 @@
                 <!-- Rekening Pembayaran Resmi Yayasan -->
                 <div class="bg-gradient-to-br from-emerald-900 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 border border-emerald-800 shadow-xl space-y-6 fade-up delay-2 text-center sm:text-left">
                     <div class="flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start gap-3 border-b border-emerald-800/80 pb-4 text-center sm:text-left">
-                        <span class="w-12 h-12 rounded-2xl bg-emerald-800 text-amber-300 flex items-center justify-center text-2xl font-bold shrink-0 mx-auto sm:mx-0">
-                            💳
-                        </span>
+                        
                         <div>
                             <h3 class="font-black text-lg text-white">Rekening Resmi Pembayaran</h3>
                             <p class="text-xs text-emerald-200">Yayasan Generasi Robbani Sumatera Selatan</p>
@@ -717,9 +711,7 @@
     <section id="cek-status" class="py-14 sm:py-20 bg-white border-b border-slate-200">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
             <div class="text-center space-y-2 fade-up">
-                <span class="w-12 h-12 mx-auto rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xl shadow-xs">
-                    🔍
-                </span>
+                
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                     Cek Status & Unduh Formulir PDF
                 </h2>
@@ -767,7 +759,7 @@
                                 'bg-emerald-100 text-emerald-800': searchResult.registration.status === 'PASSED',
                                 'bg-amber-100 text-amber-800': searchResult.registration.status === 'PENDING',
                                 'bg-rose-100 text-rose-800': searchResult.registration.status === 'REJECTED'
-                            }" x-text="searchResult.registration.status === 'PASSED' ? '✓ Diterima / Lulus' : (searchResult.registration.status === 'PENDING' ? '⏳ Verifikasi Berkas' : 'Belum Lulus')"></span>
+                            }" x-text="searchResult.registration.status === 'PASSED' ? '✓ Diterima / Lulus' : (searchResult.registration.status === 'PENDING' ? 'Verifikasi Berkas' : 'Belum Lulus')"></span>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3 text-xs text-center sm:text-left">
@@ -792,10 +784,10 @@
                         <!-- Tombol Unduh PDF Singkat & Jelas -->
                         <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center sm:justify-start">
                             <a :href="searchResult.registration.pdf_url" target="_blank" class="btn-responsive w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs shadow-sm">
-                                <span>🖨️ Unduh Formulir PDF</span>
+                                <span>Unduh Formulir PDF</span>
                             </a>
                             <a :href="'https://wa.me/' + (searchResult.registration.unit_wa_clean || '{{ preg_replace('/[^0-9]/', '', $spmb['wa_number'] ?? '6285377193977') }}') + '?text=' + encodeURIComponent('Assalamu\'alaikum saya ingin konfirmasi SPMB ' + (searchResult.registration.registration_number || ''))" target="_blank" class="btn-responsive w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm">
-                                <span>💬 Konfirmasi WA (<span x-text="searchResult.registration.unit_wa_number || '{{ $spmb['wa_number'] ?? '0853-7719-3977' }}'"></span>)</span>
+                                <span>Konfirmasi WA (<span x-text="searchResult.registration.unit_wa_number || '{{ $spmb['wa_number'] ?? '0853-7719-3977' }}'"></span>)</span>
                             </a>
                         </div>
                     </div>
@@ -804,7 +796,7 @@
                 <!-- Tidak Ditemukan -->
                 <template x-if="searchResult && !searchResult?.found">
                     <div class="text-center py-3 space-y-1 text-xs text-rose-800">
-                        <span class="text-2xl">⚠️</span>
+                        
                         <p class="font-bold text-sm" x-text="searchResult.message || 'Data pendaftaran tidak ditemukan.'"></p>
                         <p class="text-[11px] text-rose-600">
                             Pastikan nomor WhatsApp atau nomor pendaftaran Anda sudah benar.
@@ -856,7 +848,7 @@
     <section class="py-14 bg-white border-b border-slate-200">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-4 fade-up">
             <div class="w-14 h-14 mx-auto rounded-3xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl shadow-xs">
-                🤝
+                <i class="fa-solid fa-handshake"></i>
             </div>
             <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
                 Butuh Bantuan Pendaftaran?
@@ -866,7 +858,7 @@
             </p>
             <div class="pt-2">
                 <a href="{{ $spmb['wa_link'] ?? 'https://wa.me/62811747472' }}" target="_blank" class="btn-responsive px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-lg shadow-emerald-600/25 transition-all">
-                    <span>💬 Hubungi Panitia via WhatsApp ({{ $spmb['wa_number'] ?? '0811-747-472' }})</span>
+                    <span>Hubungi Panitia via WhatsApp ({{ $spmb['wa_number'] ?? '0811-747-472' }})</span>
                 </a>
             </div>
         </div>
@@ -920,7 +912,7 @@
                             <li><a href="#daftar" class="hover:text-emerald-400 transition-colors block text-center md:text-left">TK IT Robbani (4 - 6 Tahun)</a></li>
                             <li><a href="#daftar" class="hover:text-emerald-400 transition-colors block text-center md:text-left">SD IT Robbani (SD Unggulan)</a></li>
                             <li><a href="#daftar" class="hover:text-emerald-400 transition-colors block text-center md:text-left">SMP IT Robbani (Boarding & Full Day)</a></li>
-                            <li><a href="#daftar" class="hover:text-emerald-400 transition-colors block text-center md:text-left">SMA IT Robbani (Tahfidz & Sains)</a></li>
+                            <li><a href="#daftar" class="hover:text-emerald-400 transition-colors block text-center md:text-left">SMA IT Plus Robbani (Tahfidz & Sains)</a></li>
                         @endif
                     </ul>
                 </div>
@@ -968,11 +960,11 @@
                     </h4>
                     <div class="space-y-2.5 text-xs text-slate-400 leading-relaxed max-w-sm mx-auto md:mx-0">
                         <p class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-1 sm:gap-2 text-center md:text-left">
-                            <span class="text-emerald-400 shrink-0">📍</span>
+                            
                             <span>Jl. Sarjana Blok C No. 14-17 & Jl. Lintas Timur Km 35, Kel. Timbangan, Kec. Indralaya Utara, Kab. Ogan Ilir, Sumatera Selatan 30662</span>
                         </p>
                         <p class="flex items-center justify-center md:justify-start gap-2 text-center md:text-left">
-                            <span class="text-emerald-400 shrink-0">🕒</span>
+                            
                             <span>Senin – Sabtu: 07.30 – 16.00 WIB</span>
                         </p>
                     </div>

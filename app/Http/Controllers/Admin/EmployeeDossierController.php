@@ -142,15 +142,15 @@ class EmployeeDossierController extends Controller
             ->get();
 
         $dossierFiles = [
-            ['title' => 'Scan KTP', 'field' => 'file_ktp', 'icon' => '🪪', 'val' => $employee->file_ktp],
-            ['title' => 'Scan Kartu Keluarga (KK)', 'field' => 'file_kk', 'icon' => '👨‍👩‍👧', 'val' => $employee->file_kk],
-            ['title' => 'Ijazah & Transkrip Nilai', 'field' => 'file_ijazah', 'icon' => '🎓', 'val' => $employee->file_ijazah],
-            ['title' => 'Surat Lamaran Kerja', 'field' => 'file_surat_lamaran', 'icon' => '✉️', 'val' => $employee->file_surat_lamaran],
-            ['title' => 'SK / Kontrak Kerja (PKWT/PTY)', 'field' => 'file_kontrak_kerja', 'icon' => '📜', 'val' => $employee->file_kontrak_kerja],
-            ['title' => 'Sertifikat Pendidik / Pelatihan', 'field' => 'file_sertifikat', 'icon' => '🎖️', 'val' => $employee->file_sertifikat],
-            ['title' => 'Piagam Prestasi & Penghargaan', 'field' => 'file_prestasi', 'icon' => '🏆', 'val' => $employee->file_prestasi],
-            ['title' => 'Kartu NPWP', 'field' => 'file_npwp', 'icon' => '💼', 'val' => $employee->file_npwp],
-            ['title' => 'Kartu BPJS Kesehatan / TK', 'field' => 'file_bpjs', 'icon' => '🏥', 'val' => $employee->file_bpjs],
+            ['title' => 'Scan KTP', 'field' => 'file_ktp', 'icon' => '', 'val' => $employee->file_ktp],
+            ['title' => 'Scan Kartu Keluarga (KK)', 'field' => 'file_kk', 'icon' => '', 'val' => $employee->file_kk],
+            ['title' => 'Ijazah & Transkrip Nilai', 'field' => 'file_ijazah', 'icon' => '', 'val' => $employee->file_ijazah],
+            ['title' => 'Surat Lamaran Kerja', 'field' => 'file_surat_lamaran', 'icon' => '✉', 'val' => $employee->file_surat_lamaran],
+            ['title' => 'SK / Kontrak Kerja (PKWT/PTY)', 'field' => 'file_kontrak_kerja', 'icon' => '', 'val' => $employee->file_kontrak_kerja],
+            ['title' => 'Sertifikat Pendidik / Pelatihan', 'field' => 'file_sertifikat', 'icon' => '', 'val' => $employee->file_sertifikat],
+            ['title' => 'Piagam Prestasi & Penghargaan', 'field' => 'file_prestasi', 'icon' => '', 'val' => $employee->file_prestasi],
+            ['title' => 'Kartu NPWP', 'field' => 'file_npwp', 'icon' => '', 'val' => $employee->file_npwp],
+            ['title' => 'Kartu BPJS Kesehatan / TK', 'field' => 'file_bpjs', 'icon' => '', 'val' => $employee->file_bpjs],
         ];
 
         $uploadedCount = 0;
@@ -244,7 +244,9 @@ class EmployeeDossierController extends Controller
         foreach ($fileFields as $field) {
             if ($request->hasFile($field)) {
                 $file = $request->file($field);
-                $filename = $field . '_emp_' . $employee->id . '_' . time() . '.' . $file->getClientOriginalExtension();
+                $rawExt = strtolower($file->extension() ?: $file->getClientOriginalExtension());
+                $safeExt = in_array($rawExt, ['pdf', 'jpg', 'jpeg', 'png'], true) ? $rawExt : 'pdf';
+                $filename = $field . '_emp_' . (int) $employee->id . '_' . time() . '.' . $safeExt;
                 $path = $file->storeAs('uploads/dossier', $filename, 'public');
                 $updateData[$field] = '/storage/' . $path;
             }
@@ -261,7 +263,7 @@ class EmployeeDossierController extends Controller
         if ($photoSource) {
             $uploadDir = public_path('uploads/faces');
             if (!file_exists($uploadDir)) {
-                @mkdir($uploadDir, 0777, true);
+                @mkdir($uploadDir, 0755, true);
             }
             $filename = 'face_employee_' . $employee->id . '_' . time() . '.jpg';
             $destPath = $uploadDir . '/' . $filename;

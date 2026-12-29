@@ -15,7 +15,7 @@
                 <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                🗄️ E-Filing & Pengarsipan Digital Surat
+                E-Filing & Pengarsipan Digital Surat
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">
                 Penyimpanan terpusat surat masuk & surat keluar dengan filter pencarian canggih dan verifikasi TTE terintegrasi.
@@ -35,8 +35,8 @@
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jenis Alur Surat:</label>
                 <select name="type" class="w-full px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold">
                     <option value="">Semua (Masuk & Keluar)</option>
-                    <option value="INCOMING" {{ request('type') == 'INCOMING' ? 'selected' : '' }}>📥 Surat Masuk</option>
-                    <option value="OUTGOING" {{ request('type') == 'OUTGOING' ? 'selected' : '' }}>📤 Surat Keluar</option>
+                    <option value="INCOMING" {{ request('type') == 'INCOMING' ? 'selected' : '' }}>Surat Masuk</option>
+                    <option value="OUTGOING" {{ request('type') == 'OUTGOING' ? 'selected' : '' }}>Surat Keluar</option>
                 </select>
             </div>
 
@@ -52,7 +52,7 @@
 
             <div class="flex items-end">
                 <button type="submit" class="w-full py-2 px-4 rounded-xl bg-slate-900 text-white font-extrabold text-xs hover:bg-slate-800 transition-colors">
-                    🔍 Filter Arsip
+                    Filter Arsip
                 </button>
             </div>
         </form>
@@ -83,7 +83,7 @@
                     <tr class="hover:bg-slate-50">
                         <td class="p-4">
                             <span class="px-2.5 py-1 rounded-full font-black text-[9px] {{ $lt->type === 'INCOMING' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800' }}">
-                                {{ $lt->type === 'INCOMING' ? '📥 MASUK' : '📤 KELUAR' }}
+                                {{ $lt->type === 'INCOMING' ? 'MASUK' : 'KELUAR' }}
                             </span>
                         </td>
                         <td class="p-4 font-mono font-bold text-slate-900">
@@ -114,11 +114,11 @@
                         <td class="p-4 flex items-center gap-1.5">
                             @if($lt->file_url)
                                 <a href="{{ $lt->file_url }}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px]">
-                                    📎 Scan
+                                    Scan
                                 </a>
                             @endif
                             <a href="{{ route('admin.letters.preview-pdf', $lt->id) }}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-[10px]">
-                                🖨️ PDF
+                                PDF
                             </a>
                         </td>
                     </tr>

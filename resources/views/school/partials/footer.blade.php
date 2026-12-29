@@ -1,9 +1,16 @@
 @php
     $footerPhone = $settings['contact_phone'] ?? '0811-747-472';
     $footerPhoneDigits = preg_replace('/[^0-9]/', '', $footerPhone);
-    $footerWaDigits = str_starts_with($footerPhoneDigits, '0') ? ('62' . substr($footerPhoneDigits, 1)) : ($footerPhoneDigits ?: '62811747472');
+    $footerWaRaw = preg_replace('/[^0-9]/', '', $settings['contact_whatsapp'] ?? '');
+    $footerWaDigits = !empty($footerWaRaw)
+        ? (str_starts_with($footerWaRaw, '0') ? ('62' . substr($footerWaRaw, 1)) : $footerWaRaw)
+        : (str_starts_with($footerPhoneDigits, '0') ? ('62' . substr($footerPhoneDigits, 1)) : ($footerPhoneDigits ?: '62811747472'));
     $footerEmail = $settings['contact_email'] ?? 'info@sitrobbani.sch.id';
     $footerAddress = $settings['contact_address'] ?? 'KPA SIT Robbani: Jl. Sarjana Blok A.25, Timbangan, Indralaya, Kab. Ogan Ilir, Sumatera Selatan';
+    $footerYt = $settings['social_youtube'] ?? 'https://www.youtube.com/@sitrobbanioganilir8496';
+    $footerIg = $settings['social_instagram'] ?? 'https://instagram.com/sitrobbani';
+    $footerFb = $settings['social_facebook'] ?? 'https://facebook.com/sitrobbani';
+    $footerTt = $settings['social_tiktok'] ?? '';
 @endphp
 
 {{-- UNIFIED PPRU-STYLE INSTITUTIONAL FOOTER --}}
@@ -15,7 +22,7 @@
             <div>
                 <span class="text-xs uppercase tracking-wider text-[#fcd116] font-extrabold block mb-1">Penerimaan Murid Baru 2026/2027</span>
                 <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">Bergabunglah Bersama Keluarga Besar SIT Robbani</h2>
-                <p class="text-xs text-emerald-100 font-light mt-1">Pendaftaran online dibuka untuk jenjang KB/TKIT, SDIT, SMPIT, dan SMAIT Robbani Ogan Ilir.</p>
+                <p class="text-xs text-emerald-100 font-light mt-1">Pendaftaran online dibuka untuk jenjang KB/TKIT, SD IT, SMP IT, dan SMA IT Plus Robbani Ogan Ilir.</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
                 <a href="{{ route('school.spmb') }}" class="bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 font-black text-xs sm:text-sm px-6 py-3 rounded-full shadow-lg transition inline-flex items-center space-x-2">
@@ -48,20 +55,31 @@
                     <span class="text-emerald-400">Pinter Ngaji</span>
                 </div>
                 <p class="text-xs text-gray-300 font-light leading-relaxed max-w-sm">
-                    {{ $settings['school_name'] ?? 'Yayasan Generasi Robbani Sumatera Selatan' }} — Menyelenggarakan pendidikan Islam terpadu yang memadukan kurikulum nasional, kekhasan JSIT, tahfidz Al-Qur'an, dan literasi digital di Ogan Ilir.
+                    {{ $settings['school_name'] ?? 'Yayasan Generasi Robbani Sumatera Selatan' }} - Menyelenggarakan pendidikan Islam terpadu yang memadukan kurikulum nasional, kekhasan JSIT, tahfidz Al-Qur'an, dan literasi digital di Ogan Ilir.
                 </p>
                 <div class="pt-1 flex flex-col items-center md:items-start">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block mb-2.5">Media Sosial Resmi:</span>
                     <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-                        <a href="https://www.youtube.com/@sitrobbanioganilir8496" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#ff0000] text-white flex items-center justify-center transition hover:scale-110" aria-label="YouTube">
+                        @if(!empty($footerYt))
+                        <a href="{{ $footerYt }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#ff0000] text-white flex items-center justify-center transition hover:scale-110" aria-label="YouTube">
                             <i class="fa-brands fa-youtube text-sm"></i>
                         </a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e1306c] text-white flex items-center justify-center transition hover:scale-110" aria-label="Instagram">
+                        @endif
+                        @if(!empty($footerIg))
+                        <a href="{{ $footerIg }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e1306c] text-white flex items-center justify-center transition hover:scale-110" aria-label="Instagram">
                             <i class="fa-brands fa-instagram text-sm"></i>
                         </a>
-                        <a href="https://facebook.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#1877f2] text-white flex items-center justify-center transition hover:scale-110" aria-label="Facebook">
+                        @endif
+                        @if(!empty($footerFb))
+                        <a href="{{ $footerFb }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#1877f2] text-white flex items-center justify-center transition hover:scale-110" aria-label="Facebook">
                             <i class="fa-brands fa-facebook-f text-sm"></i>
                         </a>
+                        @endif
+                        @if(!empty($footerTt))
+                        <a href="{{ $footerTt }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-black text-white flex items-center justify-center transition hover:scale-110" aria-label="TikTok">
+                            <i class="fa-brands fa-tiktok text-sm"></i>
+                        </a>
+                        @endif
                         <a href="https://wa.me/{{ $footerWaDigits }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#25d366] text-white flex items-center justify-center transition hover:scale-110" aria-label="WhatsApp">
                             <i class="fa-brands fa-whatsapp text-sm"></i>
                         </a>
@@ -77,9 +95,9 @@
                 </h3>
                 <ul class="space-y-2.5 text-xs text-gray-300 w-full">
                     <li><a href="{{ route('school.unit', 'tkit') }}" class="hover:text-[#fcd116] transition inline-flex items-center"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500 mr-2"></i>KB / TKIT Robbani</a></li>
-                    <li><a href="{{ route('school.unit', 'sdit') }}" class="hover:text-[#fcd116] transition inline-flex items-center"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500 mr-2"></i>SDIT Robbani</a></li>
-                    <li><a href="{{ route('school.unit', 'smpit') }}" class="hover:text-[#fcd116] transition inline-flex items-center"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500 mr-2"></i>SMPIT Robbani</a></li>
-                    <li><a href="{{ route('school.unit', 'smait') }}" class="hover:text-[#fcd116] transition inline-flex items-center"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500 mr-2"></i>SMAIT Robbani</a></li>
+                    <li><a href="{{ route('school.unit', 'sdit') }}" class="hover:text-[#fcd116] transition inline-flex items-center"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500 mr-2"></i>SD IT Robbani</a></li>
+                    <li><a href="{{ route('school.unit', 'smpit') }}" class="hover:text-[#fcd116] transition inline-flex items-center"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500 mr-2"></i>SMP IT Robbani</a></li>
+                    <li><a href="{{ route('school.unit', 'smait') }}" class="hover:text-[#fcd116] transition inline-flex items-center"><i class="fa-solid fa-angle-right text-[10px] text-emerald-500 mr-2"></i>SMA IT Plus Robbani</a></li>
                     <li class="pt-1"><a href="{{ route('school.unit.index') }}" class="font-bold text-[#f59e0b] hover:underline">Katalog Seluruh Unit &rarr;</a></li>
                 </ul>
             </div>

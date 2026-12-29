@@ -299,7 +299,7 @@ class ImportWordPressXml extends Command
         });
         SiteSetting::set('cms_article_data', json_encode($existingArticles, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 
-        $this->info("\n🎉 SUKSES! Total {$count} konten dan " . count($gtkList) . " GTK WordPress berhasil di-import ke CMS Laravel.");
+        $this->info("\nSUKSES! Total {$count} konten dan " . count($gtkList) . " GTK WordPress berhasil di-import ke CMS Laravel.");
         $this->info("Detail: " . count($importedNews) . " Berita, " . count($importedArticles) . " Artikel, Unit: [{$unitCode}].");
         return 0;
     }

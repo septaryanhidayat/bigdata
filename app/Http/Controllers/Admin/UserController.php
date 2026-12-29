@@ -69,20 +69,20 @@ class UserController extends Controller
         $employees = Employee::where('is_active', true)->orderBy('full_name')->get();
 
         $roleOptions = [
-            User::ROLE_SUPER_ADMIN => '👑 Super Admin IT',
-            User::ROLE_YAYASAN_CHAIRMAN => '🏛️ Ketua Yayasan',
-            User::ROLE_HUMAS => '📢 Humas Yayasan',
-            User::ROLE_ADMIN_WEB_UNIT => '🌐 Admin Web Unit',
-            User::ROLE_HEADMASTER => '🏫 Kepala Sekolah',
-            User::ROLE_STAFF_TU => '📋 Tata Usaha (TU)',
-            User::ROLE_STAFF_KEUANGAN => '💰 Bendahara / Keuangan',
-            User::ROLE_TEACHER => '👨‍🏫 Dewan Guru',
-            User::ROLE_GURU_BK => '👥 Guru BK (Konseling)',
-            User::ROLE_MUSYRIF_ASRAMA => '🕌 Pembina Asrama / Musyrif',
-            User::ROLE_PETUGAS_PERPUS => '📚 Pustakawan',
-            User::ROLE_PETUGAS_KANTIN => '🍽️ Kasir Kantin RFID',
-            User::ROLE_PANITIA_PPDB => '🎯 Panitia PPDB & CBT',
-            User::ROLE_PETUGAS_SARPRAS => '🏢 Pengelola Sarpras & Aset',
+            User::ROLE_SUPER_ADMIN => 'Super Admin IT',
+            User::ROLE_YAYASAN_CHAIRMAN => 'Ketua Yayasan',
+            User::ROLE_HUMAS => 'Humas Yayasan',
+            User::ROLE_ADMIN_WEB_UNIT => 'Admin Web Unit',
+            User::ROLE_HEADMASTER => 'Kepala Sekolah',
+            User::ROLE_STAFF_TU => 'Tata Usaha (TU)',
+            User::ROLE_STAFF_KEUANGAN => 'Bendahara / Keuangan',
+            User::ROLE_TEACHER => 'Dewan Guru',
+            User::ROLE_GURU_BK => 'Guru BK (Konseling)',
+            User::ROLE_MUSYRIF_ASRAMA => 'Pembina Asrama / Musyrif',
+            User::ROLE_PETUGAS_PERPUS => 'Pustakawan',
+            User::ROLE_PETUGAS_KANTIN => 'Kasir Kantin RFID',
+            User::ROLE_PANITIA_PPDB => 'Panitia PPDB & CBT',
+            User::ROLE_PETUGAS_SARPRAS => 'Pengelola Sarpras & Aset',
         ];
 
         return view('admin.users.index', compact(

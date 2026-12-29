@@ -6,8 +6,8 @@
 @section('content')
 {{-- HERO HEADER (Mirrored from PPRU) --}}
 <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+        <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
             <span>Galeri</span>
@@ -15,7 +15,7 @@
             <span class="text-amber-300 font-semibold">Galeri Video</span>
         </nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Galeri Video SIT Robbani</h1>
-        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl">
+        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl mx-auto sm:mx-0">
             Dokumentasi audio visual resmi dari kanal YouTube SIT Robbani Ogan Ilir: after movie kegiatan, wisuda tahfidz, dan profil unit.
         </p>
     </div>
@@ -65,7 +65,7 @@
                             <span class="absolute bottom-2.5 right-2.5 bg-black/80 text-white text-[10px] font-bold px-2 py-0.5 rounded">{{ $vid['duration'] }}</span>
                         @endif
                     </button>
-                    <div class="p-6">
+                    <div class="p-6 text-center sm:text-left">
                         <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#00843d] dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full mb-2">
                             {{ $vCat }}
                         </span>

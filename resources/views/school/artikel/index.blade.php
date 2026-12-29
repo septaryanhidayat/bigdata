@@ -5,8 +5,8 @@
 
 @section('content')
 <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+        <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
             <span>Informasi</span>
@@ -14,7 +14,7 @@
             <span class="text-amber-300 font-semibold">Artikel Edukasi</span>
         </nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Artikel Fiqih, Ibadah &amp; Parenting</h1>
-        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl">
+        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl mx-auto sm:mx-0">
             Literasi islami, panduan pendidikan karakter, dan wawasan parenting bagi keluarga besar SIT Robbani.
         </p>
     </div>
@@ -24,13 +24,13 @@
      x-data="{ activeCategory: '{{ $activeCategory ?? 'all' }}', searchQuery: '' }">
 
     <div class="bg-white dark:bg-[#111a2e] rounded-3xl p-4 sm:p-5 shadow-sm border border-gray-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
             @foreach([
                 ['key' => 'all', 'label' => 'Semua Artikel'],
                 ['key' => 'tkit', 'label' => 'KB/TKIT'],
-                ['key' => 'sdit', 'label' => 'SDIT'],
-                ['key' => 'smpit', 'label' => 'SMPIT'],
-                ['key' => 'smait', 'label' => 'SMAIT'],
+                ['key' => 'sdit', 'label' => 'SD IT'],
+                ['key' => 'smpit', 'label' => 'SMP IT'],
+                ['key' => 'smait', 'label' => 'SMA IT Plus'],
                 ['key' => 'yayasan', 'label' => 'Umum / Yayasan'],
             ] as $tab)
                 <button type="button" @click="activeCategory = '{{ $tab['key'] }}'"
@@ -52,9 +52,10 @@
             @php
                 $u = strtolower($article['unit'] ?? 'yayasan');
                 $rawCat = strtolower($article['category'] ?? 'artikel');
+                $rawCatCompact = str_replace(' ', '', $rawCat);
                 $rawTitle = strtolower($article['title'] ?? '');
             @endphp
-            <article x-show="(activeCategory === 'all' || activeCategory === '{{ $u }}' || {{ Js::from($rawCat) }}.includes(activeCategory)) && (!searchQuery || {{ Js::from($rawTitle) }}.includes(searchQuery.toLowerCase()))"
+            <article x-show="(activeCategory === 'all' || activeCategory === '{{ $u }}' || {{ Js::from($rawCatCompact) }}.includes(activeCategory)) && (!searchQuery || {{ Js::from($rawTitle) }}.includes(searchQuery.toLowerCase()))"
                      class="bg-white dark:bg-[#111a2e] border border-gray-100 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:border-[#00843d]/50 transition-all flex flex-col justify-between group">
                 <div>
                     <a href="{{ route('school.artikel.show', $article['slug']) }}" class="block h-48 bg-slate-900 overflow-hidden relative">
@@ -65,8 +66,8 @@
                             {{ $article['category'] ?? 'Artikel' }}
                         </span>
                     </a>
-                    <div class="p-6 space-y-2.5">
-                        <div class="text-[11px] text-gray-400 flex items-center gap-2 flex-wrap">
+                    <div class="p-6 space-y-2.5 text-center sm:text-left">
+                        <div class="text-[11px] text-gray-400 flex items-center justify-center sm:justify-start gap-2 flex-wrap">
                             <span><i class="fa-regular fa-calendar text-[#00843d] mr-1"></i>{{ $article['date'] ?? '' }}</span>
                             @if(!empty($article['author']))
                                 <span>• {{ $article['author'] }}</span>
@@ -80,7 +81,7 @@
                         </p>
                     </div>
                 </div>
-                <div class="px-6 pb-6 pt-3 border-t border-gray-100 dark:border-slate-800">
+                <div class="px-6 pb-6 pt-3 border-t border-gray-100 dark:border-slate-800 text-center sm:text-left">
                     <a href="{{ route('school.artikel.show', $article['slug']) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00843d] dark:text-emerald-400 hover:underline">
                         <span>Baca Artikel Lengkap</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>

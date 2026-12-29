@@ -130,7 +130,7 @@
             <h3 class="text-base sm:text-lg font-bold text-gray-900">Formasi Dewan Guru Sedang Dipersiapkan</h3>
             <p class="text-xs sm:text-sm text-gray-500 max-w-lg mx-auto leading-relaxed">
                 @if($codeLower === 'smait')
-                    SMA IT Robbani saat ini dalam tahap persiapan operasional pembukaan. Formasi dewan asatidz dan tenaga kependidikan kualifikasi terbaik akan segera diumumkan.
+                    SMA IT Plus Robbani saat ini dalam tahap persiapan operasional pembukaan. Formasi dewan asatidz dan tenaga kependidikan kualifikasi terbaik akan segera diumumkan.
                 @else
                     Data dewan guru dan tenaga kependidikan {{ $info['name'] }} sedang diperbarui.
                 @endif

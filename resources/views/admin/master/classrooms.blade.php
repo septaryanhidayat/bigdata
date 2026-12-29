@@ -42,7 +42,7 @@
                         <td class="p-4">
                             @if($cls->homeroomTeacher)
                                 <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 font-bold text-[10px] border border-emerald-200">
-                                    👨‍🏫 {{ $cls->homeroomTeacher->full_name }}
+                                    {{ $cls->homeroomTeacher->full_name }}
                                 </span>
                             @else
                                 <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 font-bold text-[10px] border border-amber-200">

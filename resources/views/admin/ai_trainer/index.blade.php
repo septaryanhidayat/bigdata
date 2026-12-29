@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', '🤖 AI Knowledge Base Trainer Studio')
+@section('title', 'Asisten AI')
 
 @section('content')
 <div class="p-4 sm:p-6 lg:p-8 space-y-8 max-w-[1600px] mx-auto">
@@ -17,11 +17,11 @@
             <div class="space-y-2">
                 <div class="flex items-center gap-3.5">
                     <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-3xl shadow-lg shrink-0">
-                        🤖
+                        <i class="fa-solid fa-microchip"></i>
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white font-headline">AI Knowledge Studio</h1>
+                            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white font-headline">Asisten AI</h1>
                             <span class="px-3 py-0.5 rounded-full bg-white/25 border border-white/40 text-white text-[10px] font-black uppercase tracking-wider shadow-sm">
                                 RAG v2.5 Neural Engine
                             </span>
@@ -46,7 +46,7 @@
 
                 {{-- Auto-Sync Button --}}
                 <button id="btnAutoSync" onclick="doAutoSync()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-xs shadow-lg hover:scale-105 active:scale-95 transition-all border border-white/80 cursor-pointer">
-                    <span id="syncIcon" class="text-sm">⚡</span>
+                    <span id="syncIcon" class="text-sm"></span>
                     <span id="syncText">Auto-Sync Website</span>
                 </button>
             </div>
@@ -56,12 +56,12 @@
     {{-- Alerts --}}
     @if(session('success'))
     <div class="flex items-center gap-3 p-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl text-emerald-950 text-sm font-bold shadow-sm">
-        <span class="text-lg">✅</span> <span>{{ session('success') }}</span>
+        <span>{{ session('success') }}</span>
     </div>
     @endif
     @if(session('error'))
     <div class="flex items-center gap-3 p-4 bg-red-50 border-2 border-red-500 rounded-2xl text-red-950 text-sm font-bold shadow-sm">
-        <span class="text-lg">❌</span> <span>{{ session('error') }}</span>
+        <span>{{ session('error') }}</span>
     </div>
     @endif
 
@@ -75,7 +75,7 @@
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black uppercase tracking-wider text-slate-600">Total Dokumen</span>
                 <div class="w-10 h-10 rounded-2xl bg-theme-light text-theme-accent flex items-center justify-center text-lg font-bold border border-slate-200 shadow-xs group-hover:scale-110 transition-transform">
-                    📚
+                    <i class="fa-solid fa-book"></i>
                 </div>
             </div>
             <div class="mt-4">
@@ -89,7 +89,7 @@
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black uppercase tracking-wider text-emerald-800">Dokumen Aktif</span>
                 <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg font-bold border border-emerald-200 shadow-xs group-hover:scale-110 transition-transform">
-                    ✨
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
                 </div>
             </div>
             <div class="mt-4">
@@ -103,7 +103,7 @@
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black uppercase tracking-wider text-blue-800">File Diupload</span>
                 <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg font-bold border border-blue-200 shadow-xs group-hover:scale-110 transition-transform">
-                    📂
+                    <i class="fa-solid fa-folder-open"></i>
                 </div>
             </div>
             <div class="mt-4">
@@ -117,7 +117,7 @@
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black uppercase tracking-wider text-cyan-800">Data Website</span>
                 <div class="w-10 h-10 rounded-2xl bg-cyan-50 text-cyan-700 flex items-center justify-center text-lg font-bold border border-cyan-200 shadow-xs group-hover:scale-110 transition-transform">
-                    🌐
+                    <i class="fa-solid fa-globe"></i>
                 </div>
             </div>
             <div class="mt-4">
@@ -131,7 +131,7 @@
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black uppercase tracking-wider text-amber-800">Total Kata</span>
                 <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg font-bold border border-amber-200 shadow-xs group-hover:scale-110 transition-transform">
-                    🔤
+                    <i class="fa-solid fa-circle-dot"></i>
                 </div>
             </div>
             <div class="mt-4">
@@ -156,7 +156,7 @@
                 <div class="px-6 py-4 bg-theme-gradient text-white flex items-center justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-base shadow-sm">
-                            💬
+                            <i class="fa-solid fa-comments"></i>
                         </div>
                         <div>
                             <h2 class="text-sm font-black text-white">Uji Coba Chatbot AI</h2>
@@ -164,7 +164,7 @@
                         </div>
                     </div>
                     <button onclick="clearTestChat()" title="Bersihkan Chat" class="px-3 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold transition-all flex items-center gap-1 cursor-pointer">
-                        <span>🧹</span> <span class="hidden sm:inline">Clear</span>
+                        <span class="hidden sm:inline">Clear</span>
                     </button>
                 </div>
 
@@ -172,16 +172,16 @@
                 <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto text-[11px] no-scrollbar">
                     <span class="text-slate-500 font-extrabold shrink-0">Contoh:</span>
                     <button onclick="quickAsk('Siapa kepala sekolah TK, SD, dan SMP?')" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-900 hover:text-white text-slate-800 font-bold shrink-0 transition-all cursor-pointer">
-                        🎓 Kepala Sekolah
+                         Kepala Sekolah
                     </button>
                     <button onclick="quickAsk('Bagaimana cara daftar SPMB dan syaratnya?')" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-900 hover:text-white text-slate-800 font-bold shrink-0 transition-all cursor-pointer">
-                        📝 Syarat SPMB
+                         Syarat SPMB
                     </button>
                     <button onclick="quickAsk('Berapa biaya SPP dan cara bayarnya?')" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-900 hover:text-white text-slate-800 font-bold shrink-0 transition-all cursor-pointer">
-                        💳 Info SPP
+                         Info SPP
                     </button>
-                    <button onclick="quickAsk('Target hafalan tahfidz di SMPIT')" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-900 hover:text-white text-slate-800 font-bold shrink-0 transition-all cursor-pointer">
-                        📖 Target Tahfidz
+                    <button onclick="quickAsk('Target hafalan tahfidz di SMP IT')" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-900 hover:text-white text-slate-800 font-bold shrink-0 transition-all cursor-pointer">
+                         Target Tahfidz
                     </button>
                 </div>
 
@@ -190,7 +190,7 @@
                     {{-- Welcome bubble --}}
                     <div class="flex gap-3 items-start">
                         <div class="w-8 h-8 rounded-2xl bg-theme-accent text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-md">
-                            🤖
+                            <i class="fa-solid fa-microchip"></i>
                         </div>
                         <div class="bg-white border-2 border-slate-200 rounded-2xl rounded-tl-none p-4 text-xs sm:text-sm text-slate-900 font-medium max-w-[85%] shadow-sm leading-relaxed space-y-1">
                             <p class="font-black text-slate-900">Assalamu'alaikum!</p>
@@ -216,7 +216,7 @@
                 <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-slate-800 text-white flex items-center justify-center text-base font-bold shadow-sm">
-                            📂
+                            <i class="fa-solid fa-folder-open"></i>
                         </div>
                         <div>
                             <h2 class="font-black text-slate-900 text-sm">Upload Dokumen Knowledge</h2>
@@ -233,14 +233,14 @@
                             <input type="file" name="file" id="fileInput" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt" onchange="onFileSelect(this)">
                             <div id="dropZoneDefault">
                                 <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-200 text-slate-700 flex items-center justify-center text-2xl mb-2 group-hover:scale-110 transition-transform shadow-xs">
-                                    ☁️
+                                    ☁
                                 </div>
                                 <p class="text-sm font-bold text-slate-900 group-hover:text-slate-950 transition-colors">Klik atau Seret Dokumen ke Sini</p>
                                 <p class="text-xs text-slate-500 mt-1">Mendukung file SOP, Panduan SPMB, Kurikulum &amp; Dokumen Sekolah</p>
                             </div>
                             <div id="dropZoneSelected" class="hidden">
                                 <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl mb-2 animate-bounce">
-                                    📄
+                                    <i class="fa-solid fa-file-lines"></i>
                                 </div>
                                 <p class="text-sm font-black text-emerald-800" id="selectedFileName"></p>
                                 <p class="text-xs text-slate-600 mt-1" id="selectedFileSize"></p>
@@ -266,7 +266,7 @@
                             </div>
 
                             <button type="submit" id="btnUpload" class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-black text-white font-black text-xs sm:text-sm shadow-md hover:shadow-lg transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
-                                <span>⬆️</span> <span>Upload &amp; Latih Dokumen</span>
+                                <span>⬆</span> <span>Upload &amp; Latih Dokumen</span>
                             </button>
                         </div>
                     </form>
@@ -278,7 +278,7 @@
                 <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-slate-800 text-white flex items-center justify-center text-base font-bold shadow-sm">
-                            ✍️
+                            ✍
                         </div>
                         <div>
                             <h2 class="font-black text-slate-900 text-sm">Input Manual Pengetahuan</h2>
@@ -292,7 +292,7 @@
                         @csrf
                         <div>
                             <label class="block text-xs font-black uppercase tracking-wider text-slate-800 mb-1.5">Topik / Judul <span class="text-red-500">*</span></label>
-                            <input type="text" name="title" required placeholder="Contoh: Tata Tertib Izin Masuk Sekolah SMPIT" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition-all">
+                            <input type="text" name="title"required placeholder="Contoh: Tata Tertib Izin Masuk Sekolah SMP IT" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition-all">
                         </div>
 
                         <div>
@@ -313,7 +313,7 @@
                         </div>
 
                         <button type="submit" class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-black text-white font-black text-xs sm:text-sm shadow-md hover:shadow-lg transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
-                            <span>💾</span> <span>Simpan ke Knowledge Base</span>
+                            <span>Simpan ke Knowledge Base</span>
                         </button>
                     </form>
                 </div>
@@ -336,7 +336,7 @@
 
                         {{-- Bulk Delete Button --}}
                         <button id="btnBulkDelete" onclick="bulkDelete()" class="hidden items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer">
-                            <span>🗑️</span> <span>Hapus Terpilih</span>
+                            <span>Hapus Terpilih</span>
                         </button>
                     </div>
 
@@ -356,8 +356,7 @@
                     {{-- Search Box --}}
                     <div class="relative">
                         <input type="text" id="searchDocInput" oninput="searchDocs(this.value)" placeholder="Cari judul, kategori, atau isi dokumen..." class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl pl-11 pr-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition-all">
-                        <span class="absolute left-4 top-3 text-slate-400 text-sm">🔍</span>
-                    </div>
+                        </div>
                 </div>
 
                 {{-- Document List / Table --}}
@@ -371,11 +370,11 @@
 
                             {{-- Source Icon --}}
                             <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-800 flex items-center justify-center text-lg shrink-0 mt-0.5 border border-slate-200">
-                                @if($doc->source_type === 'pdf') 📕
-                                @elseif($doc->source_type === 'word') 📘
-                                @elseif($doc->source_type === 'excel') 📗
-                                @elseif($doc->source_type === 'website_data') 🌐
-                                @else 📄
+                                @if($doc->source_type === 'pdf') 
+                                @elseif($doc->source_type === 'word') 
+                                @elseif($doc->source_type === 'excel') 
+                                @elseif($doc->source_type === 'website_data') 
+                                @else 
                                 @endif
                             </div>
 
@@ -391,11 +390,11 @@
                                     {{ $doc->summary ?? Str::limit($doc->raw_content, 120) }}
                                 </p>
                                 <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-500 pt-1">
-                                    <span>🔤 {{ number_format($doc->word_count) }} kata</span>
+                                    <span> {{ number_format($doc->word_count) }} kata</span>
                                     <span>•</span>
-                                    <span>👤 {{ $doc->uploaded_by ?? 'System' }}</span>
+                                    <span> {{ $doc->uploaded_by ?? 'System' }}</span>
                                     <span>•</span>
-                                    <span>🕒 {{ $doc->updated_at->diffForHumans() }}</span>
+                                    <span> {{ $doc->updated_at->diffForHumans() }}</span>
                                 </div>
                             </div>
                         </div>
@@ -410,14 +409,14 @@
 
                             {{-- Delete Button --}}
                             <button onclick="deleteDoc({{ $doc->id }}, '{{ addslashes($doc->title) }}')" title="Hapus Dokumen" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-red-600 flex items-center justify-center transition-colors cursor-pointer">
-                                🗑️
+                                
                             </button>
                         </div>
 
                     </div>
                     @empty
                     <div class="p-12 text-center text-slate-500 space-y-2">
-                        <div class="text-4xl">📭</div>
+                        <div class="text-4xl"></div>
                         <p class="font-black text-slate-800">Belum ada dokumen knowledge base.</p>
                         <p class="text-xs text-slate-500">Silakan upload dokumen atau klik tombol Auto-Sync Website di atas.</p>
                     </div>
@@ -429,12 +428,12 @@
             {{-- Auto-Sync Explanatory Banner --}}
             <div class="bg-slate-900 rounded-3xl p-6 text-white border border-slate-800 flex items-start gap-4 shadow-xl">
                 <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-2xl shrink-0">
-                    🔄
+                    <i class="fa-solid fa-circle-dot"></i>
                 </div>
                 <div class="space-y-1 text-xs">
                     <h4 class="text-sm font-black text-white">Tentang Auto-Sync Website</h4>
                     <p class="text-slate-300 leading-relaxed font-medium">
-                        Tombol <strong>Auto-Sync Website</strong> akan secara otomatis memindai dan memperbarui data berita terbaru, artikel islami, tanya jawab FAQ, profil unit TKIT, SDIT, SMPIT, SMAIT, serta informasi kontak resmi ke dalam otak AI. Lakukan sinkronisasi setiap kali ada pembaruan konten besar di website.
+                        Tombol <strong>Auto-Sync Website</strong>akan secara otomatis memindai dan memperbarui data berita terbaru, artikel islami, tanya jawab FAQ, profil unit TKIT, SD IT, SMP IT, SMA IT Plus, serta informasi kontak resmi ke dalam otak AI. Lakukan sinkronisasi setiap kali ada pembaruan konten besar di website.
                     </p>
                 </div>
             </div>
@@ -450,7 +449,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
             <div class="flex items-center gap-3.5">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center text-2xl shadow-md">
-                    ✨
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
                 </div>
                 <div>
                     <h3 class="text-lg font-black text-slate-900">Robbani AI Multi-Feature Studio</h3>
@@ -470,19 +469,19 @@
         {{-- Hub Navigation Tabs --}}
         <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3" id="aiHubTabs">
             <button onclick="switchAiTab('tab-ping')" id="btn-tab-ping" class="ai-hub-tab px-4 py-2 rounded-xl text-xs font-black bg-slate-900 text-white shadow-sm transition-all cursor-pointer">
-                📡 Tes Koneksi API
+                 Tes Koneksi API
             </button>
             <button onclick="switchAiTab('tab-article')" id="btn-tab-article" class="ai-hub-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-all cursor-pointer">
-                ✍️ Generator Berita & Artikel
+                ✍ Generator Berita & Artikel
             </button>
             <button onclick="switchAiTab('tab-spmb')" id="btn-tab-spmb" class="ai-hub-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-all cursor-pointer">
-                🎯 Analisis Calon Siswa SPMB
+                 Analisis Calon Siswa SPMB
             </button>
             <button onclick="switchAiTab('tab-whatsapp')" id="btn-tab-whatsapp" class="ai-hub-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-all cursor-pointer">
-                💬 WhatsApp Auto-Responder
+                 WhatsApp Auto-Responder
             </button>
             <button onclick="switchAiTab('tab-quiz')" id="btn-tab-quiz" class="ai-hub-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-all cursor-pointer">
-                📝 Generator Soal CBT / Kuis
+                 Generator Soal CBT / Kuis
             </button>
         </div>
 
@@ -495,14 +494,14 @@
                         <p class="text-xs text-slate-600">Periksa ketersediaan kuota, latensi respon milidetik, dan model aktif di cloud.</p>
                     </div>
                     <button onclick="runAiPing()" id="btnRunPing" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0">
-                        <span>⚡ Uji Koneksi Sekarang</span>
+                        <span>Uji Koneksi Sekarang</span>
                     </button>
                 </div>
                 <div id="pingResultBox" class="hidden p-4 rounded-xl border text-xs font-medium space-y-1"></div>
             </div>
             <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 space-y-1">
                 <div class="font-black text-amber-950 flex items-center gap-1.5">
-                    <span>💡</span> <span>Petunjuk Konfigurasi Kunci API Robbani AI (GEMINI_API_KEY):</span>
+                    <span>Petunjuk Konfigurasi Kunci API Robbani AI (GEMINI_API_KEY):</span>
                 </div>
                 <p>Kunci API didapatkan secara resmi melalui konsol kecerdasan buatan. Masukkan ke file <code>.env</code> di root hosting: <code>GEMINI_API_KEY=...</code> lalu jalankan <code>php artisan config:clear</code>.</p>
             </div>
@@ -513,7 +512,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="md:col-span-2 space-y-1.5">
                     <label class="text-xs font-black text-slate-700">Topik / Rangkuman Peristiwa Berita *</label>
-                    <input type="text" id="aiArticleTopic" placeholder="Contoh: Siswa SDIT Robbani Borong Medali Emas Olimpiade Sains Nasional 2026" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500">
+                    <input type="text" id="aiArticleTopic" placeholder="Contoh: Siswa SD IT Robbani Borong Medali Emas Olimpiade Sains Nasional 2026" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500">
                 </div>
                 <div class="space-y-1.5">
                     <label class="text-xs font-black text-slate-700">Kategori Publikasi</label>
@@ -527,13 +526,13 @@
             </div>
             <div class="flex items-center justify-end">
                 <button onclick="runGenerateArticle()" id="btnGenArticle" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
-                    <span>✨ Tulis Draf Berita dengan AI</span>
+                    <span>Tulis Draf Berita dengan AI</span>
                 </button>
             </div>
             <div id="aiArticleResult" class="hidden p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                 <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                     <span class="text-xs font-black text-emerald-800 uppercase tracking-wider">Hasil Draf Berita Siap Terbit</span>
-                    <button onclick="copyArticleContent()" class="text-xs font-bold text-slate-600 hover:text-emerald-700 px-3 py-1 rounded-lg bg-white border border-slate-200 cursor-pointer">📋 Salin Teks</button>
+                    <button onclick="copyArticleContent()" class="text-xs font-bold text-slate-600 hover:text-emerald-700 px-3 py-1 rounded-lg bg-white border border-slate-200 cursor-pointer">Salin Teks</button>
                 </div>
                 <div id="aiArticleTitle" class="text-base font-black text-slate-900 font-headline"></div>
                 <div id="aiArticleExcerpt" class="text-xs text-slate-600 italic bg-amber-50 p-2.5 rounded-lg border border-amber-200"></div>
@@ -553,14 +552,14 @@
                     <label class="text-xs font-black text-slate-700">Jenjang Pilihan</label>
                     <select id="aiSpmbUnit" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800">
                         <option value="KB / TKIT Robbani">KB / TKIT Robbani</option>
-                        <option value="SDIT Robbani">SDIT Robbani</option>
-                        <option value="SMPIT Robbani" selected>SMPIT Robbani</option>
-                        <option value="SMAIT Robbani">SMAIT Robbani</option>
+                        <option value="SD IT Robbani">SD IT Robbani</option>
+                        <option value="SMP IT Robbani"selected>SMP IT Robbani</option>
+                        <option value="SMA IT Plus Robbani">SMA IT Plus Robbani</option>
                     </select>
                 </div>
                 <div class="space-y-1.5">
                     <label class="text-xs font-black text-slate-700">Asal Sekolah</label>
-                    <input type="text" id="aiSpmbPrev" placeholder="Contoh: SDIT Robbani / MIN 1 Ogan Ilir" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900">
+                    <input type="text" id="aiSpmbPrev" placeholder="Contoh: SD IT Robbani / MIN 1 Ogan Ilir" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900">
                 </div>
                 <div class="space-y-1.5">
                     <label class="text-xs font-black text-slate-700">Minat / Bakat / Prestasi</label>
@@ -569,7 +568,7 @@
             </div>
             <div class="flex items-center justify-end">
                 <button onclick="runAnalyzeSpmb()" id="btnAnalyzeSpmb" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
-                    <span>🎯 Analisis Profil Calon Siswa</span>
+                    <span>Analisis Profil Calon Siswa</span>
                 </button>
             </div>
             <div id="aiSpmbResult" class="hidden p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4"></div>
@@ -579,19 +578,19 @@
         <div id="tab-whatsapp" class="ai-tab-panel hidden space-y-4">
             <div class="space-y-1.5">
                 <label class="text-xs font-black text-slate-700">Simulasikan Pertanyaan Masuk dari Calon Wali Murid / Orang Tua Siswa *</label>
-                <textarea id="aiWaInput" rows="2" placeholder="Contoh: Assalamu'alaikum admin, pendaftaran untuk SMPIT gelombang 1 sampai tanggal berapa dan berapa rincian biayanya?" class="w-full p-3.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500"></textarea>
+                <textarea id="aiWaInput"rows="2" placeholder="Contoh: Assalamu'alaikum admin, pendaftaran untuk SMP IT gelombang 1 sampai tanggal berapa dan berapa rincian biayanya?" class="w-full p-3.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500"></textarea>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="text-[11px] text-slate-500 flex items-center gap-1.5">
-                    <span>🔗</span> <span>Webhook Endpoint Aktif: <code>/api/webhook/whatsapp</code></span>
+                    <span>Webhook Endpoint Aktif: <code>/api/webhook/whatsapp</code></span>
                 </div>
                 <button onclick="runSimulateWa()" id="btnSimulateWa" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0">
-                    <span>💬 Simulasikan Balasan WhatsApp AI</span>
+                    <span>Simulasikan Balasan WhatsApp AI</span>
                 </button>
             </div>
             <div id="aiWaResult" class="hidden p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
                 <div class="text-xs font-black text-emerald-950 flex items-center gap-1.5">
-                    <span>📱</span> <span>Preview Balasan WhatsApp Otomatis:</span>
+                    <span>Preview Balasan WhatsApp Otomatis:</span>
                 </div>
                 <div id="aiWaBubble" class="bg-white p-4 rounded-2xl border border-emerald-300 text-xs text-slate-800 leading-relaxed font-sans whitespace-pre-wrap shadow-xs"></div>
             </div>
@@ -627,7 +626,7 @@
             </div>
             <div class="flex items-center justify-end">
                 <button onclick="runGenerateQuiz()" id="btnGenerateQuiz" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black text-xs shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
-                    <span>📝 Buat Bank Soal Pilihan Ganda</span>
+                    <span>Buat Bank Soal Pilihan Ganda</span>
                 </button>
             </div>
             <div id="aiQuizResult" class="hidden p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4"></div>
@@ -699,7 +698,7 @@ async function toggleDoc(id) {
                 toast: true,
                 position: 'top-end',
                 showConfirmButton: false,
-                timer: 2000
+                timer: 1400
             });
         }
     } catch (e) {
@@ -714,7 +713,7 @@ async function deleteDoc(id, title) {
         text: `Dokumen "${title}" akan dihapus dari basis pengetahuan AI.`,
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonText: '🗑️ Ya, Hapus',
+        confirmButtonText: 'Ya, Hapus',
         cancelButtonText: 'Batal',
         confirmButtonColor: '#dc2626',
     });
@@ -728,7 +727,7 @@ async function deleteDoc(id, title) {
         });
         const data = await res.json();
         if (data.success) {
-            Swal.fire({ icon: 'success', title: 'Terhapus', text: data.message, timer: 1500, showConfirmButton: false })
+            Swal.fire({ icon: 'success', title: 'Terhapus', text: data.message, timer: 1300, showConfirmButton: false })
                 .then(() => location.reload());
         }
     } catch (e) {
@@ -760,7 +759,7 @@ async function bulkDelete() {
         text: 'Semua dokumen yang dipilih akan dihapus permanen dari sistem.',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonText: '🗑️ Hapus Semua Terpilih',
+        confirmButtonText: 'Hapus Semua Terpilih',
         cancelButtonText: 'Batal',
         confirmButtonColor: '#dc2626',
     });
@@ -775,7 +774,7 @@ async function bulkDelete() {
         });
         const data = await res.json();
         if (data.success) {
-            Swal.fire({ icon: 'success', title: 'Berhasil', text: data.message, timer: 1800, showConfirmButton: false })
+            Swal.fire({ icon: 'success', title: 'Berhasil', text: data.message, timer: 1400, showConfirmButton: false })
                 .then(() => location.reload());
         }
     } catch (e) {
@@ -835,7 +834,7 @@ function clearTestChat() {
     chatBox.innerHTML = `
         <div class="flex gap-3 items-start">
             <div class="w-8 h-8 rounded-2xl bg-theme-accent text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-md">
-                🤖
+                <i class="fa-solid fa-microchip"></i>
             </div>
             <div class="bg-white border-2 border-slate-200 rounded-2xl rounded-tl-none p-4 text-xs sm:text-sm text-slate-900 font-medium max-w-[85%] shadow-sm leading-relaxed space-y-1">
                 <p class="font-black text-slate-900">Assalamu'alaikum!</p>
@@ -859,7 +858,7 @@ async function sendTestChat() {
                 ${escapeHtml(msg)}
             </div>
             <div class="w-7 h-7 rounded-xl bg-slate-300 text-slate-800 flex items-center justify-center text-xs shrink-0 font-black">
-                👤
+                <i class="fa-solid fa-user"></i>
             </div>
         </div>
     `;
@@ -871,7 +870,7 @@ async function sendTestChat() {
     chatBox.innerHTML += `
         <div id="${loadingId}" class="flex gap-3 items-start">
             <div class="w-8 h-8 rounded-2xl bg-theme-accent text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-md animate-pulse">
-                🤖
+                <i class="fa-solid fa-microchip"></i>
             </div>
             <div class="bg-white border-2 border-slate-200 rounded-2xl rounded-tl-none px-4 py-3 text-xs text-slate-600 font-bold shadow-xs flex items-center gap-2">
                 <span class="inline-flex h-2 w-2 rounded-full bg-slate-800 animate-ping"></span>
@@ -897,7 +896,7 @@ async function sendTestChat() {
         chatBox.innerHTML += `
             <div class="flex gap-3 items-start">
                 <div class="w-8 h-8 rounded-2xl bg-theme-accent text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-md">
-                    🤖
+                    <i class="fa-solid fa-microchip"></i>
                 </div>
                 <div class="bg-white border-2 border-slate-300 rounded-2xl rounded-tl-none p-4 text-xs sm:text-sm text-slate-900 font-medium max-w-[85%] shadow-sm leading-relaxed" id="${bubbleId}">
                     <span class="typing-cursor font-mono font-bold text-slate-900 animate-pulse">▋</span>
@@ -914,7 +913,7 @@ async function sendTestChat() {
         chatBox.innerHTML += `
             <div class="flex gap-3 items-start">
                 <div class="w-8 h-8 rounded-2xl bg-red-600 text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-md">
-                    ⚠️
+                    <i class="fa-solid fa-triangle-exclamation"></i>
                 </div>
                 <div class="bg-red-50 border-2 border-red-300 rounded-2xl rounded-tl-none p-3.5 text-xs text-red-900 font-bold max-w-[85%]">
                     Terjadi kendala koneksi ke server saat memproses jawaban AI.
@@ -982,7 +981,7 @@ async function runAiPing() {
     const btn = document.getElementById('btnRunPing');
     const box = document.getElementById('pingResultBox');
     btn.disabled = true;
-    btn.innerHTML = '<span>⏳ Menghubungi Robbani AI Cloud...</span>';
+    btn.innerHTML = '<span>Menghubungi Robbani AI Cloud...</span>';
     box.className = 'p-4 rounded-xl border border-slate-200 bg-white text-xs space-y-1 block';
     box.innerHTML = '<span class="text-slate-500 font-bold">Mengirim paket uji roundtrip ke server AI...</span>';
 
@@ -996,7 +995,7 @@ async function runAiPing() {
             box.className = 'p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 text-xs space-y-1.5 block shadow-xs';
             box.innerHTML = `
                 <div class="font-black text-emerald-900 flex items-center gap-1.5">
-                    <span>✅</span> <span>Koneksi Robbani AI Berhasil!</span>
+                    <span>Koneksi Robbani AI Berhasil!</span>
                 </div>
                 <div class="text-xs font-semibold text-emerald-800">
                     Model: <strong>${data.model}</strong> · Latensi: <strong>${data.latency_ms} ms</strong>
@@ -1007,17 +1006,17 @@ async function runAiPing() {
             box.className = 'p-4 rounded-xl border-2 border-red-500 bg-red-50 text-red-950 text-xs space-y-1.5 block shadow-xs';
             box.innerHTML = `
                 <div class="font-black text-red-900 flex items-center gap-1.5">
-                    <span>❌</span> <span>Koneksi Gagal / API Key Belum Diisi</span>
+                    <span>Koneksi Gagal / API Key Belum Diisi</span>
                 </div>
                 <div class="text-xs text-red-800">${data.message}</div>
             `;
         }
     } catch (e) {
         box.className = 'p-4 rounded-xl border-2 border-red-500 bg-red-50 text-red-950 text-xs block';
-        box.innerHTML = '❌ Gagal terhubung ke endpoint internal server.';
+        box.innerHTML = 'Gagal terhubung ke endpoint internal server.';
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>⚡ Uji Koneksi Sekarang</span>';
+        btn.innerHTML = '<span>Uji Koneksi Sekarang</span>';
     }
 }
 
@@ -1033,7 +1032,7 @@ async function runGenerateArticle() {
     }
 
     btn.disabled = true;
-    btn.innerHTML = '<span>✨ Menulis Draf Berita (Robbani AI)...</span>';
+    btn.innerHTML = '<span>Menulis Draf Berita (Robbani AI)...</span>';
     resultBox.classList.add('hidden');
 
     try {
@@ -1062,7 +1061,7 @@ async function runGenerateArticle() {
         Swal.fire({ icon: 'error', title: 'Terjadi Kendala Jaringan' });
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>✨ Tulis Draf Berita dengan AI</span>';
+        btn.innerHTML = '<span>Tulis Draf Berita dengan AI</span>';
     }
 }
 
@@ -1070,7 +1069,7 @@ function copyArticleContent() {
     const title = document.getElementById('aiArticleTitle').innerText;
     const body = document.getElementById('aiArticleBody').innerText;
     navigator.clipboard.writeText(`${title}\n\n${body}`);
-    Swal.fire({ icon: 'success', title: 'Naskah Berita Disalin ke Clipboard!', toast: true, position: 'top-end', timer: 2000, showConfirmButton: false });
+    Swal.fire({ icon: 'success', title: 'Naskah Berita Disalin ke Clipboard!', toast: true, position: 'top-end', timer: 1400, showConfirmButton: false });
 }
 
 async function runAnalyzeSpmb() {
@@ -1087,7 +1086,7 @@ async function runAnalyzeSpmb() {
     }
 
     btn.disabled = true;
-    btn.innerHTML = '<span>🎯 Menganalisis Potensi Ananda...</span>';
+    btn.innerHTML = '<span>Menganalisis Potensi Ananda...</span>';
     resultBox.classList.add('hidden');
 
     try {
@@ -1116,26 +1115,26 @@ async function runAnalyzeSpmb() {
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
-                        <span class="text-[11px] font-black text-emerald-800 uppercase block">⭐ Kekuatan Utama:</span>
+                        <span class="text-[11px] font-black text-emerald-800 uppercase block">Kekuatan Utama:</span>
                         <ul class="text-xs text-slate-700 list-disc list-inside space-y-0.5">
                             ${(d.strengths || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}
                         </ul>
                     </div>
                     <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
-                        <span class="text-[11px] font-black text-cyan-800 uppercase block">🚀 Rekomendasi Program / Ekskul:</span>
+                        <span class="text-[11px] font-black text-cyan-800 uppercase block">Rekomendasi Program / Ekskul:</span>
                         <ul class="text-xs text-slate-700 list-disc list-inside space-y-0.5">
                             ${(d.recommended_programs || []).map(p => `<li>${escapeHtml(p)}</li>`).join('')}
                         </ul>
                     </div>
                 </div>
                 <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
-                    <span class="text-[11px] font-black text-amber-900 uppercase block">🎙️ Catatan & Panduan Wawancara:</span>
+                    <span class="text-[11px] font-black text-amber-900 uppercase block">Catatan & Panduan Wawancara:</span>
                     <p class="text-xs text-amber-950 font-medium">${escapeHtml(d.interview_notes || '-')}</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-300 space-y-1">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-black text-emerald-900 uppercase">💬 Sambutan Hangat untuk WhatsApp Orang Tua:</span>
-                        <button onclick="navigator.clipboard.writeText(\`${escapeHtml(d.parent_welcome_msg || '')}\`); Swal.fire({ icon: 'success', title: 'Pesan WA Disalin!', toast: true, position: 'top-end', timer: 2000, showConfirmButton: false });" class="text-[10px] font-black px-2 py-0.5 rounded bg-white text-emerald-800 border border-emerald-300 cursor-pointer">Salin WA</button>
+                        <span class="text-[11px] font-black text-emerald-900 uppercase">Sambutan Hangat untuk WhatsApp Orang Tua:</span>
+                        <button onclick="navigator.clipboard.writeText(\`${escapeHtml(d.parent_welcome_msg || '')}\`); Swal.fire({ icon: 'success', title: 'Pesan WA Disalin!', toast: true, position: 'top-end', timer: 1400, showConfirmButton: false });" class="text-[10px] font-black px-2 py-0.5 rounded bg-white text-emerald-800 border border-emerald-300 cursor-pointer">Salin WA</button>
                     </div>
                     <p class="text-xs text-emerald-950 font-sans whitespace-pre-wrap">${escapeHtml(d.parent_welcome_msg || '-')}</p>
                 </div>
@@ -1149,7 +1148,7 @@ async function runAnalyzeSpmb() {
         Swal.fire({ icon: 'error', title: 'Terjadi Gangguan Jaringan' });
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>🎯 Analisis Profil Calon Siswa</span>';
+        btn.innerHTML = '<span>Analisis Profil Calon Siswa</span>';
     }
 }
 
@@ -1165,7 +1164,7 @@ async function runSimulateWa() {
     }
 
     btn.disabled = true;
-    btn.innerHTML = '<span>💬 Memproses Balasan AI...</span>';
+    btn.innerHTML = '<span>Memproses Balasan AI...</span>';
     resultBox.classList.add('hidden');
 
     try {
@@ -1185,7 +1184,7 @@ async function runSimulateWa() {
         Swal.fire({ icon: 'error', title: 'Gangguan Jaringan' });
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>💬 Simulasikan Balasan WhatsApp AI</span>';
+        btn.innerHTML = '<span>Simulasikan Balasan WhatsApp AI</span>';
     }
 }
 
@@ -1203,7 +1202,7 @@ async function runGenerateQuiz() {
     }
 
     btn.disabled = true;
-    btn.innerHTML = '<span>📝 Menyusun Soal dengan AI...</span>';
+    btn.innerHTML = '<span>Menyusun Soal dengan AI...</span>';
     resultBox.classList.add('hidden');
 
     try {
@@ -1231,7 +1230,7 @@ async function runGenerateQuiz() {
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-slate-700 pt-1">
                             ${Object.entries(q.options || {}).map(([key, val]) => `
                                 <div class="p-2 rounded-lg border ${key === q.correct_answer ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-black' : 'border-slate-200 bg-slate-50'}">
-                                    <span class="mr-1">${key}.</span> ${escapeHtml(val)} ${key === q.correct_answer ? '✅' : ''}
+                                    <span class="mr-1">${key}.</span> ${escapeHtml(val)} ${key === q.correct_answer ? '' : ''}
                                 </div>
                             `).join('')}
                         </div>
@@ -1252,7 +1251,7 @@ async function runGenerateQuiz() {
         Swal.fire({ icon: 'error', title: 'Gangguan Jaringan' });
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>📝 Buat Bank Soal Pilihan Ganda</span>';
+        btn.innerHTML = '<span>Buat Bank Soal Pilihan Ganda</span>';
     }
 }
 </script>

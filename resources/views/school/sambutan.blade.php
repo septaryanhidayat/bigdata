@@ -11,8 +11,8 @@
 @endphp
 
 <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+        <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
             <span>Profil</span>
@@ -20,7 +20,7 @@
             <span class="text-amber-300 font-semibold">Sambutan Ketua Yayasan</span>
         </nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Sambutan Ketua Yayasan</h1>
-        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl">
+        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl mx-auto sm:mx-0">
             {{ $foundationProfile['name'] ?? 'Yayasan Generasi Robbani Sumatera Selatan' }}
         </p>
     </div>
@@ -41,11 +41,11 @@
                     </div>
                 </div>
 
-                <div class="prose-content text-sm sm:text-base leading-relaxed">
-                    {!! $foundationProfile['chairman_greeting'] ?? '' !!}
+                <div class="prose-content text-sm sm:text-base leading-relaxed text-center sm:text-left">
+                    {!! \App\Services\HtmlSanitizer::cleanRichHtml($foundationProfile['chairman_greeting'] ?? '') !!}
                 </div>
 
-                <div class="pt-4 flex flex-wrap gap-3">
+                <div class="pt-4 flex flex-wrap justify-center sm:justify-start gap-3">
                     <a href="{{ route('school.visi-misi') }}" class="bg-[#00843d] hover:bg-emerald-800 text-white font-bold text-xs px-6 py-3 rounded-full shadow transition inline-flex items-center gap-2">
                         <span>Visi, Misi &amp; 5 Pilar</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>

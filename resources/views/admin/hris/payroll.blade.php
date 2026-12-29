@@ -13,7 +13,7 @@
                 <span class="w-2 h-2 rounded-full bg-purple-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                💼 E-Payroll & Penggajian Pegawai Sekolah
+                E-Payroll & Penggajian Pegawai Sekolah
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">Kalkulasi gaji pokok, tunjangan jabatan, BPJS, PPh21, kasbon, & generate E-Slip Gaji PDF.</p>
         </div>

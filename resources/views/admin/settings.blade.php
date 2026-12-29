@@ -16,7 +16,7 @@
         <div class="space-y-4 border-b border-slate-100 pb-6">
             <div class="flex items-center justify-between border-l-4 border-theme-accent pl-3">
                 <div>
-                    <h3 class="font-extrabold text-sm text-slate-900">🎨 Opsi Pilihan Tema Warna Sistem (Website & Admin)</h3>
+                    <h3 class="font-extrabold text-sm text-slate-900">Opsi Pilihan Tema Warna Sistem (Website & Admin)</h3>
                     <p class="text-xs text-slate-500 font-medium">Klik pada salah satu dari 5 paket warna di bawah ini untuk mengubah tema warna sistem secara langsung:</p>
                 </div>
             </div>
@@ -85,13 +85,13 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Sub-tagline Header Portal:</label>
-                    <input type="text" name="tagline" value="{{ $settings['tagline'] ?? 'Membentuk Generasi Rabbani' }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900">
+                    <input type="text" name="tagline" value="{{ $settings['tagline'] ?? 'Membentuk Generasi Robbani' }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900">
                 </div>
             </div>
 
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Badge Top Hero Banner:</label>
-                <input type="text" name="school_hero_badge" value="{{ $settings['hero_badge'] ?? '✨ YAYASAN PENDIDIKAN ISLAM TERPADU ROBBANI' }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900">
+                <input type="text" name="school_hero_badge" value="{{ $settings['hero_badge'] ?? 'YAYASAN PENDIDIKAN ISLAM TERPADU ROBBANI' }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900">
             </div>
 
             <div>
@@ -162,7 +162,7 @@
         <div class="space-y-6 pt-2">
             <div class="flex items-center justify-between border-l-4 border-theme-accent pl-3">
                 <div>
-                    <h3 class="font-extrabold text-sm text-slate-900">📦 Halaman Sales 21 Modul & Lisensi Produk (/sales)</h3>
+                    <h3 class="font-extrabold text-sm text-slate-900">Halaman Sales 21 Modul & Lisensi Produk (/sales)</h3>
                     <p class="text-[11px] text-slate-500 font-normal">Pengaturan harga lisensi paket 1.5jt, 3jt, dan 5.5jt pada halaman sales.</p>
                 </div>
                 <div class="flex items-center gap-2">
@@ -187,7 +187,7 @@
 
             <!-- Paket 1 Editor -->
             <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
-                <h4 class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-2">📦 Paket 1 (Source Code Standar)</h4>
+                <h4 class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-2">Paket 1 (Source Code Standar)</h4>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Paket 1:</label>
@@ -203,7 +203,7 @@
             <!-- Paket 2 Editor -->
             <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
                 <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-                    <h4 class="font-extrabold text-xs text-slate-900">🔥 Paket 2 (Server + Reseller Affiliate - Best Value)</h4>
+                    <h4 class="font-extrabold text-xs text-slate-900">Paket 2 (Server + Reseller Affiliate - Best Value)</h4>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
@@ -219,7 +219,7 @@
 
             <!-- Paket 3 Editor -->
             <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
-                <h4 class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-2">🏛️ Paket 3 (Enterprise Yayasan)</h4>
+                <h4 class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-2">Paket 3 (Enterprise Yayasan)</h4>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Paket 3:</label>

@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Dashboard Analytics')
+@section('title', 'Dashboard')
 
 @section('content')
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -13,23 +13,23 @@
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10px] uppercase tracking-wider">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Multi-Tenant System Active
+                    Sistem Informasi Terpadu SIT Robbani
                 </span>
             </div>
-            <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-1.5 flex items-center gap-2">
+            <h1 class="text-xl font-black text-slate-900 tracking-tight mt-1">
                 @if($schoolId === 'all')
-                    <span>🏢</span> Dashboard Analytics — Semua Unit Yayasan Robbani
+                    Dashboard Yayasan
                 @else
-                    <span>🏫</span> Dashboard Analytics — {{ $activeSchoolObj->name ?? 'Unit Sekolah' }}
+                    Dashboard {{ $activeSchoolObj->name ?? 'Unit' }}
                 @endif
             </h1>
-            <p class="text-xs text-slate-500 font-medium mt-0.5">Statistik realtime siswa, pendidik, presensi gate RFID, SPP, tabungan, &amp; transaksi cashless.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Ringkasan website, SPMB, murid, pendidik, presensi, dan keuangan.</p>
         </div>
 
         <!-- School Unit Filter Dropdown -->
         @if(Auth::user()->role === \App\Models\User::ROLE_HEADMASTER)
             <div class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs border border-slate-800 flex items-center gap-2 shadow-xs shrink-0">
-                <span>🏫</span>
+                <i class="fa-solid fa-school text-emerald-400"></i>
                 <span>Unit: {{ $activeSchoolObj->name ?? 'Overview Unit' }}</span>
             </div>
         @else
@@ -37,17 +37,59 @@
                 <label class="text-xs font-bold text-slate-600 whitespace-nowrap hidden lg:inline">Pilih Unit:</label>
                 <div class="relative w-full md:w-64">
                     <select name="school_id" onchange="this.form.submit()" class="w-full pl-3 pr-8 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs border border-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-700 cursor-pointer shadow-xs transition-colors appearance-none">
-                        <option value="all" {{ $schoolId == 'all' ? 'selected' : '' }}>🏢 Semua Unit (Yayasan Robbani)</option>
+                        <option value="all" {{ $schoolId == 'all' ? 'selected' : '' }}>Semua Unit (Yayasan Robbani)</option>
                         @foreach($allSchools as $sc)
-                            <option value="{{ $sc->id }}" {{ $schoolId == $sc->id ? 'selected' : '' }}>🏫 {{ $sc->name }} ({{ $sc->code }})</option>
+                            <option value="{{ $sc->id }}" {{ $schoolId == $sc->id ? 'selected' : '' }}>{{ $sc->name }} ({{ $sc->code }})</option>
                         @endforeach
                     </select>
                     <div class="absolute inset-y-0 right-0 flex items-center pr-2.5 pointer-events-none text-slate-400 text-xs">
-                        ▼
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
                     </div>
                 </div>
             </form>
         @endif
+    </div>
+
+    <!-- Pintasan Cepat Pengelolaan Website & Modul Utama -->
+    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+            <h2 class="text-xs font-black uppercase tracking-wider text-slate-500">Pintasan Utama</h2>
+            <a href="{{ route('admin.cms.content') }}" class="text-xs font-bold text-emerald-700 hover:underline">Konten Web &rarr;</a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2.5 text-xs font-bold">
+            <a href="{{ route('admin.cms.content', ['tab' => 'hero']) }}" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 transition flex flex-col gap-1.5">
+                <i class="fa-solid fa-house text-emerald-600 text-sm"></i>
+                <span>Edit Beranda</span>
+            </a>
+            <a href="{{ route('admin.cms.content', ['tab' => 'quick_menu']) }}" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 transition flex flex-col gap-1.5">
+                <i class="fa-solid fa-bolt text-amber-500 text-sm"></i>
+                <span>Quick Menu</span>
+            </a>
+            <a href="{{ route('admin.settings.units') }}" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 transition flex flex-col gap-1.5">
+                <i class="fa-solid fa-school text-emerald-600 text-sm"></i>
+                <span>Unit &amp; Kepsek</span>
+            </a>
+            <a href="{{ route('admin.cms.post.create') }}" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 transition flex flex-col gap-1.5">
+                <i class="fa-solid fa-pen-nib text-blue-600 text-sm"></i>
+                <span>Tulis Berita</span>
+            </a>
+            <a href="{{ route('admin.ppdb-admin.index') }}" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 transition flex flex-col gap-1.5">
+                <i class="fa-solid fa-user-graduate text-amber-600 text-sm"></i>
+                <span>Data SPMB</span>
+            </a>
+            <a href="{{ route('admin.master.students') }}" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 transition flex flex-col gap-1.5">
+                <i class="fa-solid fa-users text-sky-600 text-sm"></i>
+                <span>Data Murid</span>
+            </a>
+            <a href="{{ route('admin.academic.grades') }}" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 transition flex flex-col gap-1.5">
+                <i class="fa-solid fa-book-open text-purple-600 text-sm"></i>
+                <span>e-Rapor SIT</span>
+            </a>
+            <a href="{{ route('admin.finance.spp-bills') }}" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 transition flex flex-col gap-1.5">
+                <i class="fa-solid fa-file-invoice-dollar text-teal-600 text-sm"></i>
+                <span>Kasir SPP</span>
+            </a>
+        </div>
     </div>
 
     <!-- Top Section: Main Spline Chart Card & Donut Traffic Card -->
@@ -93,7 +135,7 @@
 
                 <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full md:w-auto text-xs">
                     <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-700 font-black flex items-center justify-center text-xs shrink-0">🏦</span>
+                        <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-700 font-black flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-piggy-bank"></i></span>
                         <div class="overflow-hidden">
                             <span class="text-[9px] text-slate-400 font-bold block uppercase tracking-wider truncate">Saldo Kas</span>
                             <span class="font-extrabold text-slate-900 text-xs truncate block">Rp {{ number_format($totalSavings, 0, ',', '.') }}</span>
@@ -101,7 +143,7 @@
                     </div>
 
                     <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 font-black flex items-center justify-center text-xs shrink-0">🛒</span>
+                        <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 font-black flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-cash-register"></i></span>
                         <div class="overflow-hidden">
                             <span class="text-[9px] text-slate-400 font-bold block uppercase tracking-wider truncate">Kantin POS</span>
                             <span class="font-extrabold text-slate-900 text-xs truncate block">Rp {{ number_format($canteenSalesToday, 0, ',', '.') }}</span>
@@ -109,7 +151,7 @@
                     </div>
 
                     <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 font-black flex items-center justify-center text-xs shrink-0">🏛️</span>
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 font-black flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-school"></i></span>
                         <div class="overflow-hidden">
                             <span class="text-[9px] text-slate-400 font-bold block uppercase tracking-wider truncate">Unit Lembaga</span>
                             <span class="font-extrabold text-slate-900 text-xs truncate block">{{ $schoolsCount }} Unit</span>
@@ -167,18 +209,18 @@
     <!-- Middle Section: 6 World-Class Statistical KPI Metric Cards (Clean, Modern & Legible) -->
     <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5 sm:gap-4">
         
-        <!-- Metric 1: Siswa Active -->
+        <!-- Metric 1: Murid Aktif -->
         <div class="bg-white border border-slate-200/90 rounded-2xl p-4.5 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all duration-200 flex flex-col justify-between space-y-3">
             <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Siswa</span>
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Murid</span>
                 <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100/80 flex items-center justify-center text-sm font-bold shadow-2xs">
-                    🎓
+                    <i class="fa-solid fa-user-graduate"></i>
                 </div>
             </div>
             <div>
                 <h4 class="text-2xl font-black text-slate-900 tracking-tight leading-none">{{ $studentsCount }}</h4>
                 <p class="text-[11px] text-slate-500 font-semibold mt-1.5 flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Siswa Aktif Terdaftar
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Murid Aktif Terdaftar
                 </p>
             </div>
         </div>
@@ -188,7 +230,7 @@
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pendidik</span>
                 <div class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 border border-purple-100/80 flex items-center justify-center text-sm font-bold shadow-2xs">
-                    👨‍🏫
+                    <i class="fa-solid fa-chalkboard-user"></i>
                 </div>
             </div>
             <div>
@@ -204,7 +246,7 @@
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Kelas</span>
                 <div class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 border border-sky-100/80 flex items-center justify-center text-sm font-bold shadow-2xs">
-                    🏫
+                    <i class="fa-solid fa-chalkboard"></i>
                 </div>
             </div>
             <div>
@@ -220,7 +262,7 @@
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Kasir SPP</span>
                 <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 border border-rose-100/80 flex items-center justify-center text-sm font-bold shadow-2xs">
-                    💳
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
                 </div>
             </div>
             <div>
@@ -233,12 +275,12 @@
             </div>
         </div>
 
-        <!-- Metric 5: Tabungan Siswa -->
+        <!-- Metric 5: Tabungan Murid -->
         <div class="bg-white border border-slate-200/90 rounded-2xl p-4.5 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all duration-200 flex flex-col justify-between space-y-3">
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tabungan</span>
                 <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 border border-amber-100/80 flex items-center justify-center text-sm font-bold shadow-2xs">
-                    🏦
+                    <i class="fa-solid fa-piggy-bank"></i>
                 </div>
             </div>
             <div>
@@ -256,7 +298,7 @@
             <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Kantin POS</span>
                 <div class="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 border border-teal-100/80 flex items-center justify-center text-sm font-bold shadow-2xs">
-                    🛒
+                    <i class="fa-solid fa-cash-register"></i>
                 </div>
             </div>
             <div>
@@ -291,7 +333,7 @@
                 @forelse($recentAttendanceLogs as $log)
                 <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/70 hover:bg-slate-100/80 transition-colors">
                     <div class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center font-bold text-sm shrink-0 shadow-2xs">
-                        @if($log->status == 'HADIR') 🪪 @elseif($log->status == 'TERLAMBAT') ⏰ @else 🏥 @endif
+                        @if($log->status == 'HADIR')  @elseif($log->status == 'TERLAMBAT')  @else  @endif
                     </div>
                     <div class="text-xs space-y-0.5 overflow-hidden flex-1 min-w-0">
                         <h4 class="font-extrabold text-slate-900 truncate">{{ $log->student->full_name ?? 'Siswa' }}</h4>
@@ -385,7 +427,7 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
                 <div>
                     <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                        <span>🛡️</span> Aktivitas &amp; Log Audit Realtime
+                        <i class="fa-solid fa-shield-halved text-emerald-600"></i>Aktivitas &amp; Log Audit Realtime
                     </h3>
                     <p class="text-xs text-slate-500 font-medium mt-0.5">Monitoring riwayat login, pengubahan website CMS, transaksi, &amp; presensi gate.</p>
                 </div>
@@ -409,9 +451,9 @@
                             </div>
                             <p class="text-xs text-slate-600 font-medium leading-relaxed">{{ $log->description ?? ($log->action . ' ' . $log->model_type) }}</p>
                             <div class="flex items-center gap-2 text-[10px] text-slate-400 font-semibold pt-0.5">
-                                <span>🌐 {{ $log->ip_address ?? '127.0.0.1' }}</span>
+                                <span> {{ $log->ip_address ?? '127.0.0.1' }}</span>
                                 <span>•</span>
-                                <span>🕒 {{ is_string($log->created_at) ? $log->created_at : ($log->created_at ? $log->created_at->diffForHumans() : 'Baru saja') }}</span>
+                                <span> {{ is_string($log->created_at) ? $log->created_at : ($log->created_at ? $log->created_at->diffForHumans() : 'Baru saja') }}</span>
                             </div>
                         </div>
                     </div>
@@ -428,7 +470,7 @@
             <div>
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
                     <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                        <span>🌐</span> Website &amp; Portal Publik
+                        <i class="fa-solid fa-globe text-emerald-600"></i>Website &amp; Portal Publik
                     </h3>
                     <span class="inline-flex items-center gap-1 text-[10px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                         Online 100%
@@ -438,46 +480,46 @@
                 <div class="space-y-3 mt-3.5 text-xs font-bold">
                     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between hover:bg-slate-100/70 transition-colors">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">📰</span>
+                            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm"><i class="fa-regular fa-newspaper"></i></span>
                             <div>
                                 <span class="text-slate-900 font-black block text-sm leading-tight">{{ $websiteStats['news_published'] ?? 12 }}</span>
                                 <span class="text-[10px] text-slate-500 font-medium">Berita Dipublikasi</span>
                             </div>
                         </div>
-                        <a href="{{ route('admin.cms.content') }}" class="text-emerald-700 font-bold hover:underline text-xs">Kelola ➔</a>
+                        <a href="{{ route('admin.cms.content', ['tab' => 'news']) }}" class="text-emerald-700 font-bold hover:underline text-xs">Kelola &rarr;</a>
                     </div>
 
                     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between hover:bg-slate-100/70 transition-colors">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">✍️</span>
+                            <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-pen-nib"></i></span>
                             <div>
                                 <span class="text-slate-900 font-black block text-sm leading-tight">{{ $websiteStats['articles_published'] ?? 8 }}</span>
                                 <span class="text-[10px] text-slate-500 font-medium">Artikel Edukasi</span>
                             </div>
                         </div>
-                        <a href="{{ route('admin.cms.content') }}" class="text-blue-700 font-bold hover:underline text-xs">Kelola ➔</a>
+                        <a href="{{ route('admin.cms.content', ['tab' => 'news']) }}" class="text-blue-700 font-bold hover:underline text-xs">Kelola &rarr;</a>
                     </div>
 
                     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between hover:bg-slate-100/70 transition-colors">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-sm">📋</span>
+                            <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-user-graduate"></i></span>
                             <div>
-                                <span class="text-slate-900 font-black block text-sm leading-tight">{{ $websiteStats['ppdb_submissions'] ?? 45 }} Siswa</span>
+                                <span class="text-slate-900 font-black block text-sm leading-tight">{{ $websiteStats['ppdb_submissions'] ?? 45 }} Murid</span>
                                 <span class="text-[10px] text-slate-500 font-medium">Pendaftar SPMB Online</span>
                             </div>
                         </div>
-                        <a href="{{ route('school.spmb') }}" target="_blank" class="text-purple-700 font-bold hover:underline text-xs">Portal ↗</a>
+                        <a href="{{ route('school.spmb') }}" target="_blank" class="text-purple-700 font-bold hover:underline text-xs">Portal &nearr;</a>
                     </div>
 
                     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between hover:bg-slate-100/70 transition-colors">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm">👥</span>
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-envelope-open-text"></i></span>
                             <div>
-                                <span class="text-slate-900 font-black block text-sm leading-tight">{{ $websiteStats['visits_today'] ?? 342 }} Visitor</span>
-                                <span class="text-[10px] text-slate-500 font-medium">Pengunjung Hari Ini</span>
+                                <span class="text-slate-900 font-black block text-sm leading-tight">{{ $websiteStats['service_requests'] ?? 0 }} Permohonan</span>
+                                <span class="text-[10px] text-slate-500 font-medium">Layanan Publik Masuk</span>
                             </div>
                         </div>
-                        <span class="text-amber-700 font-bold text-[10px] uppercase">Realtime</span>
+                        <a href="{{ route('admin.public-services.index') }}" class="text-amber-700 font-bold hover:underline text-xs">Cek &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -510,7 +552,7 @@
                     </span>
                 </div>
                 <h3 class="text-lg font-black text-slate-900 tracking-tight mt-1 flex items-center gap-2">
-                    <span>🎛️</span> Pusat Kontrol Beban Sistem &amp; Penggunaan Massal
+                    Pusat Kontrol Beban Sistem &amp; Penggunaan Massal
                 </h3>
                 <p class="text-xs text-slate-500 font-medium">Manajemen throughput &amp; optimasi kapasitas server saat lonjakan user (Presensi RFID, Ujian CBT, &amp; Peak E-Learning).</p>
             </div>
@@ -536,7 +578,7 @@
                     <input type="hidden" name="mode" value="NORMAL">
                     <button type="submit" class="w-full p-4 rounded-xl border text-left transition-all {{ $trafficMetrics['active_mode'] == 'NORMAL' ? 'bg-slate-900 text-white border-slate-900 shadow-sm ring-2 ring-slate-800' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100/80' }}">
                         <div class="flex items-center justify-between">
-                            <span class="text-base">⚙️</span>
+                            <span class="text-base">⚙</span>
                             @if($trafficMetrics['active_mode'] == 'NORMAL')
                                 <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-black uppercase">Active</span>
                             @endif
@@ -552,7 +594,6 @@
                     <input type="hidden" name="mode" value="PRESENSI_MASSAL">
                     <button type="submit" class="w-full p-4 rounded-xl border text-left transition-all {{ $trafficMetrics['active_mode'] == 'PRESENSI_MASSAL' ? 'bg-teal-700 text-white border-teal-800 shadow-sm ring-2 ring-teal-600' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100/80' }}">
                         <div class="flex items-center justify-between">
-                            <span class="text-base">🪪</span>
                             @if($trafficMetrics['active_mode'] == 'PRESENSI_MASSAL')
                                 <span class="px-2 py-0.5 rounded-full bg-emerald-400 text-teal-950 text-[9px] font-black uppercase">Active</span>
                             @endif
@@ -568,7 +609,6 @@
                     <input type="hidden" name="mode" value="CBT_EXAM">
                     <button type="submit" class="w-full p-4 rounded-xl border text-left transition-all {{ $trafficMetrics['active_mode'] == 'CBT_EXAM' ? 'bg-purple-700 text-white border-purple-800 shadow-sm ring-2 ring-purple-600' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100/80' }}">
                         <div class="flex items-center justify-between">
-                            <span class="text-base">📝</span>
                             @if($trafficMetrics['active_mode'] == 'CBT_EXAM')
                                 <span class="px-2 py-0.5 rounded-full bg-amber-400 text-purple-950 text-[9px] font-black uppercase">Active</span>
                             @endif
@@ -584,7 +624,6 @@
                     <input type="hidden" name="mode" value="ELEARNING_PEAK">
                     <button type="submit" class="w-full p-4 rounded-xl border text-left transition-all {{ $trafficMetrics['active_mode'] == 'ELEARNING_PEAK' ? 'bg-blue-700 text-white border-blue-800 shadow-sm ring-2 ring-blue-600' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100/80' }}">
                         <div class="flex items-center justify-between">
-                            <span class="text-base">📚</span>
                             @if($trafficMetrics['active_mode'] == 'ELEARNING_PEAK')
                                 <span class="px-2 py-0.5 rounded-full bg-cyan-400 text-blue-950 text-[9px] font-black uppercase">Active</span>
                             @endif
@@ -647,14 +686,14 @@
                 <form action="{{ route('admin.system-control.purge-sessions') }}" method="POST">
                     @csrf
                     <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs transition-transform active:scale-95 border border-slate-700">
-                        🧹 Purge Sessions
+                         Purge Sessions
                     </button>
                 </form>
 
                 <form action="{{ route('admin.system-control.optimize-db-pool') }}" method="POST">
                     @csrf
                     <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-theme-gradient text-white font-black text-xs shadow-xs transition-transform active:scale-95">
-                        🗄️ Flush DB &amp; Cache
+                         Flush DB &amp; Cache
                     </button>
                 </form>
             </div>
@@ -674,7 +713,7 @@
                     </span>
                 </div>
                 <h3 class="text-lg font-black text-slate-900 tracking-tight mt-1 flex items-center gap-2">
-                    <span>🚨</span> Pusat Pemantauan Error Sistem &amp; Mitigasi Diagnostik ({{ count($systemErrorLogs) }})
+                    Pusat Pemantauan Error Sistem &amp; Mitigasi Diagnostik ({{ count($systemErrorLogs) }})
                 </h3>
                 <p class="text-xs text-slate-500 font-medium">Pemantauan realtime kendala backend PHP, API, dan panduan resolusi otomatis.</p>
             </div>
@@ -684,14 +723,14 @@
                 <form action="{{ route('admin.system-errors.auto-mitigation') }}" method="POST" data-confirm="Jalankan pembersihan cache & auto-mitigasi recovery sistem sekarang?">
                     @csrf
                     <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-xs transition-all flex items-center gap-1.5">
-                        <span>⚡</span> Auto-Clear Cache &amp; Recovery
+                        Auto-Clear Cache &amp; Recovery
                     </button>
                 </form>
 
                 <form action="{{ route('admin.system-errors.simulate') }}" method="POST">
                     @csrf
                     <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-xs border border-slate-700 transition-all flex items-center gap-1.5">
-                        <span>🧪</span> Simulasi Error
+                        Simulasi Error
                     </button>
                 </form>
             </div>
@@ -717,7 +756,7 @@
 
                     <div class="flex items-center gap-2">
                         <span class="text-xs text-slate-500 font-medium">
-                            🕒 {{ is_string($err->created_at) ? $log->created_at : ($err->created_at ? $err->created_at->diffForHumans() : 'Baru saja') }}
+                             {{ is_string($err->created_at) ? $log->created_at : ($err->created_at ? $err->created_at->diffForHumans() : 'Baru saja') }}
                         </span>
                         @if($err->status == 'UNRESOLVED')
                             <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black shadow-2xs">● BELUM SELESAI</span>
@@ -734,15 +773,15 @@
 
                 <!-- Device / User Agent Specs & Request URL -->
                 <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600 font-semibold bg-white p-2.5 rounded-xl border border-slate-200">
-                    <span>🌐 <b>URL:</b> <code class="text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded font-mono">{{ $err->url ?? '-' }}</code></span>
-                    <span>💻 <b>Perangkat:</b> <span class="text-slate-900 font-bold truncate max-w-xs">{{ $err->user_agent ?? 'Client Browser' }}</span></span>
-                    <span>📍 <b>IP:</b> <span class="text-slate-900 font-mono font-bold">{{ $err->ip_address ?? '127.0.0.1' }}</span></span>
+                    <span> <b>URL:</b> <code class="text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded font-mono">{{ $err->url ?? '-' }}</code></span>
+                    <span> <b>Perangkat:</b> <span class="text-slate-900 font-bold truncate max-w-xs">{{ $err->user_agent ?? 'Client Browser' }}</span></span>
+                    <span> <b>IP:</b> <span class="text-slate-900 font-mono font-bold">{{ $err->ip_address ?? '127.0.0.1' }}</span></span>
                 </div>
 
                 <!-- Mitigation Box (Panduan Resolusi Masalah) -->
                 <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-300/50 text-xs text-amber-950 font-medium space-y-1">
                     <span class="text-amber-900 font-black block flex items-center gap-1.5 text-xs">
-                        🛠️ Panduan Mitigasi &amp; Langkah Resolusi:
+                         Panduan Mitigasi &amp; Langkah Resolusi:
                     </span>
                     <div class="text-xs text-amber-950 leading-relaxed whitespace-pre-line pl-1">
                         {{ $err->mitigation_solution ?? 'Lakukan pengujian stack trace dan periksa file terkait.' }}
@@ -752,7 +791,7 @@
                 <!-- Action Footer per Error -->
                 <div class="flex items-center justify-between pt-1 border-t border-slate-200/60">
                     <button onclick="alert('Stack Trace Diagnostic Details:\n\n' + {{ json_encode($err->stack_trace ?? $err->message) }})" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs rounded-xl shadow-2xs transition-all flex items-center gap-1">
-                        🔍 Lihat Trace Lengkap
+                         Lihat Trace Lengkap
                     </button>
 
                     @if($err->status == 'UNRESOLVED' && isset($err->id) && is_numeric($err->id))
@@ -768,7 +807,7 @@
             </div>
             @empty
             <div class="p-8 text-center bg-slate-50 rounded-xl border border-slate-200 text-slate-500 space-y-2">
-                <span class="text-3xl block">🎉</span>
+                <span class="text-3xl block"></span>
                 <p class="font-bold text-xs">Sistem Berjalan 100% Normal. Belum Ada Error Terekam.</p>
             </div>
             @endforelse

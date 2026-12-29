@@ -120,7 +120,7 @@
             <h3 class="text-base sm:text-lg font-bold text-gray-900">Sarana &amp; Fasilitas Dalam Tahap Pembangunan</h3>
             <p class="text-xs sm:text-sm text-gray-500 max-w-lg mx-auto leading-relaxed">
                 @if($codeLower === 'smait')
-                    Pembangunan sarana belajar modern, laboratorium digital, dan fasilitas pendukung pembelajaran SMA IT Robbani sedang dipersiapkan secara komprehensif.
+                    Pembangunan sarana belajar modern, laboratorium digital, dan fasilitas pendukung pembelajaran SMA IT Plus Robbani sedang dipersiapkan secara komprehensif.
                 @else
                     Data fasilitas sekolah unit {{ $info['name'] }} sedang diperbarui.
                 @endif

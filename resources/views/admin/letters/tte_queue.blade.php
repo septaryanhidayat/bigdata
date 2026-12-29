@@ -15,7 +15,7 @@
                 <span class="w-2 h-2 rounded-full bg-purple-500 animate-ping"></span>
             </div>
             <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-1.5">
-                ✍️ Antrian & Pengesahan TTE Digital Internal
+                ✍ Antrian & Pengesahan TTE Digital Internal
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5 leading-relaxed">
                 Surat terbitan Yayasan disahkan oleh <strong>Ketua Yayasan</strong>, surat terbitan Unit disahkan oleh <strong>Kepala Unit</strong> masing-masing.
@@ -23,7 +23,7 @@
         </div>
 
         <button type="button" onclick="openBulkModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs shadow-md transition-transform active:scale-95 flex items-center justify-center gap-2">
-            <span>⚡</span> Bulk Signing (Tanda Tangan Massal)
+            Bulk Signing (Tanda Tangan Massal)
         </button>
     </div>
 
@@ -31,7 +31,7 @@
     <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
         <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-xl shrink-0">
-                🛡️
+                <i class="fa-solid fa-shield-halved"></i>
             </div>
             <div>
                 <h4 class="font-black text-xs text-purple-200">Pengesahan Resmi Berjenjang SIT Robbani</h4>
@@ -39,7 +39,7 @@
             </div>
         </div>
         <span class="px-3 py-1 rounded-full bg-purple-500/30 border border-purple-400/40 text-purple-200 font-bold text-[10px] shrink-0 whitespace-nowrap">
-            🔒 SmartEdu Internal QR Sign
+            SmartEdu Internal QR Sign
         </span>
     </div>
 
@@ -89,11 +89,11 @@
                             </td>
                             <td class="p-4">
                                 @if(!$lt->school_id || !$lt->school)
-                                    <span class="font-black text-purple-900 block">🏢 Yayasan Generasi Robbani</span>
-                                    <span class="text-[10px] text-purple-700 font-bold">👑 Otoritas: Ketua Yayasan</span>
+                                    <span class="font-black text-purple-900 block">Yayasan Generasi Robbani</span>
+                                    <span class="text-[10px] text-purple-700 font-bold">Otoritas: Ketua Yayasan</span>
                                 @else
-                                    <span class="font-black text-slate-900 block">🏫 {{ $lt->school->name }}</span>
-                                    <span class="text-[10px] text-emerald-700 font-bold">👨‍💼 Otoritas: Kepala {{ $lt->school->code }}</span>
+                                    <span class="font-black text-slate-900 block">{{ $lt->school->name }}</span>
+                                    <span class="text-[10px] text-emerald-700 font-bold">Otoritas: Kepala {{ $lt->school->code }}</span>
                                 @endif
                             </td>
                             <td class="p-4 text-slate-700">
@@ -105,10 +105,10 @@
                             <td class="p-4">
                                 <div class="flex items-center justify-center gap-1.5 flex-wrap">
                                     <button type="button" onclick="openSingleSignModal('{{ $lt->id }}', '{{ $lt->reference_number }}', '{{ addslashes($lt->title) }}', '{{ $lt->school_id }}')" class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs shadow-xs flex items-center gap-1">
-                                        <span>✍️</span> Sahkan TTE
+                                        <span>✍</span> Sahkan TTE
                                     </button>
                                     <a href="{{ route('admin.letters.preview-pdf', $lt->id) }}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
-                                        👁️ Draf
+                                        Draf
                                     </a>
                                 </div>
                             </td>
@@ -138,19 +138,19 @@
                     <div>
                         <label class="block text-slate-700 mb-1">Pilih Pejabat Penandatangan:</label>
                         <select name="signer_employee_id" required class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                            <optgroup label="👑 Pimpinan Yayasan (Untuk Surat Yayasan)">
+                            <optgroup label="Pimpinan Yayasan (Untuk Surat Yayasan)">
                                 @foreach($signers->filter(fn($s) => !$s->school_id) as $sgn)
-                                <option value="{{ $sgn->id }}" data-school="">👑 {{ $sgn->full_name }} (Ketua Yayasan • NIY: {{ $sgn->nip }})</option>
+                                <option value="{{ $sgn->id }}" data-school="">{{ $sgn->full_name }} (Ketua Yayasan • NIY: {{ $sgn->nip }})</option>
                                 @endforeach
                             </optgroup>
-                            <optgroup label="🏫 Kepala Unit Sekolah (Untuk Surat Unit)">
+                            <optgroup label="Kepala Unit Sekolah (Untuk Surat Unit)">
                                 @foreach($signers->filter(fn($s) => $s->school_id && $s->role_type == 'HEADMASTER') as $sgn)
-                                <option value="{{ $sgn->id }}" data-school="{{ $sgn->school_id }}">🏫 {{ $sgn->full_name }} (Kepala {{ $sgn->school->code }} • NIP: {{ $sgn->nip }})</option>
+                                <option value="{{ $sgn->id }}" data-school="{{ $sgn->school_id }}">{{ $sgn->full_name }} (Kepala {{ $sgn->school->code }} • NIP: {{ $sgn->nip }})</option>
                                 @endforeach
                             </optgroup>
-                            <optgroup label="👨‍🏫 Dewan Guru & Pejabat Lainnya">
+                            <optgroup label="Dewan Guru & Pejabat Lainnya">
                                 @foreach($signers->filter(fn($s) => $s->school_id && $s->role_type != 'HEADMASTER') as $sgn)
-                                <option value="{{ $sgn->id }}" data-school="{{ $sgn->school_id }}">👨‍🏫 {{ $sgn->full_name }} ({{ $sgn->role_type }} • {{ $sgn->school->code }})</option>
+                                <option value="{{ $sgn->id }}" data-school="{{ $sgn->school_id }}">{{ $sgn->full_name }} ({{ $sgn->role_type }} • {{ $sgn->school->code }})</option>
                                 @endforeach
                             </optgroup>
                         </select>
@@ -163,7 +163,7 @@
                     </div>
 
                     <div class="p-3 rounded-2xl bg-purple-50 border border-purple-200 text-[11px] text-purple-900 font-medium">
-                        🛡️ Semua dokumen yang dicentang akan dibubuhi stempel visual QR Code verifikasi internal secara otomatis.
+                        Semua dokumen yang dicentang akan dibubuhi stempel visual QR Code verifikasi internal secara otomatis.
                     </div>
 
                     <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-100">
@@ -193,19 +193,19 @@
             <div>
                 <label class="block text-slate-700 mb-1">Pejabat Penandatangan:</label>
                 <select name="signer_employee_id" id="singleSignerSelect" required class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                    <optgroup label="👑 Pimpinan Yayasan (Untuk Surat Yayasan)">
+                    <optgroup label="Pimpinan Yayasan (Untuk Surat Yayasan)">
                         @foreach($signers->filter(fn($s) => !$s->school_id) as $sgn)
-                        <option value="{{ $sgn->id }}" data-school="">👑 {{ $sgn->full_name }} (Ketua Yayasan • NIY: {{ $sgn->nip }})</option>
+                        <option value="{{ $sgn->id }}" data-school="">{{ $sgn->full_name }} (Ketua Yayasan • NIY: {{ $sgn->nip }})</option>
                         @endforeach
                     </optgroup>
-                    <optgroup label="🏫 Kepala Unit Sekolah (Untuk Surat Unit)">
+                    <optgroup label="Kepala Unit Sekolah (Untuk Surat Unit)">
                         @foreach($signers->filter(fn($s) => $s->school_id && $s->role_type == 'HEADMASTER') as $sgn)
-                        <option value="{{ $sgn->id }}" data-school="{{ $sgn->school_id }}">🏫 {{ $sgn->full_name }} (Kepala {{ $sgn->school->code }} • NIP: {{ $sgn->nip }})</option>
+                        <option value="{{ $sgn->id }}" data-school="{{ $sgn->school_id }}">{{ $sgn->full_name }} (Kepala {{ $sgn->school->code }} • NIP: {{ $sgn->nip }})</option>
                         @endforeach
                     </optgroup>
-                    <optgroup label="👨‍🏫 Dewan Guru & Pejabat Lainnya">
+                    <optgroup label="Dewan Guru & Pejabat Lainnya">
                         @foreach($signers->filter(fn($s) => $s->school_id && $s->role_type != 'HEADMASTER') as $sgn)
-                        <option value="{{ $sgn->id }}" data-school="{{ $sgn->school_id }}">👨‍🏫 {{ $sgn->full_name }} ({{ $sgn->role_type }} • {{ $sgn->school->code }})</option>
+                        <option value="{{ $sgn->id }}" data-school="{{ $sgn->school_id }}">{{ $sgn->full_name }} ({{ $sgn->role_type }} • {{ $sgn->school->code }})</option>
                         @endforeach
                     </optgroup>
                 </select>

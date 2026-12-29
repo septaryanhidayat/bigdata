@@ -13,7 +13,7 @@
       :class="darkMode ? 'dark' : ''">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <script>
@@ -36,7 +36,7 @@
 
     @php
         $siteTitle = $settings['school_name'] ?? 'SIT Robbani Ogan Ilir';
-        $siteDesc = $settings['hero_desc'] ?? 'Official Website Sekolah Islam Terpadu (SIT) Robbani Ogan Ilir (KB/TKIT, SDIT, SMPIT, SMAIT) - Yayasan Generasi Robbani Sumatera Selatan.';
+        $siteDesc = $settings['hero_desc'] ?? 'Official Website Sekolah Islam Terpadu (SIT) Robbani Ogan Ilir (KB/TKIT, SD IT, SMP IT, SMA IT Plus) - Yayasan Generasi Robbani Sumatera Selatan.';
         $defaultOgImg = asset('images/og_share_robbani.png') . '?v=11';
         $pageOgImage = trim(View::yieldContent('og_image'));
         $ogImage = $pageOgImage !== '' ? $pageOgImage : $defaultOgImg;
@@ -44,7 +44,7 @@
 
     <title>@yield('title', $siteTitle . ' | Website Resmi SIT Robbani Ogan Ilir')</title>
     <meta name="description" content="@yield('meta_description', $siteDesc)">
-    <meta name="keywords" content="@yield('meta_keywords', 'SIT Robbani Ogan Ilir, Sekolah Islam Terpadu Indralaya, KB TKIT Robbani, SDIT Robbani, SMPIT Robbani, SMAIT Robbani, SPMB SIT Robbani 2026/2027, Yayasan Generasi Robbani Sumatera Selatan')">
+    <meta name="keywords" content="@yield('meta_keywords', 'SIT Robbani Ogan Ilir, Sekolah Islam Terpadu Indralaya, KB TKIT Robbani, SD IT Robbani, SMP IT Robbani, SMA IT Plus Robbani, SPMB SIT Robbani 2026/2027, Yayasan Generasi Robbani Sumatera Selatan')">
     <meta name="author" content="SIT Robbani Ogan Ilir">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#00843d">
@@ -206,6 +206,21 @@
         .prose-content .robbani-doc-attachment {
             display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1.15rem;
             border: 1px solid #d1fae5; background: #ecfdf5; border-radius: 0.85rem; margin: 1.25rem 0; text-decoration: none !important;
+        }
+        @media (max-width: 639px) {
+            .prose-content p:not([style*="text-align"]):not([class*="ql-align-"]),
+            .prose-content h1, .prose-content h2, .prose-content h3, .prose-content h4,
+            .prose-content blockquote {
+                text-align: center;
+            }
+            .prose-content img, .prose-content video, .prose-content iframe {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .prose-content .robbani-doc-attachment {
+                justify-content: center;
+                text-align: center;
+            }
         }
 
         /* Global Dark Mode Styling matching PPRU */

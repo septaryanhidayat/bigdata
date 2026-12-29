@@ -295,9 +295,11 @@ Route::post('/unit/{code}/layanan/sewa', [SchoolWebsiteController::class, 'store
 
 Route::get('/berita', [SchoolWebsiteController::class, 'beritaIndex'])->name('school.berita');
 Route::get('/berita/{slug}', [SchoolWebsiteController::class, 'beritaShow'])->name('school.berita.show');
+Route::post('/berita/{slug}/komentar', [SchoolWebsiteController::class, 'storePostComment'])->name('school.post.comment.store');
 
 Route::get('/artikel', [SchoolWebsiteController::class, 'artikelIndex'])->name('school.artikel');
 Route::get('/artikel/{slug}', [SchoolWebsiteController::class, 'artikelShow'])->name('school.artikel.show');
+Route::post('/artikel/{slug}/komentar', [SchoolWebsiteController::class, 'storePostComment'])->name('school.article.comment.store');
 
 Route::get('/fasilitas', [SchoolWebsiteController::class, 'fasilitas'])->name('school.fasilitas');
 
@@ -343,14 +345,16 @@ Route::get('/verifikasi-surat/{token}', [PublicLetterVerificationController::cla
 // Login Route for Auth Middleware
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 
-// Logout Routes (GET & POST)
-Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
+// Logout Routes (POST-only to prevent cross-site GET CSRF logout; GET safely redirects)
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/logout', fn() => redirect()->route('admin.dashboard'));
 
 // Admin Authentication & CMS Routes
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
-    Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/logout', fn() => redirect()->route('admin.dashboard'));
 
     // Protected Admin CMS Dashboard & Feature Manager
     Route::middleware('auth')->group(function () {
@@ -373,6 +377,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/cms/post/save', [CmsController::class, 'savePost'])->name('cms.post.save');
             Route::post('/cms/media/upload', [CmsController::class, 'uploadMedia'])->name('cms.media.upload');
             Route::post('/cms/foundation-profile', [CmsController::class, 'updateFoundationProfile'])->name('cms.foundation-profile.update');
+
+            // Moderasi Komentar Berita & Artikel
+            Route::post('/cms/comments/{id}/toggle', [CmsController::class, 'toggleCommentStatus'])->name('cms.comments.toggle');
+            Route::post('/cms/comments/{id}/reply', [CmsController::class, 'replyComment'])->name('cms.comments.reply');
+            Route::delete('/cms/comments/{id}', [CmsController::class, 'destroyComment'])->name('cms.comments.destroy');
         });
 
         // 2b. Pengaturan Website Utama Portal Yayasan (Super Admin, Ketua Yayasan, Humas Yayasan)

@@ -11,191 +11,103 @@ use Illuminate\Http\Request;
 
 class SchoolWebsiteController extends Controller
 {
+    public function resolvePublicImage(?string $path, string $fallback = '/images/logo-robbani-official.png'): string
+    {
+        if (empty($path)) {
+            return $fallback;
+        }
+        if (str_contains($path, 'uploads/dewan') || str_contains($path, 'press-release-employee-10') || str_contains($path, 'principal_photo_6a7f525a6292e')) {
+            return $fallback;
+        }
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+        $cleanPath = ltrim((string) parse_url($path, PHP_URL_PATH), '/');
+        if ($cleanPath !== '' && file_exists(public_path($cleanPath))) {
+            return $path;
+        }
+        return $fallback;
+    }
+
     public function index()
     {
-        $settings = [
-            'school_name' => SiteSetting::get('school_name', 'Yayasan Generasi Robbani Sumatera Selatan'),
-            'tagline' => SiteSetting::get('tagline', 'Official Website Sekolah Islam Terpadu Robbani Ogan Ilir (KB/TKIT, SDIT, SMPIT, SMAIT)'),
-            'hero_badge' => SiteSetting::get('hero_badge', '✨ Sistem Penerimaan Murid Baru (SPMB) 2026/2027'),
-            'hero_title' => SiteSetting::get('hero_title', 'Sekolah Islam Terpadu Robbani Ogan Ilir'),
-            'hero_desc' => SiteSetting::get('hero_desc', 'Mencetak Generasi Qur\'ani, Berakhlak Mulia, Cerdas, dan Berprestasi Nasional di Kabupaten Ogan Ilir, Sumatera Selatan.'),
-            'hero_bg_image' => SiteSetting::get('hero_bg_image', '/uploads/cms/hero_bg_6a7f4563c3595_1786725731.webp'),
-            'hero_banner_opacity' => SiteSetting::get('hero_banner_opacity', '70'),
-            'principal_greeting' => SiteSetting::get('principal_greeting', 'Assalamu\'alaikum Warahmatullahi Wabarakatuh. Selamat datang di portal resmi Yayasan Generasi Robbani Sumatera Selatan. Kami berkomitmen mendidik ananda menjadi pribadi beriman, bertakwa, berakhlak karimah, hafidz Al-Qur\'an, serta menguasai ilmu pengetahuan dan teknologi.'),
-            'principal_name' => SiteSetting::get('principal_name', 'Sughesti wulandari, S.Pd'),
-            'principal_title' => SiteSetting::get('principal_title', 'Ketua Yayasan Generasi Robbani Sumatera Selatan'),
-            'ppdb_status' => SiteSetting::get('ppdb_status', 'SPMB TELAH DIBUKA!'),
-            'ppdb_desc' => SiteSetting::get('ppdb_desc', 'Ayo Menjadi Bagian SIT Robbani Ogan Ilir Tahun Ajaran 2026/2027 untuk jenjang KB/TKIT, SDIT, SMPIT, & SMAIT melalui Portal SPMB Online.'),
-            'contact_phone' => SiteSetting::get('contact_phone', '0811747472'),
-            'contact_email' => SiteSetting::get('contact_email', 'info@sitrobbani.sch.id'),
-            'contact_address' => SiteSetting::get('contact_address', 'Indralaya, Kabupaten Ogan Ilir, Sumatera Selatan'),
-            'website_theme' => SiteSetting::get('website_theme', 'theme-emerald'),
-            'logo_light' => SiteSetting::get('logo_light', '/images/logo robbani light.png'),
-            'logo_dark' => SiteSetting::get('logo_dark', '/images/logo robbani dark.png'),
-            'website_favicon' => SiteSetting::get('website_favicon', '/favicon.png'),
-            'social_share_image' => SiteSetting::get('social_share_image', '/images/logo robbani light.png'),
-            'principal_photo' => (!empty(SiteSetting::get('principal_photo')) && !str_contains(SiteSetting::get('principal_photo'), 'principal_photo_6a7f525a6292e') && !str_contains(SiteSetting::get('principal_photo'), 'SmartEdu')) ? SiteSetting::get('principal_photo') : '/images/sughesti_wulandari.webp',
-        ];
+        $settings = $this->getSettings();
 
         $schools = School::withCount(['students', 'employees', 'classrooms'])->where('is_active', true)->get();
-        $allSchoolsList = School::all();
+        $allSchoolsList = School::withCount(['students', 'employees', 'classrooms'])->get();
         $schoolsKeyed = $allSchoolsList->keyBy(fn($s) => strtoupper($s->code));
         $totalStudents = Student::count();
         $totalEmployees = Employee::count();
         $totalClassrooms = Classroom::count();
 
-        // Data Berita, Artikel, Fasilitas Native
         $newsList = $this->getNewsData();
         $articleList = $this->getArticleData();
         $facilityList = $this->getFacilityData();
+        $testimonialList = $this->getTestimonialData();
+        $quickMenus = $this->getQuickMenus();
+        $homePillars = $this->getHomePillars();
+        $homeSpmbSteps = $this->getHomeSpmbSteps();
 
-        // Testimoni Wali Murid & Alumni Scraped
-        $testimonialList = [
-            [
-                'name' => 'ECILIA OKTARINA, SE., MM.',
-                'title' => 'Bapenda Provinsi Sumsel',
-                'text' => 'Tenaga pendidik profesional dan berkompeten sangat menunjang pembelajaran. Terjalinnya kedekatan antara guru, anak, dan orang tua. Pelajaran ilmu agama serta sopan santun yang diajarkan sangat menonjol. Sekolah Robbani adalah pilihan tepat di masa globalisasi.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ],
-            [
-                'name' => 'RENNI SUSANTI, A.Md. Kep.',
-                'title' => 'Perawat RSUD Ogan Ilir',
-                'text' => 'Sekolah Robbani merupakan sekolah pilihan terbaik saat ini. Pembelajarannya sangat bagus, gurunya muda dan berkompeten, serta fondasi agamanya sangat kuat. Hubungan silaturahmi antara guru, siswa, dan ortu sangat erat.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ],
-            [
-                'name' => 'Bunda Mazaya',
-                'title' => 'Wali Murid Alumni SDIT Robbani',
-                'text' => 'Alhamdulillah selama anak saya Mazaya bersekolah di sini, banyak ilmu yang didapat terutama pengetahuan Agama, hafalan Al-Qur\'an bertambah, dan sering ikut perlombaan sehingga bertambah percaya dirinya.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ],
-            [
-                'name' => 'Calvin',
-                'title' => 'Siswa SDIT Robbani',
-                'text' => 'Sekolah di Robbani enak, punya banyak teman, sekolahnya nyaman, fasilitasnya bagus, gurunya baik dan ramah, ada satpam yang stay terus jadi sekolahnya aman.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ],
-            [
-                'name' => 'Faiz',
-                'title' => 'Siswa SDIT Robbani',
-                'text' => 'Sekolahnya menyenangkan, gurunya ramah, ruang kelas ber-AC jadi sangat nyaman saat belajar.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ],
-            [
-                'name' => 'Anaya Tahta',
-                'title' => 'Alumni SIT Robbani TA 2020/2021',
-                'text' => 'Selama sekolah di ROBBANI saya mendapatkan banyak ilmu bermanfaat, dapat menyelesaikan hafalan beberapa juz, serta diajarkan disiplin dan bertanggung jawab. Terimakasih ustadz dan bunda atas bimbingannya.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ]
-        ];
-
-        // Aplikasi & Portal Digital Native
         $digitalApps = [
             [
                 'name' => 'ARSI (E-SPP)',
                 'desc' => 'Aplikasi Robbani Student Information untuk kemudahan cek tagihan dan pembayaran SPP online.',
                 'url' => route('school.espp'),
-                'icon' => '💳'
+                'icon' => 'fa-solid fa-credit-card'
             ],
             [
                 'name' => 'E-Learning (LMS)',
                 'desc' => 'Portal Beranda Digital LMS untuk materi pelajaran, tugas online, dan kelas interaktif.',
                 'url' => route('home'),
-                'icon' => '📖'
+                'icon' => 'fa-solid fa-laptop-code'
             ],
             [
                 'name' => 'E-Library',
                 'desc' => 'Perpustakaan digital resmi SIT Robbani untuk membaca buku online.',
                 'url' => route('school.fasilitas'),
-                'icon' => '📚'
+                'icon' => 'fa-solid fa-book-open-reader'
             ],
             [
                 'name' => 'SIM SIT Robbani',
                 'desc' => 'Sistem Informasi Manajemen Terpadu untuk manajemen operasional dan akademik.',
                 'url' => route('admin.dashboard'),
-                'icon' => '💻'
+                'icon' => 'fa-solid fa-server'
             ],
             [
                 'name' => 'SPMB Online',
                 'desc' => 'Portal Sistem Penerimaan Murid Baru SIT Robbani Ogan Ilir.',
                 'url' => route('school.spmb'),
-                'icon' => '📝'
+                'icon' => 'fa-solid fa-graduation-cap'
             ]
         ];
 
-        // Layanan Terpadu Native
         $integratedServices = [
             [
                 'title' => 'Izin Kunjungan Sekolah',
                 'desc' => 'Form permohonan izin kunjungan studi banding atau silaturahmi ke SIT Robbani Ogan Ilir.',
                 'url' => route('school.layanan.kunjungan'),
-                'icon' => '🚌'
+                'icon' => 'fa-solid fa-bus'
             ],
             [
                 'title' => 'Permohonan Kerjasama',
                 'desc' => 'Layanan kemitraan dan sinergi program pendidikan, sosial, dan dakwah.',
                 'url' => route('school.layanan.kerjasama'),
-                'icon' => '🤝'
+                'icon' => 'fa-solid fa-handshake'
             ],
             [
                 'title' => 'Permohonan Sewa Fasilitas',
                 'desc' => 'Layanan permohonan pemanfaatan aula, fasilitas lapangan, dan sarana sekolah.',
                 'url' => route('school.layanan.sewa'),
-                'icon' => '🏢'
+                'icon' => 'fa-solid fa-building-user'
             ]
         ];
 
-        // Data Video, Agenda, Pengumuman, Fasilitas, Galeri & Header Menu Native / Dynamic CMS
         $videoList = $this->getVideoData();
         $agendaList = $this->getAgendaData();
         $announcementList = $this->getAnnouncementData();
         $galleryList = $this->getGalleryData();
         $headerMenus = $this->getHeaderMenus();
-
-        // Fetch unit profiles & principal info for TKIT, SDIT, SMPIT, SMAIT
-        $unitCodes = ['tkit', 'sdit', 'smpit', 'smait'];
-        $unitProfiles = [];
-        
-        $unitDefaults = [
-            'tkit' => [
-                'name' => 'KB/TKIT Robbani',
-                'principal_name' => 'Ani Oktar Yansi, S.Pd.I',
-                'principal_title' => 'Kepala KB/TKIT Robbani',
-                'principal_photo' => '/uploads/media/kepsek_tk_ani-oktar-yansi-spd-i-scaled_0a6337c9.jpg',
-                'desc' => 'Kelompok Bermain & TK Islam Terpadu Terakreditasi A.'
-            ],
-            'sdit' => [
-                'name' => 'SDIT Robbani',
-                'principal_name' => 'Nur Amalia, S.Pd.,Gr',
-                'principal_title' => 'Kepala SDIT Robbani',
-                'principal_photo' => '/uploads/media/kepsek_sd_nur-amalia-s-pd_99acbccf.png',
-                'desc' => 'Sekolah Dasar Islam Terpadu Terakreditasi B & Program Tahfidz.'
-            ],
-            'smpit' => [
-                'name' => 'SMPIT Robbani',
-                'principal_name' => 'Tia Wulandari, S.Pd., Gr.',
-                'principal_title' => 'Kepala SMPIT Robbani Ogan Ilir',
-                'principal_photo' => '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg',
-                'desc' => 'Sekolah Menengah Pertama Islam Terpadu Terakreditasi B (Fullday School).'
-            ],
-            'smait' => [
-                'name' => 'SMAIT Robbani',
-                'principal_name' => '—',
-                'principal_title' => 'Kepala SMAIT Robbani',
-                'principal_photo' => '',
-                'desc' => 'Sekolah Menengah Atas dengan program unggulan sains & IT (Coming Soon).'
-            ],
-        ];
-
-        foreach ($unitCodes as $c) {
-            $json = SiteSetting::get("unit_profile_{$c}");
-            $parsed = $json ? json_decode($json, true) : [];
-            $filtered = array_filter($parsed ?? [], fn($v) => !is_null($v) && $v !== '');
-            if (!empty($filtered['principal_photo']) && (str_contains($filtered['principal_photo'], 'press-release-employee-10') || str_contains($filtered['principal_photo'], 'kepsek_smpit') || str_contains($filtered['principal_photo'], 'avatar'))) {
-                unset($filtered['principal_photo']);
-            }
-            $unitProfiles[$c] = array_merge($unitDefaults[$c], $filtered);
-        }
+        $unitProfiles = $this->getUnitProfilesSummary();
 
         return view('school.home', compact(
             'settings',
@@ -207,6 +119,9 @@ class SchoolWebsiteController extends Controller
             'articleList',
             'facilityList',
             'testimonialList',
+            'quickMenus',
+            'homePillars',
+            'homeSpmbSteps',
             'digitalApps',
             'integratedServices',
             'videoList',
@@ -238,13 +153,13 @@ class SchoolWebsiteController extends Controller
 
         $defaults = [
             'name' => 'Yayasan Generasi Robbani Sumatera Selatan',
-            'tagline' => 'Penyelenggara Pendidikan Islam Terpadu (KB/TKIT, SDIT, SMPIT, & SMAIT Robbani Ogan Ilir)',
+            'tagline' => 'Penyelenggara Pendidikan Islam Terpadu (KB/TKIT, SD IT, SMP IT, & SMA IT Plus Robbani Ogan Ilir)',
             'founded_year' => '2014',
             'chairman_name' => 'Sughesti Wulandari, S.Pd',
             'chairman_title' => 'Ketua Yayasan Generasi Robbani Sumatera Selatan',
             'chairman_photo' => $chairmanPhoto,
             'chairman_greeting' => 'Assalamu\'alaikum Warahmatullahi Wabarakatuh.<br><br>Alhamdulillah, puji dan syukur senantiasa kita panjatkan ke hadirat Allah SWT yang telah melimpahkan rahmat, hidayah, dan inayah-Nya kepada kita semua. Sholawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Besar Muhammad SAW, keluarga, sahabat, dan para pengikutnya hingga akhir zaman.<br><br>Yayasan Generasi Robbani Sumatera Selatan berkomitmen penuh menghadirkan ekosistem pendidikan Islam Terpadu yang unggul, berkarakter Qur\'ani, dan adaptif terhadap perkembangan sains teknologi digital di Kabupaten Ogan Ilir.',
-            'vision' => 'Menjadi Lembaga Pendidikan Islam Terpadu Pilihan Utama di Sumatera Selatan yang Mencetak Generasi Rabbani Beriman, Hafidz Al-Qur\'an, Berakhlak Karimah, Unggul Akademik, dan Siap Memimpin di Era Digital.',
+            'vision' => 'Menjadi Lembaga Pendidikan Islam Terpadu Pilihan Utama di Sumatera Selatan yang Mencetak Generasi Robbani Beriman, Hafidz Al-Qur\'an, Berakhlak Karimah, Unggul Akademik, dan Siap Memimpin di Era Digital.',
             'missions' => [
                 'Menyelenggarakan pendidikan Islam Terpadu berstandar JSIT dari usia dini (TK) hingga jenjang menengah atas (SMA).',
                 'Membina kecintaan terhadap Al-Qur\'an melalui target hafalan bertahap dan pendampingan adab islami.',
@@ -252,11 +167,11 @@ class SchoolWebsiteController extends Controller
                 'Membangun sinergi kokoh antara sekolah, wali murid, dan masyarakat dalam membentuk karakter anak.'
             ],
             'pillars' => [
-                ['title' => 'Pembiasaan & Tahfidz Al-Qur\'an', 'desc' => 'Target hafalan mutqin Juz 30 & Juz 1–5 dengan bimbingan dewan guru teruji.', 'icon' => '📖'],
-                ['title' => 'Bina Pribadi Islami (BPI)', 'desc' => 'Pembinaan akhlak, adab harian, mabit, dan mutabaah yaumiyah secara terukur.', 'icon' => '🤲'],
-                ['title' => 'Integrasi Kurikulum JSIT & Merdeka', 'desc' => 'Perpaduan standar akademis nasional Kurikulum Merdeka dengan kekhasan JSIT.', 'icon' => '🎓'],
-                ['title' => 'Ekosistem Digital SmartEdu', 'desc' => 'Presensi RFID gate, E-SPP cashless, dan portal belajar digital modern.', 'icon' => '💻'],
-                ['title' => 'Sinergi Orang Tua & Sekolah', 'desc' => 'Komunikasi intensif melalui Parenting Session dan POMG berkala.', 'icon' => '🤝']
+                ['title' => 'Pembiasaan & Tahfidz Al-Qur\'an', 'desc' => 'Target hafalan mutqin Juz 30 & Juz 1–5 dengan bimbingan dewan guru teruji.', 'icon' => ''],
+                ['title' => 'Bina Pribadi Islami (BPI)', 'desc' => 'Pembinaan akhlak, adab harian, mabit, dan mutabaah yaumiyah secara terukur.', 'icon' => ''],
+                ['title' => 'Integrasi Kurikulum JSIT & Merdeka', 'desc' => 'Perpaduan standar akademis nasional Kurikulum Merdeka dengan kekhasan JSIT.', 'icon' => ''],
+                ['title' => 'Ekosistem Digital SmartEdu', 'desc' => 'Presensi RFID gate, E-SPP cashless, dan portal belajar digital modern.', 'icon' => ''],
+                ['title' => 'Sinergi Orang Tua & Sekolah', 'desc' => 'Komunikasi intensif melalui Parenting Session dan POMG berkala.', 'icon' => '']
             ],
             'executives' => [
                 ['name' => 'Sughesti Wulandari, S.Pd', 'role' => 'Ketua Yayasan', 'photo' => $chairmanPhoto]
@@ -281,59 +196,245 @@ class SchoolWebsiteController extends Controller
         return view('school.profil', compact('settings', 'headerMenus', 'schools', 'foundationProfile', 'unitProfiles', 'recentNews'));
     }
 
+    public function getQuickMenus(bool $includeInactive = false): array
+    {
+        $cmsJson = SiteSetting::get('cms_quick_menus');
+        $items = [];
+        if ($cmsJson) {
+            $decoded = json_decode($cmsJson, true);
+            if (is_array($decoded) && count($decoded) >0) {
+                $items = $decoded;
+            }
+        }
+
+        if (empty($items)) {
+            $items = [
+                ['title' => 'SPMB Online', 'subtitle' => 'Daftar Murid Baru', 'icon' => 'fa-solid fa-graduation-cap', 'url' => '/spmb', 'color' => 'amber', 'order' => 1, 'is_active' => true],
+                ['title' => 'Profil Yayasan', 'subtitle' => 'Visi, Misi & Sejarah', 'icon' => 'fa-solid fa-landmark-dome', 'url' => '/profil', 'color' => 'emerald', 'order' => 2, 'is_active' => true],
+                ['title' => 'Unit Pendidikan', 'subtitle' => 'TK, SD IT, SMP IT, SMA IT', 'icon' => 'fa-solid fa-school', 'url' => '/unit', 'color' => 'emerald', 'order' => 3, 'is_active' => true],
+                ['title' => 'Fasilitas', 'subtitle' => 'Sarana Pembelajaran', 'icon' => 'fa-solid fa-building-columns', 'url' => '/fasilitas', 'color' => 'teal', 'order' => 4, 'is_active' => true],
+                ['title' => 'Berita & Artikel', 'subtitle' => 'Kabar Kegiatan Unit', 'icon' => 'fa-solid fa-newspaper', 'url' => '/berita', 'color' => 'blue', 'order' => 5, 'is_active' => true],
+                ['title' => 'Galeri Foto', 'subtitle' => 'Dokumentasi Visual', 'icon' => 'fa-regular fa-images', 'url' => '/galeri', 'color' => 'emerald', 'order' => 6, 'is_active' => true],
+                ['title' => 'Galeri Video', 'subtitle' => 'Liputan & Profil', 'icon' => 'fa-brands fa-youtube', 'url' => '/video', 'color' => 'rose', 'order' => 7, 'is_active' => true],
+                ['title' => 'E-SPP (ARSI)', 'subtitle' => 'Cek Tagihan Murid', 'icon' => 'fa-solid fa-credit-card', 'url' => '/e-spp', 'color' => 'purple', 'order' => 8, 'is_active' => true],
+            ];
+        }
+
+        foreach ($items as $idx => &$qmItem) {
+            $resolvedTitle = trim($qmItem['title'] ?? ($qmItem['name'] ?? 'Menu Cepat'));
+            $qmItem['title'] = $resolvedTitle;
+            $qmItem['name'] = $resolvedTitle;
+            $qmItem['subtitle'] = $qmItem['subtitle'] ?? '';
+            $qmItem['icon'] = $qmItem['icon'] ?? 'fa-solid fa-compass';
+            $qmItem['url'] = $qmItem['url'] ?? '/';
+            $qmItem['color'] = $qmItem['color'] ?? 'emerald';
+            $qmItem['order'] = isset($qmItem['order']) ? (int) $qmItem['order'] : ($idx + 1);
+            $qmItem['is_active'] = !isset($qmItem['is_active']) || (bool) $qmItem['is_active'];
+        }
+        unset($qmItem);
+
+        usort($items, fn($a, $b) => ((int) ($a['order'] ?? 99)) <=> ((int) ($b['order'] ?? 99)));
+
+        if (!$includeInactive) {
+            $items = array_values(array_filter($items, fn($i) => !empty($i['is_active'])));
+        }
+
+        return array_values($items);
+    }
+
+    public function getHomePillars(): array
+    {
+        $defaultItems = [
+            [
+                'badge' => 'Pilar I • Sains & Digital',
+                'title' => 'Jago IT',
+                'desc' => 'Integrasi teknologi pendidikan digital (E-Learning, E-Library, E-SPP, Presensi RFID), laboratorium komputer modern, literasi digital, serta pembinaan prestasi sains dan teknologi.',
+                'footer' => 'Ekosistem Digital Terpadu',
+                'icon' => 'fa-solid fa-laptop-code',
+                'theme' => 'sky',
+            ],
+            [
+                'badge' => 'Pilar II • Karakter & Adab',
+                'title' => 'Mandiri',
+                'desc' => 'Penguatan karakter melalui Bina Pribadi Islami (BPI), pembiasaan sholat berjamaah, adab harian, kepanduan JSIT, dan program mabit untuk membentuk kemandirian murid.',
+                'footer' => 'BPI & Pembiasaan Harian',
+                'icon' => 'fa-solid fa-hand-holding-heart',
+                'theme' => 'emerald',
+            ],
+            [
+                'badge' => 'Pilar III • Tahfidz & Al-Qur\'an',
+                'title' => 'Pinter Ngaji',
+                'desc' => 'Pembinaan tahsin dan tahfidzul Qur\'an terstruktur dengan metode talaqqi, target hafalan bertahap dari Juz 30 hingga Juz 1–5, serta pendampingan guru Qur\'an bersertifikat.',
+                'footer' => 'Hafalan Mutqin & Tartil',
+                'icon' => 'fa-solid fa-book-quran',
+                'theme' => 'amber',
+            ],
+        ];
+
+        $raw = SiteSetting::get('cms_home_pillars');
+        if ($raw) {
+            $decoded = json_decode($raw, true);
+            if (is_array($decoded)) {
+                $list = isset($decoded['items']) && is_array($decoded['items']) ? $decoded['items'] : $decoded;
+                if (is_array($list) && count($list) >0 && isset($list[0]['title'])) {
+                    $normalized = [];
+                    foreach (array_values($list) as $idx => $p) {
+                        $def = $defaultItems[$idx] ?? $defaultItems[0];
+                        $normalized[] = array_merge($def, array_filter($p, fn($v) => !is_null($v) && $v !== ''));
+                    }
+                    return $normalized;
+                }
+            }
+        }
+        return $defaultItems;
+    }
+
+    public function getHomeSpmbSteps(): array
+    {
+        $defaults = [
+            ['title' => 'Isi Formulir Online', 'desc' => 'Lengkapi biodata calon murid dan orang tua serta unggah berkas persyaratan melalui portal SPMB.'],
+            ['title' => 'Observasi & Wawancara', 'desc' => 'Mengikuti jadwal observasi kesiapan belajar, pengenalan Al-Qur\'an, dan wawancara orang tua.'],
+            ['title' => 'Pengumuman & Daftar Ulang', 'desc' => 'Cek status kelulusan secara online, unduh kartu bukti pendaftaran, dan lakukan daftar ulang.'],
+        ];
+        $raw = SiteSetting::get('cms_home_spmb_steps');
+        if ($raw) {
+            $decoded = json_decode($raw, true);
+            if (is_array($decoded) && count($decoded) >0) {
+                return array_values($decoded);
+            }
+        }
+        return $defaults;
+    }
+
+    public function getSejarahData(): array
+    {
+        $defaults = [
+            'badge' => 'Rekam Jejak',
+            'title' => 'Perjalanan & Perkembangan SIT Robbani',
+            'subtitle' => 'Jejak pengabdian Yayasan Generasi Robbani Sumatera Selatan dalam menghadirkan pendidikan Islam terpadu unggulan di Ogan Ilir.',
+            'items' => [
+                [
+                    'year' => '2014 • Pendirian Yayasan',
+                    'badge' => '2014 • Pendirian Yayasan',
+                    'title' => 'Lahirnya Yayasan Generasi Robbani Sumatera Selatan',
+                    'desc' => 'Berawal dari tekad kuat untuk menghadirkan pendidikan Islam terpadu berkualitas di Kabupaten Ogan Ilir, Yayasan Generasi Robbani Sumatera Selatan didirikan sebagai wadah pembinaan generasi Qur\'ani, mandiri, dan berdaya saing.',
+                    'icon' => 'fa-solid fa-landmark',
+                ],
+                [
+                    'year' => 'Pengembangan Jenjang',
+                    'badge' => 'Pengembangan Jenjang',
+                    'title' => 'Pertumbuhan Unit KB/TKIT, SD IT, SMP IT & SMA IT Plus Robbani',
+                    'desc' => 'Secara bertahap yayasan mengembangkan layanan pendidikan berkesinambungan mulai dari jenjang KB/TKIT Robbani (Terakreditasi A), SD IT Robbani (Terakreditasi B), SMP IT Robbani (Terakreditasi B), hingga tahap pengembangan SMA IT Plus Robbani.',
+                    'icon' => 'fa-solid fa-school',
+                ],
+                [
+                    'year' => 'Era Transformasi Digital',
+                    'badge' => 'Era Transformasi Digital',
+                    'title' => 'Digitalisasi Ekosistem Sekolah Terpadu',
+                    'desc' => 'SIT Robbani Ogan Ilir mengintegrasikan sistem akademik, keuangan E-SPP (ARSI), penerimaan murid baru online (SPMB), E-Library, dan portal informasi resmi guna memberikan layanan prima kepada wali murid dan masyarakat.',
+                    'icon' => 'fa-solid fa-laptop-code',
+                ],
+            ],
+        ];
+        $raw = SiteSetting::get('cms_sejarah_data');
+        if ($raw) {
+            $decoded = json_decode($raw, true);
+            if (is_array($decoded)) {
+                $merged = array_merge($defaults, array_filter($decoded, fn($v) => !is_null($v) && $v !== ''));
+                if (!empty($merged['items']) && is_array($merged['items'])) {
+                    foreach ($merged['items'] as &$sItem) {
+                        $yr = $sItem['year'] ?? ($sItem['badge'] ?? '2014');
+                        $sItem['year'] = $yr;
+                        $sItem['badge'] = $yr;
+                        $sItem['icon'] = $sItem['icon'] ?? 'fa-solid fa-landmark';
+                    }
+                    unset($sItem);
+                }
+                return $merged;
+            }
+        }
+        return $defaults;
+    }
+
     public function getTestimonialData()
     {
-        return [
-            [
-                'name' => 'ECILIA OKTARINA, SE., MM.',
-                'title' => 'Bapenda Provinsi Sumsel',
-                'text' => 'Tenaga pendidik profesional dan berkompeten sangat menunjang pembelajaran. Terjalinnya kedekatan antara guru, anak, dan orang tua. Pelajaran ilmu agama serta sopan santun yang diajarkan sangat menonjol. Sekolah Robbani adalah pilihan tepat di masa globalisasi.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ],
-            [
-                'name' => 'RENNI SUSANTI, A.Md. Kep.',
-                'title' => 'Perawat RSUD Ogan Ilir',
-                'text' => 'Sekolah Robbani merupakan sekolah pilihan terbaik saat ini. Pembelajarannya sangat bagus, gurunya muda dan berkompeten, serta fondasi agamanya sangat kuat. Hubungan silaturahmi antara guru, siswa, dan ortu sangat erat.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ],
-            [
-                'name' => 'Bunda Mazaya',
-                'title' => 'Wali Murid Alumni SDIT Robbani',
-                'text' => 'Alhamdulillah selama anak saya Mazaya bersekolah di sini, banyak ilmu yang didapat terutama pengetahuan Agama, hafalan Al-Qur\'an bertambah, dan sering ikut perlombaan sehingga bertambah percaya dirinya.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ],
-            [
-                'name' => 'Calvin',
-                'title' => 'Siswa SDIT Robbani',
-                'text' => 'Sekolah di Robbani enak, punya banyak teman, sekolahnya nyaman, fasilitasnya bagus, gurunya baik dan ramah, ada satpam yang stay terus jadi sekolahnya aman.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ],
-            [
-                'name' => 'Faiz',
-                'title' => 'Siswa SDIT Robbani',
-                'text' => 'Sekolahnya menyenangkan, gurunya ramah, ruang kelas ber-AC jadi sangat nyaman saat belajar.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ],
-            [
-                'name' => 'Anaya Tahta',
-                'title' => 'Alumni SIT Robbani TA 2020/2021',
-                'text' => 'Selama sekolah di ROBBANI saya mendapatkan banyak ilmu bermanfaat, dapat menyelesaikan hafalan beberapa juz, serta diajarkan disiplin dan bertanggung jawab. Terimakasih ustadz dan bunda atas bimbingannya.',
-                'avatar' => '/images/avatar-gray-person.svg'
-            ]
-        ];
+        $cmsJson = SiteSetting::get('cms_testimonial_data');
+        $items = [];
+        if ($cmsJson) {
+            $data = json_decode($cmsJson, true);
+            if (is_array($data) && count($data) > 0) {
+                $items = array_values($data);
+            }
+        }
+
+        if (empty($items)) {
+            $items = [
+                [
+                    'name' => 'ECILIA OKTARINA, SE., MM.',
+                    'title' => 'Bapenda Provinsi Sumsel',
+                    'text' => 'Tenaga pendidik profesional dan berkompeten sangat menunjang pembelajaran. Terjalinnya kedekatan antara guru, anak, dan orang tua. Pelajaran ilmu agama serta sopan santun yang diajarkan sangat menonjol. Sekolah Robbani adalah pilihan tepat di masa globalisasi.',
+                    'avatar' => '/images/avatar-gray-person.svg'
+                ],
+                [
+                    'name' => 'RENNI SUSANTI, A.Md. Kep.',
+                    'title' => 'Perawat RSUD Ogan Ilir',
+                    'text' => 'Sekolah Robbani merupakan sekolah pilihan terbaik saat ini. Pembelajarannya sangat bagus, gurunya muda dan berkompeten, serta fondasi agamanya sangat kuat. Hubungan silaturahmi antara guru, siswa, dan ortu sangat erat.',
+                    'avatar' => '/images/avatar-gray-person.svg'
+                ],
+                [
+                    'name' => 'Bunda Mazaya',
+                    'title' => 'Wali Murid Alumni SD IT Robbani',
+                    'text' => 'Alhamdulillah selama anak saya Mazaya bersekolah di sini, banyak ilmu yang didapat terutama pengetahuan Agama, hafalan Al-Qur\'an bertambah, dan sering ikut perlombaan sehingga bertambah percaya dirinya.',
+                    'avatar' => '/images/avatar-gray-person.svg'
+                ],
+                [
+                    'name' => 'Calvin',
+                    'title' => 'Murid SD IT Robbani',
+                    'text' => 'Sekolah di Robbani enak, punya banyak teman, sekolahnya nyaman, fasilitasnya bagus, gurunya baik dan ramah, ada satpam yang stay terus jadi sekolahnya aman.',
+                    'avatar' => '/images/avatar-gray-person.svg'
+                ],
+                [
+                    'name' => 'Faiz',
+                    'title' => 'Murid SD IT Robbani',
+                    'text' => 'Sekolahnya menyenangkan, gurunya ramah, ruang kelas ber-AC jadi sangat nyaman saat belajar.',
+                    'avatar' => '/images/avatar-gray-person.svg'
+                ],
+                [
+                    'name' => 'Anaya Tahta',
+                    'title' => 'Alumni SIT Robbani TA 2020/2021',
+                    'text' => 'Selama sekolah di ROBBANI saya mendapatkan banyak ilmu bermanfaat, dapat menyelesaikan hafalan beberapa juz, serta diajarkan disiplin dan bertanggung jawab. Terimakasih ustadz dan bunda atas bimbingannya.',
+                    'avatar' => '/images/avatar-gray-person.svg'
+                ]
+            ];
+        }
+
+        foreach ($items as &$tm) {
+            $role = $tm['role'] ?? ($tm['title'] ?? 'Wali Murid SIT Robbani');
+            $quote = $tm['quote'] ?? ($tm['text'] ?? '');
+            $tm['role'] = $role;
+            $tm['title'] = $role;
+            $tm['quote'] = $quote;
+            $tm['text'] = $quote;
+            $tm['rating'] = (int) ($tm['rating'] ?? 5);
+            $tm['avatar'] = $this->resolvePublicImage($tm['avatar'] ?? '', '/images/avatar-gray-person.svg');
+        }
+        unset($tm);
+
+        return $items;
     }
 
     public function getUnitProfilesSummary()
     {
         $unitCodes = ['tkit', 'sdit', 'smpit', 'smait'];
         $unitProfiles = [];
+        $schoolsMap = School::withCount(['students', 'employees', 'classrooms'])->get()->keyBy(fn($s) => strtolower($s->code));
 
         $unitDefaults = [
             'tkit' => [
                 'code' => 'tkit',
                 'name' => 'KB/TKIT Robbani',
                 'level' => 'PAUD / TK',
-                'badge' => 'Akreditasi A',
+                'badge' => 'Terakreditasi A',
                 'category_type' => 'Sentra & Bermain',
                 'logo' => '/images/logo_tkit.png',
                 'principal_name' => 'Ani Oktar Yansi, S.Pd.I',
@@ -343,39 +444,39 @@ class SchoolWebsiteController extends Controller
             ],
             'sdit' => [
                 'code' => 'sdit',
-                'name' => 'SDIT Robbani',
+                'name' => 'SD IT Robbani',
                 'level' => 'Sekolah Dasar',
-                'badge' => 'Akreditasi B',
+                'badge' => 'Terakreditasi B',
                 'category_type' => 'Fullday School',
                 'logo' => '/images/logo_sdit.png',
-                'principal_name' => 'Nur Amalia, S.Pd.,Gr',
-                'principal_title' => 'Kepala SDIT Robbani',
+                'principal_name' => 'Nur Amalia, S.Pd., Gr.',
+                'principal_title' => 'Kepala SD IT Robbani',
                 'principal_photo' => '/uploads/media/kepsek_sd_nur-amalia-s-pd_99acbccf.png',
                 'desc' => 'Sekolah Dasar Islam Terpadu Terakreditasi B dengan penguatan Tahfidz Al-Qur\'an, sains, dan karakter.'
             ],
             'smpit' => [
                 'code' => 'smpit',
-                'name' => 'SMPIT Robbani',
+                'name' => 'SMP IT Robbani',
                 'level' => 'SMP',
-                'badge' => 'Akreditasi B',
+                'badge' => 'Terakreditasi B',
                 'category_type' => 'Fullday School',
                 'logo' => '/images/logo_smpit.png',
                 'principal_name' => 'Tia Wulandari, S.Pd., Gr.',
-                'principal_title' => 'Kepala SMPIT Robbani Ogan Ilir',
+                'principal_title' => 'Kepala SMP IT Robbani',
                 'principal_photo' => '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg',
                 'desc' => 'Sekolah Menengah Pertama Islam Terpadu berstandar JSIT dengan fokus kepemimpinan, tahfidz, dan digital.'
             ],
             'smait' => [
                 'code' => 'smait',
-                'name' => 'SMAIT Robbani',
+                'name' => 'SMA IT Plus Robbani',
                 'level' => 'SMA',
-                'badge' => 'Pengembangan',
-                'category_type' => 'Sains & IT',
+                'badge' => 'Tahap Persiapan',
+                'category_type' => 'Boarding & Fullday',
                 'logo' => '/images/logo_smait.png',
-                'principal_name' => '—',
-                'principal_title' => 'Kepala SMAIT Robbani',
+                'principal_name' => 'Segera Hadir',
+                'principal_title' => 'Kepala SMA IT Plus Robbani',
                 'principal_photo' => '',
-                'desc' => 'Sekolah Menengah Atas Islam Terpadu dengan program unggulan sains, IT, dan persiapan PTN favorit.'
+                'desc' => 'Sekolah Menengah Atas Islam Terpadu Plus dengan program unggulan sains, IT, tahfidz, dan persiapan PTN favorit.'
             ],
         ];
 
@@ -383,10 +484,36 @@ class SchoolWebsiteController extends Controller
             $json = SiteSetting::get("unit_profile_{$c}");
             $parsed = $json ? json_decode($json, true) : [];
             $filtered = array_filter($parsed ?? [], fn($v) => !is_null($v) && $v !== '');
-            if (!empty($filtered['principal_photo']) && (str_contains($filtered['principal_photo'], 'press-release-employee-10') || str_contains($filtered['principal_photo'], 'kepsek_smpit') || str_contains($filtered['principal_photo'], 'avatar'))) {
-                unset($filtered['principal_photo']);
+            $defaultRow = $unitDefaults[$c];
+            $schoolRow = $schoolsMap[$c] ?? null;
+
+            $merged = array_merge($defaultRow, $filtered);
+
+            if (!empty($filtered['description']) && empty($filtered['desc'])) {
+                $merged['desc'] = $filtered['description'];
             }
-            $unitProfiles[$c] = array_merge($unitDefaults[$c], $filtered);
+            if (!empty($filtered['akreditasi'])) {
+                $merged['badge'] = $filtered['akreditasi'];
+            }
+            if (empty($filtered['principal_name']) && $schoolRow && !empty($schoolRow->principal_name) && strtolower($schoolRow->principal_name) !== 'coming soon') {
+                $merged['principal_name'] = $schoolRow->principal_name;
+            }
+
+            $merged['akreditasi'] = $merged['akreditasi'] ?? ($merged['badge'] ?? 'Terakreditasi');
+            $merged['badge'] = $merged['akreditasi'];
+            $merged['npsn'] = $merged['npsn'] ?? ($schoolRow->npsn ?? '-');
+            $merged['students_count'] = $schoolRow ? (int) ($schoolRow->students_count ?? 0) : (int) ($merged['students_count'] ?? 0);
+            $merged['employees_count'] = $schoolRow ? (int) ($schoolRow->employees_count ?? 0) : (int) ($merged['employees_count'] ?? 0);
+            $merged['classrooms_count'] = $schoolRow ? (int) ($schoolRow->classrooms_count ?? 0) : (int) ($merged['classrooms_count'] ?? 0);
+
+            $merged['logo'] = $this->resolvePublicImage($merged['logo'] ?? '', $defaultRow['logo']);
+            if (!empty($merged['principal_photo']) || !empty($defaultRow['principal_photo'])) {
+                $merged['principal_photo'] = $this->resolvePublicImage($merged['principal_photo'] ?? '', $defaultRow['principal_photo']);
+            } else {
+                $merged['principal_photo'] = '';
+            }
+
+            $unitProfiles[$c] = $merged;
         }
 
         return $unitProfiles;
@@ -415,8 +542,9 @@ class SchoolWebsiteController extends Controller
         $settings = $this->getSettings();
         $headerMenus = $this->getHeaderMenus();
         $foundationProfile = $this->getFoundationProfile();
+        $sejarahData = $this->getSejarahData();
         $recentNews = array_slice($this->getNewsData(), 0, 4);
-        return view('school.sejarah', compact('settings', 'headerMenus', 'foundationProfile', 'recentNews'));
+        return view('school.sejarah', compact('settings', 'headerMenus', 'foundationProfile', 'sejarahData', 'recentNews'));
     }
 
     public function pimpinan()
@@ -641,8 +769,8 @@ class SchoolWebsiteController extends Controller
             $info['tagline'] = $info['tagline'] ?? 'Sekolah Menengah Atas Islam Terpadu - Segera Dibuka';
             $info['principal_name'] = $info['principal_name'] ?? 'Tahap Persiapan Operasional';
             $info['principal_title'] = $info['principal_title'] ?? 'Kepala Sekolah';
-            $info['principal_greeting'] = $info['principal_greeting'] ?? 'Pendidikan jenjang SMA IT Robbani saat ini sedang dalam tahap persiapan sarana prasarana dan perizinan operasional resmi. Insya Allah segera hadir untuk melahirkan generasi pemimpin bangsa yang Qur\'ani dan berwawasan teknologi global.';
-            $info['description'] = $info['description'] ?? 'SMA IT Robbani saat ini dalam tahap persiapan pembukaan dan perizinan operasional. Program pendidikan dirancang untuk mempersiapkan siswa menuju perguruan tinggi unggulan dan penguasaan ilmu syar\'i serta sains teknologi modern.';
+            $info['principal_greeting'] = $info['principal_greeting'] ?? 'Pendidikan jenjang SMA IT Plus Robbani saat ini sedang dalam tahap persiapan sarana prasarana dan perizinan operasional resmi. Insya Allah segera hadir untuk melahirkan generasi pemimpin bangsa yang Qur\'ani dan berwawasan teknologi global.';
+            $info['description'] = $info['description'] ?? 'SMA IT Plus Robbani saat ini dalam tahap persiapan pembukaan dan perizinan operasional. Program pendidikan dirancang untuk mempersiapkan siswa menuju perguruan tinggi unggulan dan penguasaan ilmu syar\'i serta sains teknologi modern.';
 
             $students = collect([]);
             $teachers = collect([]);
@@ -687,27 +815,20 @@ class SchoolWebsiteController extends Controller
                 $info[$key] = $userItems;
             }
 
-            // Sanitasi dan validasi foto kepala sekolah & banner dari artefak dummy
-            if ($cleanCode === 'smpit' || empty($info['principal_photo']) || $info['principal_photo'] === '/images/avatar-gray-person.svg' || str_contains($info['principal_photo'], 'uploads/dewan') || str_contains($info['principal_photo'], 'kepsek_smpit') || str_contains($info['principal_photo'], 'press-release-employee-10')) {
-                $info['principal_photo'] = $defaultInfo['principal_photo'] ?? '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg';
-            }
-            if (empty($info['hero_bg_image']) || str_contains($info['hero_bg_image'], 'herobg_smpit')) {
-                $info['hero_bg_image'] = $defaultInfo['hero_bg_image'] ?? '/uploads/cms/banner-hero.webp';
-            }
-            if (empty($info['hero_image']) || str_contains($info['hero_image'], 'hero_smpit')) {
-                $info['hero_image'] = $defaultInfo['hero_image'] ?? $info['hero_bg_image'];
-            }
-            if (empty($info['campus_photo']) || str_contains($info['campus_photo'], 'herobg_smpit')) {
-                $info['campus_photo'] = $defaultInfo['campus_photo'] ?? $info['hero_bg_image'];
-            }
+            // Sanitasi dan validasi foto kepala sekolah & banner (hanya fallback jika file tidak ada di server)
+            $defaultKepsekFallback = $defaultInfo['principal_photo'] ?? ($cleanCode === 'smpit' ? '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg' : '/images/avatar-gray-person.svg');
+            $info['principal_photo'] = $this->resolvePublicImage($info['principal_photo'] ?? '', $defaultKepsekFallback);
+            $info['hero_bg_image'] = $this->resolvePublicImage($info['hero_bg_image'] ?? '', $defaultInfo['hero_bg_image'] ?? '/uploads/cms/banner-hero.webp');
+            $info['hero_image'] = $this->resolvePublicImage($info['hero_image'] ?? '', $defaultInfo['hero_image'] ?? $info['hero_bg_image']);
+            $info['campus_photo'] = $this->resolvePublicImage($info['campus_photo'] ?? '', $defaultInfo['campus_photo'] ?? $info['hero_bg_image']);
 
             if (empty($info['teachers'])) {
                 $info['teachers'] = $defaultInfo['teachers'] ?? [];
             } else {
-                // Bersihkan referensi dummy /uploads/dewan dan cocokkan foto asli dari data default
                 foreach ($info['teachers'] as &$tcItem) {
                     $p = $tcItem['photo'] ?? '';
-                    if (empty($p) || $p === '/images/avatar-gray-person.svg' || str_contains($p, 'uploads/dewan') || str_contains($p, 'guru_smpit')) {
+                    $resolvedP = $this->resolvePublicImage($p, '');
+                    if (empty($resolvedP) || $p === '/images/avatar-gray-person.svg') {
                         $matchedPhoto = null;
                         foreach ($defaultInfo['teachers'] ?? [] as $dTeach) {
                             $cleanD = preg_replace('/[^a-zA-Z]/', '', strtolower($dTeach['name'] ?? ''));
@@ -923,15 +1044,14 @@ class SchoolWebsiteController extends Controller
             $unitAlumni = !empty($info['alumni']) ? $info['alumni'] : [];
         }
 
-        // Sanitasi global seluruh referensi /uploads/dewan yang tersisa pada seluruh data info unit (termasuk SMAIT)
+        // Sanitasi global seluruh referensi /uploads/dewan yang tersisa pada seluruh data info unit (termasuk SMA IT Plus)
         array_walk_recursive($info, function (&$val, $key) {
             if (is_string($val) && str_contains($val, 'uploads/dewan')) {
                 $val = '/images/avatar-gray-person.svg';
             }
         });
-        if ($cleanCode === 'smpit' || empty($info['principal_photo']) || $info['principal_photo'] === '/images/avatar-gray-person.svg' || str_contains($info['principal_photo'], 'uploads/dewan') || str_contains($info['principal_photo'], 'press-release-employee-10') || str_contains($info['principal_photo'], 'kepsek_smpit')) {
-            $info['principal_photo'] = $defaultInfo['principal_photo'] ?? ($cleanCode === 'smpit' ? '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg' : '/images/avatar-gray-person.svg');
-        }
+        $defaultKepsekFallback = $defaultInfo['principal_photo'] ?? ($cleanCode === 'smpit' ? '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg' : '/images/avatar-gray-person.svg');
+        $info['principal_photo'] = $this->resolvePublicImage($info['principal_photo'] ?? '', $defaultKepsekFallback);
 
         if ($school) {
             $school->name = $info['name'];
@@ -1238,7 +1358,22 @@ class SchoolWebsiteController extends Controller
         $agendaList = $this->getAgendaData();
         $headerMenus = $this->getHeaderMenus();
 
-        return view('school.berita.show', compact('settings', 'news', 'recentNews', 'announcementList', 'agendaList', 'headerMenus'));
+        $canonicalSlug = $news['slug'] ?? \Illuminate\Support\Str::slug($news['title'] ?? $slug);
+        $comments = collect();
+        $commentsCount = 0;
+        if (\Illuminate\Support\Facades\Schema::hasTable('post_comments')) {
+            $comments = \App\Models\PostComment::with(['replies' => fn($q) => $q->where('is_approved', true)])
+                ->where('post_slug', $canonicalSlug)
+                ->whereNull('parent_id')
+                ->where('is_approved', true)
+                ->latest()
+                ->get();
+            $commentsCount = \App\Models\PostComment::where('post_slug', $canonicalSlug)
+                ->where('is_approved', true)
+                ->count();
+        }
+
+        return view('school.berita.show', compact('settings', 'news', 'recentNews', 'announcementList', 'agendaList', 'headerMenus', 'comments', 'commentsCount', 'canonicalSlug'));
     }
 
     /**
@@ -1426,9 +1561,113 @@ class SchoolWebsiteController extends Controller
             abort(404, 'Artikel tidak ditemukan.');
         }
 
-        $recentArticles = collect($articleList)->where('slug', '!=', $article['slug'])->take(2);
+        $recentArticles = collect($articleList)->where('slug', '!=', $article['slug'])->take(3);
 
-        return view('school.artikel.show', compact('settings', 'headerMenus', 'article', 'recentArticles'));
+        $canonicalSlug = $article['slug'] ?? \Illuminate\Support\Str::slug($article['title'] ?? $slug);
+        $comments = collect();
+        $commentsCount = 0;
+        if (\Illuminate\Support\Facades\Schema::hasTable('post_comments')) {
+            $comments = \App\Models\PostComment::with(['replies' => fn($q) => $q->where('is_approved', true)])
+                ->where('post_slug', $canonicalSlug)
+                ->whereNull('parent_id')
+                ->where('is_approved', true)
+                ->latest()
+                ->get();
+            $commentsCount = \App\Models\PostComment::where('post_slug', $canonicalSlug)
+                ->where('is_approved', true)
+                ->count();
+        }
+
+        return view('school.artikel.show', compact('settings', 'headerMenus', 'article', 'recentArticles', 'comments', 'commentsCount', 'canonicalSlug'));
+    }
+
+    public function storePostComment(Request $request, string $slug)
+    {
+        // Honeypot check against automated spam bots
+        if ($request->filled('website_hp')) {
+            return redirect()->back()->with('comment_success', 'Terima kasih, komentar Anda telah diterima.');
+        }
+
+        $rateKey = 'post-comment:' . $request->ip();
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($rateKey, 6)) {
+            return redirect()->to(url()->previous() . '#komentar')
+                ->with('comment_error', 'Terlalu banyak pengiriman komentar dalam waktu singkat. Silakan tunggu 1 menit.');
+        }
+        \Illuminate\Support\Facades\RateLimiter::hit($rateKey, 60);
+
+        $validated = $request->validate([
+            'author_name' => 'required|string|min:2|max:80',
+            'author_email' => 'nullable|email|max:120',
+            'author_role' => 'nullable|string|in:Wali Murid,Murid,Alumni,Pendidik,Masyarakat Umum',
+            'parent_id' => 'nullable|integer',
+            'body' => 'required|string|min:3|max:1200',
+        ]);
+
+        // Verify the post slug actually exists in News or Articles
+        $allPosts = array_merge($this->getNewsData(), $this->getArticleData());
+        $matchedPost = collect($allPosts)->first(function ($item) use ($slug) {
+            $itemSlug = $item['slug'] ?? \Illuminate\Support\Str::slug($item['title'] ?? '');
+            return $itemSlug === $slug;
+        });
+
+        if (!$matchedPost) {
+            abort(404, 'Konten berita atau artikel tidak ditemukan.');
+        }
+
+        $canonicalSlug = $matchedPost['slug'] ?? \Illuminate\Support\Str::slug($matchedPost['title'] ?? $slug);
+        $cleanName = trim(preg_replace('/\s+/', ' ', strip_tags($validated['author_name'])) ?? '');
+        $cleanBody = trim(strip_tags($validated['body']));
+        if ($cleanName === '' || mb_strlen($cleanBody) < 3) {
+            return redirect()->to(url()->previous() . '#komentar')
+                ->with('comment_error', 'Nama dan isi komentar wajib diisi dengan benar.');
+        }
+
+        $parentId = null;
+        if (!empty($validated['parent_id'])) {
+            $parentComment = \App\Models\PostComment::where('id', (int) $validated['parent_id'])
+                ->where('post_slug', $canonicalSlug)
+                ->whereNull('parent_id')
+                ->where('is_approved', true)
+                ->first();
+            if ($parentComment) {
+                $parentId = $parentComment->id;
+            }
+        }
+
+        // Hold suspicious link-heavy spam for admin moderation
+        $lowerBody = strtolower($cleanBody);
+        $linkCount = substr_count($lowerBody, 'http://') + substr_count($lowerBody, 'https://') + substr_count($lowerBody, 'www.');
+        $spamPatterns = ['slot', 'gacor', 'casino', 'poker', 'togel', 'viagra', 'crypto airdrop'];
+        $hasSpamWord = false;
+        foreach ($spamPatterns as $sp) {
+            if (str_contains($lowerBody, $sp)) {
+                $hasSpamWord = true;
+                break;
+            }
+        }
+        $isApproved = ($linkCount <= 1) && !$hasSpamWord;
+
+        $isArticle = str_contains($request->path(), 'artikel/');
+        \App\Models\PostComment::create([
+            'post_slug' => $canonicalSlug,
+            'post_title' => $matchedPost['title'] ?? $canonicalSlug,
+            'post_type' => $isArticle ? 'artikel' : 'berita',
+            'unit_code' => strtolower($matchedPost['unit'] ?? 'yayasan'),
+            'parent_id' => $parentId,
+            'author_name' => $cleanName,
+            'author_email' => $validated['author_email'] ?? null,
+            'author_role' => $validated['author_role'] ?? 'Masyarakat Umum',
+            'body' => $cleanBody,
+            'is_approved' => $isApproved,
+            'is_admin_reply' => false,
+            'ip_hash' => hash_hmac('sha256', (string) $request->ip(), (string) config('app.key')),
+        ]);
+
+        $msg = $isApproved
+            ? 'Terima kasih, komentar Anda berhasil dipublikasikan.'
+            : 'Terima kasih, komentar Anda telah dikirim dan sedang menunggu peninjauan admin.';
+
+        return redirect()->to(url()->previous() . '#komentar')->with('comment_success', $msg);
     }
 
     public function fasilitas()
@@ -1459,6 +1698,12 @@ class SchoolWebsiteController extends Controller
 
     public function storeLayananKunjungan(Request $request, $code = null)
     {
+        $rateKey = 'public-service:' . $request->ip();
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($rateKey, 10)) {
+            return redirect()->back()->with('error', 'Terlalu banyak pengiriman permohonan. Silakan tunggu 1 menit.');
+        }
+        \Illuminate\Support\Facades\RateLimiter::hit($rateKey, 60);
+
         $request->validate([
             'instansi' => 'required|string|max:255',
             'nama_pemohon' => 'required|string|max:255',
@@ -1503,6 +1748,12 @@ class SchoolWebsiteController extends Controller
 
     public function storeLayananKerjasama(Request $request, $code = null)
     {
+        $rateKey = 'public-service:' . $request->ip();
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($rateKey, 10)) {
+            return redirect()->back()->with('error', 'Terlalu banyak pengiriman permohonan. Silakan tunggu 1 menit.');
+        }
+        \Illuminate\Support\Facades\RateLimiter::hit($rateKey, 60);
+
         $request->validate([
             'nama_lembaga' => 'required|string|max:255',
             'nama_kontak' => 'required|string|max:255',
@@ -1544,6 +1795,12 @@ class SchoolWebsiteController extends Controller
 
     public function storeLayananSewa(Request $request, $code = null)
     {
+        $rateKey = 'public-service:' . $request->ip();
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($rateKey, 10)) {
+            return redirect()->back()->with('error', 'Terlalu banyak pengiriman permohonan. Silakan tunggu 1 menit.');
+        }
+        \Illuminate\Support\Facades\RateLimiter::hit($rateKey, 60);
+
         $request->validate([
             'nama_penyewa' => 'required|string|max:255',
             'no_hp' => 'required|string|max:50',
@@ -1911,12 +2168,12 @@ class SchoolWebsiteController extends Controller
             [
                 'name' => 'RENNI SUSANTI, A.Md. Kep',
                 'role' => 'Perawat RSUD Ogan Ilir',
-                'quote' => 'Sekolah pilihan terbaik masa sekarang ini. Gurunya ramah, muda, dan berkompeten. Nilai agamanya sangat kuat, dan tidak ada batasan antara guru, siswa, serta ortu—semua saling mendukung dalam satu ikatan silaturahmi.',
+                'quote' => 'Sekolah pilihan terbaik masa sekarang ini. Gurunya ramah, muda, dan berkompeten. Nilai agamanya sangat kuat, dan tidak ada batasan antara guru, siswa, serta ortu - semua saling mendukung dalam satu ikatan silaturahmi.',
                 'initials' => 'RS',
             ],
             [
                 'name' => 'Bunda Mazaya',
-                'role' => 'Wali Murid Alumni SDIT Robbani',
+                'role' => 'Wali Murid Alumni SD IT Robbani',
                 'quote' => 'Alhamdulillah selama anak saya bersekolah di sini banyak ilmu yang didapat, terutama hafalan Al-Qur\'an dan adab ibadah. Anak semakin percaya diri dalam mengikuti perlombaan. Terima kasih Ustadz dan Bunda!',
                 'initials' => 'BM',
             ],
@@ -2170,6 +2427,12 @@ class SchoolWebsiteController extends Controller
 
     public function storePpdb(Request $request)
     {
+        $rateKey = 'spmb-submit:' . $request->ip();
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($rateKey, 10)) {
+            return redirect()->back()->withInput()->with('error', 'Terlalu banyak pengiriman formulir dalam waktu singkat. Silakan tunggu 1 menit.');
+        }
+        \Illuminate\Support\Facades\RateLimiter::hit($rateKey, 60);
+
         $isUpdate = false;
         $existingReg = null;
         if ($request->filled('registration_id')) {
@@ -2372,9 +2635,9 @@ class SchoolWebsiteController extends Controller
         foreach ($uploadFields as $field) {
             if ($request->hasFile($field) && $request->file($field)->isValid()) {
                 $file = $request->file($field);
-                $clientExt = strtolower($file->getClientOriginalExtension());
-                $ext = in_array($clientExt, ['jpg', 'jpeg', 'png', 'pdf', 'webp']) ? $clientExt : 'jpg';
-                $filename = time() . '_' . $field . '_' . rand(100, 999) . '.' . $ext;
+                $clientExt = strtolower($file->extension() ?: $file->getClientOriginalExtension());
+                $ext = in_array($clientExt, ['jpg', 'jpeg', 'png', 'pdf', 'webp'], true) ? $clientExt : 'jpg';
+                $filename = time() . '_' . $field . '_' . random_int(1000, 9999) . '.' . $ext;
                 $file->move($uploadDir, $filename);
                 $uploadedDocs[$field] = '/uploads/spmb/' . $filename;
             } else {
@@ -2533,8 +2796,8 @@ class SchoolWebsiteController extends Controller
         if (empty($sekolahAsalInput) && str_contains($katAsal, 'ALUMNI')) {
             $unitTarget = strtoupper(trim($request->school_code ?? ''));
             if (in_array($unitTarget, ['SD', 'SDIT'])) $sekolahAsalInput = 'TKIT ROBBANI OGAN ILIR';
-            elseif (in_array($unitTarget, ['SMP', 'SMPIT'])) $sekolahAsalInput = 'SDIT ROBBANI OGAN ILIR';
-            elseif (in_array($unitTarget, ['SMA', 'SMAIT'])) $sekolahAsalInput = 'SMPIT ROBBANI OGAN ILIR';
+            elseif (in_array($unitTarget, ['SMP', 'SMPIT'])) $sekolahAsalInput = 'SD IT ROBBANI OGAN ILIR';
+            elseif (in_array($unitTarget, ['SMA', 'SMAIT'])) $sekolahAsalInput = 'SMP IT ROBBANI OGAN ILIR';
             elseif (in_array($unitTarget, ['TK', 'TKIT'])) $sekolahAsalInput = 'KB ROBBANI OGAN ILIR';
             else $sekolahAsalInput = 'SIT ROBBANI OGAN ILIR';
             $allDetails['sekolah_asal'] = $sekolahAsalInput;
@@ -2675,20 +2938,36 @@ class SchoolWebsiteController extends Controller
     {
         return [
             'school_name' => SiteSetting::get('school_name', 'Yayasan Generasi Robbani Sumatera Selatan'),
-            'tagline' => SiteSetting::get('tagline', 'Official Website Sekolah Islam Terpadu Robbani Ogan Ilir (KB/TKIT, SDIT, SMPIT, SMAIT)'),
-            'hero_badge' => SiteSetting::get('hero_badge', '✨ YAYASAN GENERASI ROBBANI SUMATERA SELATAN'),
-            'hero_title' => SiteSetting::get('hero_title', 'Membentuk Generasi Rabbani Berakhlak Mulia & Berprestasi Digital'),
-            'hero_desc' => SiteSetting::get('hero_desc', 'Yayasan Generasi Robbani Sumatera Selatan menyelenggarakan pendidikan Islam Terpadu unggul dari jenjang KB/TKIT Robbani, SDIT Robbani, SMPIT Robbani, hingga SMAIT Robbani di Ogan Ilir dengan Kurikulum Merdeka, Kekhasan JSIT, Tahfidz Al-Qur\'an, dan Ekosistem Digital.'),
+            'tagline' => SiteSetting::get('tagline', 'Official Website Sekolah Islam Terpadu Robbani Ogan Ilir (KB/TKIT, SD IT, SMP IT, SMA IT Plus Robbani)'),
+            'hero_badge' => SiteSetting::get('hero_badge', 'SPMB Online 2026/2027 Telah Dibuka'),
+            'hero_title' => SiteSetting::get('hero_title', 'Sekolah Islam Terpadu Robbani Ogan Ilir'),
+            'hero_desc' => SiteSetting::get('hero_desc', 'Yayasan Generasi Robbani Sumatera Selatan menyelenggarakan pendidikan Islam Terpadu unggul dari jenjang KB/TKIT Robbani, SD IT Robbani, SMP IT Robbani, hingga SMA IT Plus Robbani di Ogan Ilir.'),
+            'hero_bg_image' => SiteSetting::get('hero_bg_image', '/uploads/cms/hero_bg_6a7f4563c3595_1786725731.webp'),
+            'hero_banner_opacity' => SiteSetting::get('hero_banner_opacity', '72'),
+            'quick_menu_title' => SiteSetting::get('quick_menu_title', 'Menu Utama & Akses Cepat SIT Robbani'),
+            'quick_menu_subtitle' => SiteSetting::get('quick_menu_subtitle', 'Navigasi langsung ke halaman khusus informasi, pendaftaran, galeri, dan layanan sekolah'),
+            'quick_menu_cta_text' => SiteSetting::get('quick_menu_cta_text', 'Portal Layanan Terpadu'),
+            'quick_menu_cta_url' => SiteSetting::get('quick_menu_cta_url', '/layanan'),
             'principal_greeting' => SiteSetting::get('principal_greeting', 'Assalamu\'alaikum Warahmatullahi Wabarakatuh. Selamat datang di portal resmi Yayasan Generasi Robbani Sumatera Selatan. Kami berkomitmen mendidik ananda menjadi pribadi beriman, bertakwa, berakhlak karimah, hafidz Al-Qur\'an, serta menguasai ilmu pengetahuan dan teknologi.'),
             'principal_name' => SiteSetting::get('principal_name', 'Sughesti Wulandari, S.Pd'),
             'principal_title' => SiteSetting::get('principal_title', 'Ketua Yayasan Generasi Robbani Sumatera Selatan'),
-            'principal_photo' => (!empty(SiteSetting::get('principal_photo')) && !str_contains(SiteSetting::get('principal_photo'), 'principal_photo_6a7f525a6292e') && !str_contains(SiteSetting::get('principal_photo'), 'SmartEdu')) ? SiteSetting::get('principal_photo') : '/images/sughesti_wulandari.webp',
-            'ppdb_status' => SiteSetting::get('ppdb_status', 'SPMB TELAH DIBUKA!'),
-            'ppdb_desc' => SiteSetting::get('ppdb_desc', 'Ayo Menjadi Bagian SIT Robbani Ogan Ilir Tahun Ajaran 2026/2027 untuk jenjang KB/TKIT, SDIT, SMPIT, & SMAIT melalui Portal SPMB Online.'),
-            'contact_phone' => SiteSetting::get('contact_phone', '0811747472'),
+            'principal_photo' => $this->resolvePublicImage(SiteSetting::get('principal_photo'), '/images/sughesti_wulandari.webp'),
+            'ppdb_status' => SiteSetting::get('ppdb_status', 'SPMB 2026/2027 Telah Dibuka'),
+            'ppdb_title' => SiteSetting::get('ppdb_title', 'Sistem Penerimaan Murid Baru (SPMB)'),
+            'ppdb_desc' => SiteSetting::get('ppdb_desc', 'Ayo Menjadi Bagian SIT Robbani Ogan Ilir Tahun Ajaran 2026/2027 untuk jenjang KB/TKIT, SD IT, SMP IT, & SMA IT Plus Robbani melalui Portal SPMB Online.'),
+            'contact_phone' => SiteSetting::get('contact_phone', '0811-747-472'),
+            'contact_whatsapp' => SiteSetting::get('contact_whatsapp', SiteSetting::get('contact_phone', '0811-747-472')),
             'contact_email' => SiteSetting::get('contact_email', 'info@sitrobbani.sch.id'),
-            'contact_address' => SiteSetting::get('contact_address', 'Indralaya, Kabupaten Ogan Ilir, Sumatera Selatan'),
+            'contact_address' => SiteSetting::get('contact_address', 'KPA SIT Robbani: Jl. Sarjana Blok A.25, Timbangan, Indralaya, Kab. Ogan Ilir, Sumatera Selatan'),
+            'contact_hours' => SiteSetting::get('contact_hours', 'Senin – Jumat, 07.30 – 16.00 WIB'),
+            'contact_maps_embed' => SiteSetting::get('contact_maps_embed', 'https://maps.google.com/maps?q=SIT+Robbani+Indralaya+Ogan+Ilir&t=&z=15&ie=UTF8&iwloc=&output=embed'),
+            'social_youtube' => SiteSetting::get('social_youtube', 'https://www.youtube.com/@sitrobbanioganilir8496'),
+            'social_instagram' => SiteSetting::get('social_instagram', 'https://instagram.com/sitrobbani'),
+            'social_facebook' => SiteSetting::get('social_facebook', 'https://facebook.com/sitrobbani'),
+            'social_tiktok' => SiteSetting::get('social_tiktok', ''),
             'website_theme' => SiteSetting::get('website_theme', 'theme-emerald'),
+            'website_favicon' => SiteSetting::get('website_favicon', '/favicon.png'),
+            'social_share_image' => SiteSetting::get('social_share_image', '/images/og_share_robbani.png'),
             'school_logo' => SiteSetting::get('school_logo', SiteSetting::get('logo_light', '/images/logo-robbani-official.png')),
             'logo_light' => SiteSetting::get('logo_light', SiteSetting::get('school_logo', '/images/logo-robbani-official.png')),
             'logo_dark' => SiteSetting::get('logo_dark', SiteSetting::get('school_logo', '/images/logo-robbani-official.png')),
@@ -2734,37 +3013,40 @@ class SchoolWebsiteController extends Controller
                 'author' => 'Humas KB/TKIT Robbani',
                 'image' => '/uploads/media/img20220127093650-scaled_e1faddf6.jpg',
                 'excerpt' => 'Keceriaan dan kebersamaan siswa cilik KB/TKIT Robbani Ogan Ilir saat mengekspresikan bakat hafalan surah pendek, doa harian, & kreasi mewarnai bersama bundanya.',
-                'content' => 'Ogan Ilir — Suasana penuh warna dan keceriaan mewarnai aula KB/TKIT Robbani Ogan Ilir dalam gelaran Puncak Tema & Pentas Seni Cilik Siswa Usia Dini Tahun Ajaran 2026/2027.<br><br>Acara ini diselenggarakan sebagai wadah apresiasi tumbuh kembang, keberanian, dan kreativitas siswa cilik KB/TKIT Robbani setelah menyelesaikan tema pembelajaran semester ganjil.<br><br>Para siswa dengan percaya diri menampilkan unjuk bakat hafalan surah-surah pendek Al-Qur\'an (Juz Amma), perkataan thoyyibah, doa harian, tarian kreasi nusantara islami, serta fashion show pakaian adat.<br><br>Kepala KB/TKIT Robbani, Ani Oktar Yansi, S.Pd.I, menyampaikan rasa syukur dan haru atas perkembangan adab dan kemandirian ananda.'
+                'content' => 'Ogan Ilir - Suasana penuh warna dan keceriaan mewarnai aula KB/TKIT Robbani Ogan Ilir dalam gelaran Puncak Tema & Pentas Seni Cilik Siswa Usia Dini Tahun Ajaran 2026/2027.<br><br>Acara ini diselenggarakan sebagai wadah apresiasi tumbuh kembang, keberanian, dan kreativitas siswa cilik KB/TKIT Robbani setelah menyelesaikan tema pembelajaran semester ganjil.<br><br>Para siswa dengan percaya diri menampilkan unjuk bakat hafalan surah-surah pendek Al-Qur\'an (Juz Amma), perkataan thoyyibah, doa harian, tarian kreasi nusantara islami, serta fashion show pakaian adat.<br><br>Kepala KB/TKIT Robbani, Ani Oktar Yansi, S.Pd.I, menyampaikan rasa syukur dan haru atas perkembangan adab dan kemandirian ananda.'
             ],
             [
-                'title' => 'Pramuka SIT & Supercamp Karakter Siswa SDIT Robbani 2026',
+                'title' => 'Pramuka SIT & Supercamp Karakter Siswa SD IT Robbani 2026',
                 'slug' => 'pramuka-sit-supercamp-karakter-siswa-sdit-robbani-2026',
-                'category' => 'SDIT',
+                'unit' => 'sdit',
+                'category' => 'SD IT',
                 'date' => '08 Agustus 2026',
-                'author' => 'Pembina Pramuka SDIT',
+                'author' => 'Pembina Pramuka SD IT',
                 'image' => '/uploads/media/1-e1643012044561_a09877b7.jpeg',
-                'excerpt' => 'Pelatihan kemandirian, ketangkasan, dan mabit malam bina iman takwa siswa penggalang SDIT Robbani Ogan Ilir.',
-                'content' => 'Ogan Ilir — Ratusan siswa penggalang Sekolah Dasar Islam Terpadu (SDIT) Robbani Ogan Ilir antusias mengikuti kegiatan Perkemahan Sabtu-Minggu (Persami) & Supercamp Karakter Pramuka SIT 2026 di Bumi Perkemahan Kampus Terpadu Robbani.<br><br>Kegiatan yang mengusung tema "Tangguh, Mandiri, Berakhlak Karimah, dan Siap Memimpin" ini diisi dengan berbagai materi ketangkasan, sandi morse, pioneering tali temali, penjelajahan alam halang rintang, serta pertunjukan api unggun.'
+                'excerpt' => 'Pelatihan kemandirian, ketangkasan, dan mabit malam bina iman takwa siswa penggalang SD IT Robbani Ogan Ilir.',
+                'content' => 'Ogan Ilir - Ratusan siswa penggalang Sekolah Dasar Islam Terpadu (SD IT) Robbani Ogan Ilir antusias mengikuti kegiatan Perkemahan Sabtu-Minggu (Persami) & Supercamp Karakter Pramuka SIT 2026 di Bumi Perkemahan Kampus Terpadu Robbani.<br><br>Kegiatan yang mengusung tema "Tangguh, Mandiri, Berakhlak Karimah, dan Siap Memimpin"ini diisi dengan berbagai materi ketangkasan, sandi morse, pioneering tali temali, penjelajahan alam halang rintang, serta pertunjukan api unggun.'
             ],
             [
                 'title' => 'Kepala SMP IT Robbani Ogan Ilir Raih Peserta Terbaik III pada Diklat Manajemen Kepala Sekolah Sumatera Selatan 2026',
                 'slug' => 'kepsek-smp-it-robbani-raih-peserta-terbaik-iii',
-                'category' => 'SMPIT',
+                'unit' => 'smpit',
+                'category' => 'SMP IT',
                 'date' => '31 Juli 2026',
                 'author' => 'Humas SIT Robbani',
                 'image' => '/uploads/media/smpit_post_IMG20251124075603-scaled_6e6f5f2c.jpg',
                 'excerpt' => 'Alhamdulillah, Tia Wulandari, S.Pd., Kepala SMP IT Robbani Ogan Ilir berhasil meraih Penghargaan Peserta Terbaik III dalam Diklat Manajemen Kepala Sekolah tingkat Provinsi Sumatera Selatan.',
-                'content' => 'Ogan Ilir — Sebuah kebanggaan besar kembali diukir oleh keluarga besar Sekolah Islam Terpadu (SIT) Robbani Ogan Ilir. Ibu Tia Wulandari, S.Pd., Kepala SMP IT Robbani Ogan Ilir, berhasil meraih penghargaan sebagai Peserta Terbaik III pada Diklat Manajemen Kepala Sekolah tingkat Provinsi Sumatera Selatan Tahun 2026.'
+                'content' => 'Ogan Ilir - Sebuah kebanggaan besar kembali diukir oleh keluarga besar Sekolah Islam Terpadu (SIT) Robbani Ogan Ilir. Ibu Tia Wulandari, S.Pd., Kepala SMP IT Robbani Ogan Ilir, berhasil meraih penghargaan sebagai Peserta Terbaik III pada Diklat Manajemen Kepala Sekolah tingkat Provinsi Sumatera Selatan Tahun 2026.'
             ],
             [
-                'title' => 'Siswa SMAIT Robbani Lolos Seleksi PTN Favorit & Beasiswa Luar Negeri 2026',
+                'title' => 'Siswa SMA IT Plus Robbani Lolos Seleksi PTN Favorit & Beasiswa Luar Negeri 2026',
                 'slug' => 'siswa-smait-robbani-lolos-seleksi-ptn-favorit-beasiswa-luar-negeri-2026',
-                'category' => 'SMAIT',
+                'unit' => 'smait',
+                'category' => 'SMA IT Plus',
                 'date' => '20 Juli 2026',
-                'author' => 'Tim Bimbingan Konseling SMAIT',
+                'author' => 'Tim Bimbingan Konseling SMA IT Plus',
                 'image' => '/uploads/media/5_b3b7f870.jpg',
-                'excerpt' => 'Capaian membanggakan alumni SMAIT Robbani tembus jalur SNBP, SNBT, dan beasiswa perguruan tinggi ternama di dalam maupun luar negeri.',
-                'content' => 'Ogan Ilir — Kualitas lulusan Sekolah Menengah Atas Islam Terpadu (SMAIT) Robbani Ogan Ilir kembali terbukti di kancah nasional dan internasional. Berdasarkan pengumuman resmi kelulusan PTN 2026, puluhan alumni SMAIT Robbani berhasil diterima di Perguruan Tinggi Negeri (PTN) favorit seperti Universitas Sriwijaya, ITB, UGM, UNDIP, serta Universitas Al-Azhar Kairo.'
+                'excerpt' => 'Capaian membanggakan alumni SMA IT Plus Robbani tembus jalur SNBP, SNBT, dan beasiswa perguruan tinggi ternama di dalam maupun luar negeri.',
+                'content' => 'Ogan Ilir - Kualitas lulusan Sekolah Menengah Atas Islam Terpadu (SMA IT Plus) Robbani Ogan Ilir kembali terbukti di kancah nasional dan internasional. Berdasarkan pengumuman resmi kelulusan PTN 2026, puluhan alumni SMA IT Plus Robbani berhasil diterima di Perguruan Tinggi Negeri (PTN) favorit seperti Universitas Sriwijaya, ITB, UGM, UNDIP, serta Universitas Al-Azhar Kairo.'
             ],
             [
                 'title' => 'Kegiatan Fun Cooking & Edukasi Gizi Siswa Usia Dini TKIT Robbani',
@@ -2774,17 +3056,18 @@ class SchoolWebsiteController extends Controller
                 'author' => 'Tim Kurikulum TKIT',
                 'image' => '/uploads/media/3_0996b3f3.png',
                 'excerpt' => 'Mengenalkan makanan sehat halal dan thoyyib sejak dini melalui praktik memasak menyenangkan bersama ustazah dan wali murid.',
-                'content' => 'Ogan Ilir — Para siswa cilik KB/TKIT Robbani antusias mengikuti kegiatan Fun Cooking & Edukasi Makanan Sehat Halalan Thoyyiban di halaman sekolah.'
+                'content' => 'Ogan Ilir - Para siswa cilik KB/TKIT Robbani antusias mengikuti kegiatan Fun Cooking & Edukasi Makanan Sehat Halalan Thoyyiban di halaman sekolah.'
             ],
             [
-                'title' => 'Munaqosyah Tahfidz Juz 29 & 30 Terbuka SDIT Robbani Ogan Ilir',
+                'title' => 'Munaqosyah Tahfidz Juz 29 & 30 Terbuka SD IT Robbani Ogan Ilir',
                 'slug' => 'munaqosyah-tahfidz-juz-29-30-terbuka-sdit-robbani-ogan-ilir',
-                'category' => 'SDIT',
+                'unit' => 'sdit',
+                'category' => 'SD IT',
                 'date' => '18 Juni 2026',
-                'author' => 'Tim Al-Qur\'an SDIT',
+                'author' => 'Tim Al-Qur\'an SD IT',
                 'image' => '/uploads/media/2_7c039504.png',
-                'excerpt' => 'Ujian hafalan Al-Qur\'an terbuka siswa SDIT Robbani di hadapan para penguji munaqisy dan orang tua siswa.',
-                'content' => 'Ogan Ilir — Puluhan siswa SDIT Robbani Ogan Ilir mengikuti ujian Munaqosyah Tahfidz Al-Qur\'an Juz 29 dan 30 secara terbuka di Masjid Kampus Robbani.'
+                'excerpt' => 'Ujian hafalan Al-Qur\'an terbuka siswa SD IT Robbani di hadapan para penguji munaqisy dan orang tua siswa.',
+                'content' => 'Ogan Ilir - Puluhan siswa SD IT Robbani Ogan Ilir mengikuti ujian Munaqosyah Tahfidz Al-Qur\'an Juz 29 dan 30 secara terbuka di Masjid Kampus Robbani.'
             ]
         ];
 
@@ -2823,13 +3106,13 @@ class SchoolWebsiteController extends Controller
                     'content' => 'Sholat Tasbih merupakan salah satu sholat sunnah yang dianjurkan untuk dikerjakan oleh umat Islam, baik dilaksanakan pada siang hari maupun malam hari.<br><br><strong>Keutamaan Sholat Tasbih:</strong><br>1. Menggugurkan dosa-dosa kecil maupun besar.<br>2. Menjadikan hati lebih tenang dan dekat dengan Allah SWT.<br>3. Meneladani sunnah Rasulullah SAW dan arahan kepada Sayyidina Abbas RA.<br><br><strong>Tata Cara Pelaksanaan:</strong><br>Sholat Tasbih dikerjakan sebanyak 4 rakaat. Dalam setiap rakaatnya, dibaca kalimat tasbih <i>"Subhanallah walhamdulillah wala ilaha illallah wallahu akbar"</i> sebanyak 75 kali (total 300 kali tasbih dalam 4 rakaat).'
                 ],
                 [
-                    'title' => 'Membangun Karakter Rabbani Melalui Pembiasaan Mutabaah Yaumiyah & Bina Pribadi Islami',
+                    'title' => 'Membangun Karakter Robbani Melalui Pembiasaan Mutabaah Yaumiyah & Bina Pribadi Islami',
                     'slug' => 'membangun-karakter-rabbani-melalui-mutabaah-yaumiyah-bpi',
                     'category' => 'Artikel Edukasi',
                     'date' => '18 Februari 2026',
                     'author' => 'Tim Kurikulum JSIT',
                     'image' => '/images/bpi_mutabaah_3d_1786347836635.png',
-                    'excerpt' => 'Pembentukan karakter generasi Rabbani diawali dengan pembiasaan sholat 5 waktu tepat waktu, tilawah Al-Qur\'an, hafalan ziyadah, dan keterlibatan aktif wali murid.',
+                    'excerpt' => 'Pembentukan karakter generasi Robbani diawali dengan pembiasaan sholat 5 waktu tepat waktu, tilawah Al-Qur\'an, hafalan ziyadah, dan keterlibatan aktif wali murid.',
                     'content' => 'Pembentukan karakter siswa tidak hanya cukup dilakukan melalui teori di dalam kelas, namun membutuhkan pembiasaan (amaliyah yaumiyah) yang konsisten.<br><br>Melalui modul Bina Pribadi Islami (BPI) dan Mutabaah Yaumiyah di SIT Robbani Ogan Ilir, siswa dibimbing untuk melatih kedisiplinan ibadah mandiri: Sholat Fardhu tepat waktu, Sholat Dhuha, Tahajud, Tilawah harian, hafalan ayat Al-Qur\'an, serta bakti kepada orang tua.'
                 ]
             ];
@@ -2859,25 +3142,25 @@ class SchoolWebsiteController extends Controller
             [
                 'title' => 'Ruang Kelas Nyaman Ber-AC',
                 'desc' => 'Setiap ruang kelas di SIT Robbani Ogan Ilir dilengkapi dengan pendingin udara (AC), pencahayaan optimal, loker siswa, dan perlengkapan multimedia LCD proyektor.',
-                'icon' => '❄️',
+                'icon' => '❄',
                 'image' => '/images/mockup_desktop_1.png'
             ],
             [
                 'title' => 'Masjid & Sarana Ibadah',
                 'desc' => 'Pusat pembinaan karakter spiritual siswa untuk pelaksanaan sholat berjamaah, halaqah Tahfidz Al-Qur\'an, dan kegiatan Bina Pribadi Islami (BPI).',
-                'icon' => '🕌',
+                'icon' => '',
                 'image' => '/images/hero_3d_illustration_1786347707126.png'
             ],
             [
                 'title' => 'Perpustakaan Digital & E-Library',
                 'desc' => 'Fasilitas perpustakaan fisik dan digital (E-Library) dengan koleksi ribuan buku pelajaran, sains, keislaman, majalah anak, dan literasi umum.',
-                'icon' => '📚',
+                'icon' => '',
                 'image' => '/images/mockup_desktop_2.png'
             ],
             [
                 'title' => 'Laboratorium Komputer & IT',
                 'desc' => 'Sarana laboratorium komputer modern terintegrasi jaringan internet tinggi untuk pembelajaran literasi digital, koding, dan Asesmen Nasional (ANBK).',
-                'icon' => '💻',
+                'icon' => '',
                 'image' => '/images/mockup_desktop_3.png'
             ],
             [
@@ -2889,7 +3172,7 @@ class SchoolWebsiteController extends Controller
             [
                 'title' => 'Keamanan CCTV & Satpam 24 Jam',
                 'desc' => 'Lingkungan sekolah dipantau sistem keamanan CCTV terpadu di setiap sudut dan petugas keamanan (security) siap siaga 24 jam demi kenyamanan peserta didik.',
-                'icon' => '🛡️',
+                'icon' => '',
                 'image' => '/images/mockup_desktop_5.png'
             ]
         ];
@@ -2956,11 +3239,11 @@ class SchoolWebsiteController extends Controller
             ],
             [
                 'title' => 'After Movie Qur’an Camp 2026 SD IT Robbani | Momen Tak Terlupakan',
-                'category' => 'SDIT',
+                'category' => 'SD IT',
                 'duration' => '05:40',
                 'youtube_id' => 'ug0lt6LlYSs',
                 'thumbnail' => 'https://img.youtube.com/vi/ug0lt6LlYSs/hqdefault.jpg',
-                'desc' => 'Perkemahan Qur\'an Camp siswa SDIT Robbani mengasah hafalan Al-Qur\'an, kemandirian, dan ukhuwah islamiyah.'
+                'desc' => 'Perkemahan Qur\'an Camp siswa SD IT Robbani mengasah hafalan Al-Qur\'an, kemandirian, dan ukhuwah islamiyah.'
             ],
             [
                 'title' => 'Belajar Sambil Wisata Edukasi KB-TKIT Robbani Goes to UNSRI',
@@ -2972,7 +3255,7 @@ class SchoolWebsiteController extends Controller
             ],
             [
                 'title' => 'Robbani Talent Show Bikin Terpukau | After Movie SMP IT Robbani 2026',
-                'category' => 'SMPIT',
+                'category' => 'SMP IT',
                 'duration' => '06:12',
                 'youtube_id' => 'cCRXQhYNF38',
                 'thumbnail' => 'https://img.youtube.com/vi/cCRXQhYNF38/hqdefault.jpg',
@@ -2988,15 +3271,15 @@ class SchoolWebsiteController extends Controller
             ],
             [
                 'title' => 'After Movie Pesantren Ramadhan SD Islam Terpadu Robbani Ogan Ilir 2026',
-                'category' => 'SDIT',
+                'category' => 'SD IT',
                 'duration' => '05:05',
                 'youtube_id' => 'wWCsYWuLbMI',
                 'thumbnail' => 'https://img.youtube.com/vi/wWCsYWuLbMI/hqdefault.jpg',
-                'desc' => 'Keseruan kegiatan pesantren kilat Ramadhan, tadarus Al-Qur\'an, dan santunan anak yatim SDIT Robbani.'
+                'desc' => 'Keseruan kegiatan pesantren kilat Ramadhan, tadarus Al-Qur\'an, dan santunan anak yatim SD IT Robbani.'
             ],
             [
                 'title' => 'After Movie Pesantren Ramadhan SMP Islam Terpadu Robbani Ogan Ilir 2026',
-                'category' => 'SMPIT',
+                'category' => 'SMP IT',
                 'duration' => '05:30',
                 'youtube_id' => 'oZBAzQdiLK0',
                 'thumbnail' => 'https://img.youtube.com/vi/oZBAzQdiLK0/hqdefault.jpg',
@@ -3022,7 +3305,7 @@ class SchoolWebsiteController extends Controller
                 'date_month' => 'AGU',
                 'year' => '2026',
                 'time' => '07.30 - 12.00 WIB',
-                'location' => 'Lab Komputer SMPIT & SMAIT Robbani',
+                'location' => 'Lab Komputer SMP IT & SMA IT Plus Robbani',
                 'category' => 'Akademik'
             ],
             [
@@ -3086,7 +3369,7 @@ class SchoolWebsiteController extends Controller
                 'title' => 'Pembukaan Pendaftaran SPMB Online Gelombang 1',
                 'date' => '01 April 2026',
                 'category' => 'SPMB Online',
-                'summary' => 'Pendaftaran murid baru resmi dibuka untuk jenjang KB/TKIT, SDIT, SMPIT, dan SMAIT Robbani Ogan Ilir.',
+                'summary' => 'Pendaftaran murid baru resmi dibuka untuk jenjang KB/TKIT, SD IT, SMP IT, dan SMA IT Plus Robbani Ogan Ilir.',
                 'link' => route('school.spmb')
             ],
             [
@@ -3113,36 +3396,14 @@ class SchoolWebsiteController extends Controller
         ];
     }
 
-    public function getGalleryData()
+    public function getPortalGalleryData(): array
     {
         $cmsJson = SiteSetting::get('cms_gallery_data');
-        $merged = [];
         if ($cmsJson) {
             $data = json_decode($cmsJson, true);
             if (is_array($data) && count($data) > 0) {
-                $merged = $data;
+                return array_values($data);
             }
-        }
-
-        // Merge authentic galleries from unit profiles (TKIT, SDIT, SMPIT, SMAIT)
-        $units = ['tkit', 'sdit', 'smpit', 'smait'];
-        foreach ($units as $u) {
-            $profileJson = SiteSetting::get('unit_profile_' . $u);
-            if ($profileJson) {
-                $prof = json_decode($profileJson, true);
-                if (isset($prof['gallery']) && is_array($prof['gallery'])) {
-                    foreach ($prof['gallery'] as $g) {
-                        if (!isset($g['desc']) || empty($g['desc'])) {
-                            $g['desc'] = "Dokumentasi kegiatan " . strtoupper($u) . " SIT Robbani Ogan Ilir.";
-                        }
-                        $merged[] = $g;
-                    }
-                }
-            }
-        }
-
-        if (count($merged) > 0) {
-            return array_values($merged);
         }
 
         return [
@@ -3154,7 +3415,7 @@ class SchoolWebsiteController extends Controller
             ],
             [
                 'title' => 'Kompleks & Sarana Belajar SIT Robbani',
-                'category' => 'Fasilitas Kampus',
+                'category' => 'Fasilitas Sekolah',
                 'image' => '/uploads/media/2_7c039504.png',
                 'desc' => 'Kompleks persekolahan yang asri, kondusif, dan dilengkapi sarana pembelajaran modern.'
             ],
@@ -3171,6 +3432,48 @@ class SchoolWebsiteController extends Controller
                 'desc' => 'Siswa berlatih koding, literasi digital interaktif, dan simulasi Asesmen Nasional.'
             ]
         ];
+    }
+
+    public function getGalleryData()
+    {
+        $merged = $this->getPortalGalleryData();
+        $seenImages = [];
+        foreach ($merged as $m) {
+            $imgKey = $m['image'] ?? ($m['url'] ?? '');
+            if ($imgKey !== '') {
+                $seenImages[$imgKey] = true;
+            }
+        }
+
+        $unitLabels = [
+            'tkit' => 'KB/TKIT Robbani',
+            'sdit' => 'SD IT Robbani',
+            'smpit' => 'SMP IT Robbani',
+            'smait' => 'SMA IT Plus Robbani',
+        ];
+        foreach ($unitLabels as $u => $uLabel) {
+            $profileJson = SiteSetting::get('unit_profile_' . $u);
+            if ($profileJson) {
+                $prof = json_decode($profileJson, true);
+                if (isset($prof['gallery']) && is_array($prof['gallery'])) {
+                    foreach ($prof['gallery'] as $g) {
+                        $imgKey = $g['image'] ?? ($g['url'] ?? '');
+                        if ($imgKey !== '' && isset($seenImages[$imgKey])) {
+                            continue;
+                        }
+                        if ($imgKey !== '') {
+                            $seenImages[$imgKey] = true;
+                        }
+                        if (!isset($g['desc']) || empty($g['desc'])) {
+                            $g['desc'] = "Dokumentasi kegiatan {$uLabel} Ogan Ilir.";
+                        }
+                        $merged[] = $g;
+                    }
+                }
+            }
+        }
+
+        return array_values($merged);
     }
 
     public function getHeaderMenus()
@@ -3274,7 +3577,7 @@ class SchoolWebsiteController extends Controller
         } catch (\Throwable $e) {
             return response()->json([
                 'status' => 'success',
-                'answer' => "Assalamu'alaikum! Terima kasih telah bertanya. SIT Robbani Ogan Ilir menyelenggarakan jenjang KB/TKIT, SDIT, SMPIT, dan SMAIT Robbani.\n\nSilakan kunjungi menu **Pendaftaran SPMB** (`/spmb`) atau hubungi WhatsApp Hotline Admin di **0811747472**."
+                'answer' => "Assalamu'alaikum! Terima kasih telah bertanya. SIT Robbani Ogan Ilir menyelenggarakan jenjang KB/TKIT, SD IT, SMP IT, dan SMA IT Plus Robbani.\n\nSilakan kunjungi menu **Pendaftaran SPMB** (`/spmb`) atau hubungi WhatsApp Hotline Admin di **0811747472**."
             ]);
         }
     }
@@ -3287,16 +3590,20 @@ class SchoolWebsiteController extends Controller
         $cleanCode = strtolower($code);
         if ($cleanCode === 'kbtkit') $cleanCode = 'tkit';
         
-        $xmlMap = [
-            'sdit' => public_path('uploads/xml/sdislamterpadurobbani.WordPress.2026-08-17.xml'),
-            'smpit' => public_path('uploads/xml/smpitrobbani.WordPress.2026-08-17.xml'),
-            'tkit' => public_path('uploads/xml/tkitrobbani.WordPress.2026-08-17.xml'),
-            'sit' => public_path('uploads/xml/sitrobbani.WordPress.2026-08-16.xml'),
+        $xmlFiles = [
+            'sdit' => 'sdislamterpadurobbani.WordPress.2026-08-17.xml',
+            'smpit' => 'smpitrobbani.WordPress.2026-08-17.xml',
+            'tkit' => 'tkitrobbani.WordPress.2026-08-17.xml',
+            'sit' => 'sitrobbani.WordPress.2026-08-16.xml',
         ];
-        
-        $filePath = $xmlMap[$cleanCode] ?? $xmlMap['sdit'];
+        $targetXml = $xmlFiles[$cleanCode] ?? $xmlFiles['sdit'];
+        $filePath = file_exists(storage_path('app/xml/' . $targetXml))
+            ? storage_path('app/xml/' . $targetXml)
+            : public_path('uploads/xml/' . $targetXml);
         if (!file_exists($filePath)) {
-            $filePath = $xmlMap['sit'];
+            $filePath = file_exists(storage_path('app/xml/' . $xmlFiles['sit']))
+                ? storage_path('app/xml/' . $xmlFiles['sit'])
+                : public_path('uploads/xml/' . $xmlFiles['sit']);
         }
         
         $monthNamesIndo = [
@@ -3712,7 +4019,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 ],
             ],
             'sdit' => [
-                'name' => 'SDIT Robbani Ogan Ilir',
+                'name' => 'SD IT Robbani Ogan Ilir',
                 'code' => 'SDIT',
                 'npsn' => '69985678',
                 'akreditasi' => 'Terakreditasi B',
@@ -3720,9 +4027,9 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'kurikulum' => 'Merdeka & Kekhasan JSIT',
                 'tagline' => 'Mencetak Generasi Qur\'ani, Berakhlak Mulia, & Cerdas Sains',
                 'principal_name' => 'Nur Amalia, S.Pd.Gr',
-                'principal_title' => 'Kepala Sekolah SDIT Robbani Ogan Ilir',
+                'principal_title' => 'Kepala Sekolah SD IT Robbani Ogan Ilir',
                 'principal_photo' => '/uploads/media/99acbccf4209ca4a2b23e2b9a53f2b4e.webp',
-                'principal_greeting' => 'Assalamu\'alaikum Warahmatullahi Wabarakatuh. Selamat datang di SDIT Robbani. Kami berkomitmen memberikan pendidikan dasar terbaik yang menyeimbangkan antara capaian hafalan Al-Qur\'an, akademik sains unggulan, serta kepemimpinan berakhlak mulia.',
+                'principal_greeting' => 'Assalamu\'alaikum Warahmatullahi Wabarakatuh. Selamat datang di SD IT Robbani. Kami berkomitmen memberikan pendidikan dasar terbaik yang menyeimbangkan antara capaian hafalan Al-Qur\'an, akademik sains unggulan, serta kepemimpinan berakhlak mulia.',
                 'description' => 'Sekolah Dasar Islam Terpadu berakreditasi B di Ogan Ilir. Memadukan Kurikulum Merdeka Nasional dengan Kekhasan JSIT (Jaringan Sekolah Islam Terpadu), Tahfidz Al-Qur\'an 3-5 Juz Mutqin, Sains Olimpic Club, Koding Digital, & Pembentukan Karakter Islam.',
                 'vision' => 'Menjadi Sekolah Dasar Islam Terpadu Model dalam Mencetak Generasi Qur\'ani, Cerdas Berakhlak, dan Berprestasi Nasional.',
                 'missions' => array (
@@ -3732,11 +4039,11 @@ public function getDefaultUnitMap(array $themeTokens): array
   3 => 'Membentuk karakter kepemimpinan islami melalui pembinaan Bina Pribadi Islam (BPI).',
 ),
                 'history' => [
-                    'title' => 'Membangun Generasi Emas SDIT Robbani Ogan Ilir',
+                    'title' => 'Membangun Generasi Emas SD IT Robbani Ogan Ilir',
                     'badge' => 'Jejak Langkah & Perkembangan',
                     'image' => '/uploads/cms/hero_sdit_6a84900389001_6a8490038bb82.webp?v=1787072515',
                     'paragraphs' => array (
-  0 => 'SDIT Robbani Ogan Ilir didirikan di bawah naungan Yayasan Generasi Robbani Sumatera Selatan sebagai wujud komitmen memberikan pendidikan Islam terpadu berkualitas di Kabupaten Ogan Ilir.',
+  0 => 'SD IT Robbani Ogan Ilir didirikan di bawah naungan Yayasan Generasi Robbani Sumatera Selatan sebagai wujud komitmen memberikan pendidikan Islam terpadu berkualitas di Kabupaten Ogan Ilir.',
   1 => 'Mengembangkan kurikulum terpadu nasional dan kekhasan JSIT (Jaringan Sekolah Islam Terpadu), pembinaan tahfidz Al-Qur\'an mutqin, serta penguatan adab Islami dan kemandirian peserta didik.',
   2 => 'Didukung oleh sarana pembelajaran modern, tenaga pendidik bersertifikasi dan berdedikasi tinggi, serta lingkungan kampus yang asri dan aman, kami terus berinovasi membina generasi Qur\'ani yang siap memimpin peradaban masa depan.',
 ),
@@ -3957,7 +4264,7 @@ public function getDefaultUnitMap(array $themeTokens): array
   0 => 
   array (
     'title' => 'Kolam Renang Sekolah',
-    'badge' => 'Fasilitas Unggulan SDIT',
+    'badge' => 'Fasilitas Unggulan SD IT',
     'icon' => 'ud83cudfcau200du2642ufe0f',
     'desc' => 'SD Islam Terpadu Robbani memiliki kolam renang sendiri di area sekolah untuk kegiatan ekskul dan olahraga air siswa.',
     'image' => '/images/facilities/kolam_renang_sdit.jpg',
@@ -3967,7 +4274,7 @@ public function getDefaultUnitMap(array $themeTokens): array
     'title' => 'Ruang Kelas Nyaman Ber-AC',
     'badge' => 'Ruang Belajar',
     'icon' => 'u2744ufe0f',
-    'desc' => 'Ruang kelas SDIT Robbani didesain senyaman mungkin lengkap dengan AC, Kipas Angin, Loker, dan Pojok Baca.',
+    'desc' => 'Ruang kelas SD IT Robbani didesain senyaman mungkin lengkap dengan AC, Kipas Angin, Loker, dan Pojok Baca.',
     'image' => '/images/facilities/ruang_kelas_sdit.jpg',
   ),
   2 => 
@@ -3991,17 +4298,17 @@ public function getDefaultUnitMap(array $themeTokens): array
     'title' => 'Lapangan Olahraga Outdoor',
     'badge' => 'Area Ketangkasan',
     'icon' => 'u26bd',
-    'desc' => 'Lapangan olahraga terbuka untuk aktivitas futsal, senam, panahan, dan kegiatan fisik outdoor siswa SDIT.',
+    'desc' => 'Lapangan olahraga terbuka untuk aktivitas futsal, senam, panahan, dan kegiatan fisik outdoor siswa SD IT.',
     'image' => '/images/facilities/lapangan_sdit.jpg',
   ),
 ),
                 'ekskul' => array (
   0 => 
   array (
-    'title' => 'Ekskul Futsal SDIT',
+    'title' => 'Ekskul Futsal SD IT',
     'badge' => 'Olahraga Tim',
     'icon' => 'u26bd',
-    'desc' => 'Pengembangan bakat olahraga futsal, kekompakan tim, dan ketangkasan fisik siswa SDIT.',
+    'desc' => 'Pengembangan bakat olahraga futsal, kekompakan tim, dan ketangkasan fisik siswa SD IT.',
     'image' => '/images/ekskul/sd_futsal.webp',
   ),
   1 => 
@@ -4017,7 +4324,7 @@ public function getDefaultUnitMap(array $themeTokens): array
     'title' => 'Ekskul Coding Digital Cilik',
     'badge' => 'Teknologi & IT',
     'icon' => 'ud83dudcbb',
-    'desc' => 'Pembelajaran logika pemograman dasar dan pemikiran komputasi untuk siswa SDIT.',
+    'desc' => 'Pembelajaran logika pemograman dasar dan pemikiran komputasi untuk siswa SD IT.',
     'image' => '/images/ekskul/sd_coding.webp',
   ),
   3 => 
@@ -4048,7 +4355,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'gallery' => array (
 ),
                 'alumni' => [
-                    ['name' => 'Wali Murid SDIT Robbani', 'title' => 'Orang Tua Murid', 'text' => 'Pendidikan adab dan hafalan Qur\'an di SIT Robbani luar biasa mendampingi perkembangan ananda di rumah.', 'avatar' => '/images/avatar-gray-person.svg'],
+                    ['name' => 'Wali Murid SD IT Robbani', 'title' => 'Orang Tua Murid', 'text' => 'Pendidikan adab dan hafalan Qur\'an di SIT Robbani luar biasa mendampingi perkembangan ananda di rumah.', 'avatar' => '/images/avatar-gray-person.svg'],
                     ['name' => 'Alumni Berprestasi', 'title' => 'Alumni SIT Robbani', 'text' => 'Fasilitas belajar modern dan bimbingan para asatidz sangat mendukung minat siswa di bidang sains dan tahfidz.', 'avatar' => '/images/avatar-gray-person.svg'],
                     ['name' => 'Bunda Siswa', 'title' => 'Wali Murid', 'text' => 'Suasana sekolah ramah anak dan asri, komunikasi dewan guru kepada kami orang tua sangat terbuka.', 'avatar' => '/images/avatar-gray-person.svg'],
                 ],
@@ -4062,7 +4369,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'kurikulum' => 'Merdeka & Kekhasan JSIT',
                 'tagline' => 'Because Every Child is Unique (Berbasis Digital & Pendidikan Karakter)',
                 'principal_name' => 'Tia Wulandari, S.Pd., Gr.',
-                'principal_title' => 'Kepala SMPIT Robbani Ogan Ilir',
+                'principal_title' => 'Kepala SMP IT Robbani Ogan Ilir',
                 'principal_photo' => '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg',
                 'principal_greeting' => 'Assalamu\'alaikum Warahmatullahi Wabarakatuh. Selamat datang di portal resmi SMP IT Robbani Ogan Ilir. Kami memadukan kecerdasan digital, pembinaan akhlak mulia, tahfidz Al-Qur\'an, dan pembelajaran berpusat pada keunikan setiap siswa (Because Every Child is Unique) untuk melahirkan generasi robbani yang beriman, bertaqwa, unggul dalam IPTEK, serta berwawasan global.',
                 'description' => 'SMP IT Robbani adalah sekolah menengah pertama Islam terpadu unggulan di Ogan Ilir yang memadukan kecerdasan digital (SIPAKAR V2), kemuliaan akhlak, tahfidz Al-Qur\'an, dan pendidikan karakter islami (Fullday School). Alamat: Jln. Sarjana Padang Guci, Kelurahan Timbangan, Kecamatan Indralaya Utara, Kabupaten Ogan Ilir, Sumatera Selatan.',
@@ -4074,7 +4381,7 @@ public function getDefaultUnitMap(array $themeTokens): array
   3 => 'Membangun kolaborasi yang sinergis antara sekolah, orang tua, dan masyarakat dalam mendukung pengembangan potensi dan karakter peserta didik.',
 ),
                 'history' => [
-                    'title' => 'Membangun Generasi Emas SMPIT Robbani Ogan Ilir',
+                    'title' => 'Membangun Generasi Emas SMP IT Robbani Ogan Ilir',
                     'badge' => 'Jejak Langkah & Perkembangan',
                     'image' => '/uploads/cms/hero_smpit_6a848f38bf580_6a848f38c1bc5.webp?v=1787072312',
                     'paragraphs' => array (
@@ -4095,7 +4402,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'hero_bg_image' => '/uploads/media/smpit_post_20251119_082653-scaled_ca9746db.jpg',
                 'hero_image' => '/uploads/media/smpit_post_IMG-20260713-WA0032-scaled_b6afa939.jpg',
                 'principal_name' => 'Tia Wulandari, S.Pd., Gr.',
-                'principal_title' => 'Kepala SMPIT Robbani Ogan Ilir',
+                'principal_title' => 'Kepala SMP IT Robbani Ogan Ilir',
                 'principal_photo' => '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg',
                 'students_count' => 58,
                 'employees_count' => 12,
@@ -4106,25 +4413,25 @@ public function getDefaultUnitMap(array $themeTokens): array
   0 => 
   array (
     'title' => 'SIPAKAR V2 Digital Learning',
-    'icon' => '💻',
+    'icon' => '',
     'desc' => 'Pembelajaran digital terintegrasi sistem presensi RFID, modul CBT online, dan rekam jejak mutabaah yaumiyah siswa.',
   ),
   1 => 
   array (
     'title' => 'Program Unggulan Tahsin Tahfidz Qur\'an (5-10 Juz)',
-    'icon' => '📖',
+    'icon' => '',
     'desc' => 'Pembinaan intensif membaca (Tahsin) & menghafal (Tahfidz) 5-10 Juz Al-Qur\'an dengan metode talaqqi dan murojaah berkala.',
   ),
   2 => 
   array (
     'title' => 'Program Unggulan Bina Pribadi Islam (BPI)',
-    'icon' => '🌟',
+    'icon' => '',
     'desc' => 'Pembinaan karakter komprehensif (Fullday School) melalui mentoring kelompok kecil, sholat dhuha & dhuhur berjamaah, serta adab harian.',
   ),
   3 => 
   array (
     'title' => 'Bilingual & Public Speaking Club',
-    'icon' => '🌍',
+    'icon' => '',
     'desc' => 'Pembiasaan percakapan harian Bahasa Arab & Inggris serta pelatihan kepemimpinan dan public speaking siswa.',
   ),
 ),
@@ -4132,16 +4439,16 @@ public function getDefaultUnitMap(array $themeTokens): array
   0 => 
   array (
     'name' => 'Tia Wulandari, S.Pd., Gr.',
-    'role' => 'Kepala SMPIT Robbani',
+    'role' => 'Kepala SMP IT Robbani',
     'photo' => '/uploads/media/kepsek_smp_whatsapp-image-2024-12-03-at-104531-1_094bd24f.jpeg',
-    'bio' => 'Kepala Sekolah SMPIT Robbani berdedikasi memimpin pendidikan Islam terpadu berkualitas.',
+    'bio' => 'Kepala Sekolah SMP IT Robbani berdedikasi memimpin pendidikan Islam terpadu berkualitas.',
   ),
   1 => 
   array (
     'name' => 'Atika Junie Astuti, S.P',
     'role' => 'Guru IPA, TTQ, & BPI',
     'photo' => '/uploads/media/b2c738bc73172000c348fe9732dbecf6.webp',
-    'bio' => 'Guru mata pelajaran IPA, TTQ dan Pembina Karakter BPI siswa SMPIT Robbani.',
+    'bio' => 'Guru mata pelajaran IPA, TTQ dan Pembina Karakter BPI siswa SMP IT Robbani.',
   ),
   2 => 
   array (
@@ -4190,7 +4497,7 @@ public function getDefaultUnitMap(array $themeTokens): array
     'name' => 'Rifda Saugina, S.Pd',
     'role' => 'Guru Bahasa Inggris',
     'photo' => '/uploads/media/1ab1778a6021f1ce288cf0e3b8031046.webp',
-    'bio' => 'Guru Bahasa Inggris dan pembina English Club SMPIT Robbani.',
+    'bio' => 'Guru Bahasa Inggris dan pembina English Club SMP IT Robbani.',
   ),
   9 => 
   array (
@@ -4204,7 +4511,7 @@ public function getDefaultUnitMap(array $themeTokens): array
     'name' => 'Adelia Jesika, S.Pd',
     'role' => 'Staff Tata Usaha',
     'photo' => '/uploads/media/105be986293de8c41c1e9c49bd4c40ce.webp',
-    'bio' => 'Staff Tata Usaha dan pelayanan administrasi akademik SMPIT Robbani.',
+    'bio' => 'Staff Tata Usaha dan pelayanan administrasi akademik SMP IT Robbani.',
   ),
   11 => 
   array (
@@ -4220,7 +4527,7 @@ public function getDefaultUnitMap(array $themeTokens): array
     'title' => 'Gedung Sekolah Representatif',
     'badge' => 'Gedung Utama',
     'icon' => 'ud83cudfe2',
-    'desc' => 'Gedung sekolah SMPIT Robbani yang bersih, kokoh, representatif, serta dilengkapi sistem pengamanan dan lingkungan asri.',
+    'desc' => 'Gedung sekolah SMP IT Robbani yang bersih, kokoh, representatif, serta dilengkapi sistem pengamanan dan lingkungan asri.',
     'image' => '/images/facilities/gedung_smpit.jpg',
   ),
   1 => 
@@ -4252,7 +4559,7 @@ public function getDefaultUnitMap(array $themeTokens): array
     'title' => 'Kantin Sehat Sekolah',
     'badge' => 'Nutrisi Siswa',
     'icon' => 'ud83cudf71',
-    'desc' => 'Kantin sehat dan bersih menunjang gizi serta kebutuhan konsumsi harian siswa SMPIT Robbani.',
+    'desc' => 'Kantin sehat dan bersih menunjang gizi serta kebutuhan konsumsi harian siswa SMP IT Robbani.',
     'image' => '/images/facilities/kantin_smpit.jpg',
   ),
   5 => 
@@ -4260,17 +4567,17 @@ public function getDefaultUnitMap(array $themeTokens): array
     'title' => 'Lapangan Olahraga Sekolah',
     'badge' => 'Area Olahraga',
     'icon' => 'ud83cudfc0',
-    'desc' => 'Lapangan olahraga terbuka untuk aktivitas futsal, basket, memanah, volly, dan kegiatan fisik siswa SMPIT.',
+    'desc' => 'Lapangan olahraga terbuka untuk aktivitas futsal, basket, memanah, volly, dan kegiatan fisik siswa SMP IT.',
     'image' => '/images/facilities/lapangan_smpit.jpg',
   ),
 ),
                 'ekskul' => array (
   0 => 
   array (
-    'title' => 'Futsal SMPIT Robbani',
+    'title' => 'Futsal SMP IT Robbani',
     'badge' => 'Olahraga Tim',
     'icon' => 'u26bd',
-    'desc' => 'Wadah bagi siswa SMPIT Robbani mengembangkan bakat olahraga futsal, ketangkasan fisik, dan kerja sama tim.',
+    'desc' => 'Wadah bagi siswa SMP IT Robbani mengembangkan bakat olahraga futsal, ketangkasan fisik, dan kerja sama tim.',
     'image' => '/images/ekskul/futsal.webp',
   ),
   1 => 
@@ -4307,7 +4614,7 @@ public function getDefaultUnitMap(array $themeTokens): array
   ),
   5 => 
   array (
-    'title' => 'English Club SMPIT',
+    'title' => 'English Club SMP IT',
     'badge' => 'Bahasa Asing',
     'icon' => 'ud83cudf0d',
     'desc' => 'Lingkungan belajar Bahasa Inggris yang interaktif, komunikatif, dan menyenangkan.',
@@ -4354,13 +4661,13 @@ public function getDefaultUnitMap(array $themeTokens): array
                     ['title' => 'Masa Pengenalan Lingkungan Sekolah T.A 2026-2027', 'image' => '/uploads/media/galeri_smp_img-20260713-wa0032-scaled_b6afa939.jpg', 'category' => 'Kegiatan', 'date' => '16 October 2026'],
                 ],
                 'alumni' => [
-                    ['name' => 'Wali Murid SMPIT Robbani', 'title' => 'Orang Tua Murid', 'text' => 'Pendidikan adab dan hafalan Qur\'an di SIT Robbani luar biasa mendampingi perkembangan ananda di rumah.', 'avatar' => '/images/avatar-gray-person.svg'],
+                    ['name' => 'Wali Murid SMP IT Robbani', 'title' => 'Orang Tua Murid', 'text' => 'Pendidikan adab dan hafalan Qur\'an di SIT Robbani luar biasa mendampingi perkembangan ananda di rumah.', 'avatar' => '/images/avatar-gray-person.svg'],
                     ['name' => 'Alumni Berprestasi', 'title' => 'Alumni SIT Robbani', 'text' => 'Fasilitas belajar modern dan bimbingan para asatidz sangat mendukung minat siswa di bidang sains dan tahfidz.', 'avatar' => '/images/avatar-gray-person.svg'],
                     ['name' => 'Bunda Siswa', 'title' => 'Wali Murid', 'text' => 'Suasana sekolah ramah anak dan asri, komunikasi dewan guru kepada kami orang tua sangat terbuka.', 'avatar' => '/images/avatar-gray-person.svg'],
                 ],
             ],
             'smait' => [
-                'name' => 'SMA IT Robbani',
+                'name' => 'SMA IT Plus Robbani',
                 'code' => 'SMAIT',
                 'npsn' => '69989912',
                 'akreditasi' => 'Terakreditasi B',
@@ -4370,8 +4677,8 @@ public function getDefaultUnitMap(array $themeTokens): array
                 'principal_name' => 'Tahap Persiapan Operasional',
                 'principal_title' => 'Kepala Sekolah',
                 'principal_photo' => '/images/logo-robbani-official.png',
-                'principal_greeting' => 'Pendidikan tingkat SMA IT Robbani saat ini sedang dalam tahap persiapan sarana prasarana dan perizinan operasional resmi. Insya Allah segera hadir untuk melahirkan generasi pemimpin bangsa yang Qur\'ani dan berwawasan teknologi global.',
-                'description' => 'SMA IT Robbani saat ini dalam tahap persiapan pembukaan dan perizinan operasional resmi. Program pendidikan dirancang untuk mempersiapkan siswa menuju perguruan tinggi unggulan dan penguasaan ilmu syar\'i serta sains teknologi modern.',
+                'principal_greeting' => 'Pendidikan tingkat SMA IT Plus Robbani saat ini sedang dalam tahap persiapan sarana prasarana dan perizinan operasional resmi. Insya Allah segera hadir untuk melahirkan generasi pemimpin bangsa yang Qur\'ani dan berwawasan teknologi global.',
+                'description' => 'SMA IT Plus Robbani saat ini dalam tahap persiapan pembukaan dan perizinan operasional resmi. Program pendidikan dirancang untuk mempersiapkan siswa menuju perguruan tinggi unggulan dan penguasaan ilmu syar\'i serta sains teknologi modern.',
                 'vision' => 'Menjadi Lembaga Pendidikan Menengah Atas Islam Terkemuka yang Mencetak Cendekia Qur\'ani, Unggul dalam Riset Sains & Teknologi, serta Berkarakter Pemimpin Global.',
                 'missions' => [
                     'Menghantarkan siswa menguasai hafalan Al-Qur\'an mutqin serta memahami dasar-dasar ilmu syariah.',
@@ -4380,13 +4687,13 @@ public function getDefaultUnitMap(array $themeTokens): array
                     'Membina kedewasaan, kemandirian, dan ukhuwah islamiyah melalui kehidupan kampus yang terstruktur dan bermartabat.',
                 ],
                 'history' => [
-                    'title' => 'Tahap Persiapan SMA IT Robbani Ogan Ilir',
+                    'title' => 'Tahap Persiapan SMA IT Plus Robbani Ogan Ilir',
                     'badge' => 'Jejak Langkah & Perkembangan',
                     'image' => '/images/logo-robbani-official.png',
                     'paragraphs' => [
-                        'Pendidikan tingkat SMA IT Robbani didirikan di bawah naungan Yayasan Generasi Robbani Sumatera Selatan sebagai wujud komitmen memberikan kesinambungan pendidikan Islam terpadu lanjutan di Kabupaten Ogan Ilir.',
+                        'Pendidikan tingkat SMA IT Plus Robbani didirikan di bawah naungan Yayasan Generasi Robbani Sumatera Selatan sebagai wujud komitmen memberikan kesinambungan pendidikan Islam terpadu lanjutan di Kabupaten Ogan Ilir.',
                         'Saat ini institusi sedang merampungkan pemenuhan sarana laboratorium modern, asrama, dan perizinan dinas terkait.',
-                        'Insya Allah SMA IT Robbani akan segera membuka penerimaan peserta didik baru begitu seluruh proses legalitas dan sarana siap.',
+                        'Insya Allah SMA IT Plus Robbani akan segera membuka penerimaan peserta didik baru begitu seluruh proses legalitas dan sarana siap.',
                     ],
                 ],
                 'phone' => '0811747472',
@@ -4442,7 +4749,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 $uData['status'] = ($uK === 'smait') ? 'BELUM_DIBUKA' : 'AKTIF';
             }
             if (empty($uData['status_alert_message'])) {
-                $uData['status_alert_message'] = ($uK === 'smait') ? 'SMA IT Robbani saat ini dalam tahap persiapan operasional pembukaan. Data kegiatan dan pendaftaran belum dibuka.' : '';
+                $uData['status_alert_message'] = ($uK === 'smait') ? 'SMA IT Plus Robbani saat ini dalam tahap persiapan operasional pembukaan. Data kegiatan dan pendaftaran belum dibuka.' : '';
             }
         }
         unset($uData);
@@ -4591,9 +4898,9 @@ public function getDefaultUnitMap(array $themeTokens): array
             ],
             'sdit' => [
                 [
-                    'title' => 'Modul Literasi Sains Tematik SDIT Robbani',
+                    'title' => 'Modul Literasi Sains Tematik SD IT Robbani',
                     'author' => 'Dr. H. Ahmad Fauzi, M.Pd. & Tim',
-                    'level' => 'Kelas 1 - 6 SDIT',
+                    'level' => 'Kelas 1 - 6 SD IT',
                     'cover' => '/uploads/covers/cover-tematik-sdit.webp',
                     'pages' => '120 Halaman',
                     'size' => '1.2 MB',
@@ -4641,9 +4948,9 @@ public function getDefaultUnitMap(array $themeTokens): array
             ],
             'smpit' => [
                 [
-                    'title' => 'Modul Pembelajaran Digital Sains & Informatika SMPIT',
-                    'author' => 'Tim Guru IPA & IT SMPIT',
-                    'level' => 'Kelas VII - IX SMPIT',
+                    'title' => 'Modul Pembelajaran Digital Sains & Informatika SMP IT',
+                    'author' => 'Tim Guru IPA & IT SMP IT',
+                    'level' => 'Kelas VII - IX SMP IT',
                     'cover' => '/uploads/covers/cover-tematik-sdit.webp',
                     'pages' => '140 Halaman',
                     'size' => '1.4 MB',
@@ -4666,7 +4973,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 ],
                 [
                     'title' => 'Pedoman Pembinaan BPI & Leadership Remaja Muslim',
-                    'author' => 'Bidang Kesiswaan SMPIT',
+                    'author' => 'Bidang Kesiswaan SMP IT',
                     'level' => 'Fullday School',
                     'cover' => '/uploads/covers/cover-karakter-siswa.webp',
                     'pages' => '76 Halaman',
@@ -4678,7 +4985,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 ],
                 [
                     'title' => 'English & Arabic Daily Conversation Pocketbook',
-                    'author' => 'Language Club SMPIT',
+                    'author' => 'Language Club SMP IT',
                     'level' => 'Daily Conversation',
                     'cover' => '/uploads/covers/cover-bilingual-arab-inggris.webp',
                     'pages' => '110 Halaman',
@@ -4692,8 +4999,8 @@ public function getDefaultUnitMap(array $themeTokens): array
             'smait' => [
                 [
                     'title' => 'Modul Sukses UTBK SNBT & Lolos PTN Favorit',
-                    'author' => 'Tim Sukses Akademik SMAIT',
-                    'level' => 'Kelas X - XII SMAIT',
+                    'author' => 'Tim Sukses Akademik SMA IT Plus',
+                    'level' => 'Kelas X - XII SMA IT Plus',
                     'cover' => '/uploads/covers/cover-tematik-sdit.webp',
                     'pages' => '160 Halaman',
                     'size' => '1.8 MB',
@@ -4704,7 +5011,7 @@ public function getDefaultUnitMap(array $themeTokens): array
                 ],
                 [
                     'title' => 'Pedoman Riset Karya Tulis Ilmiah Remaja (KIR)',
-                    'author' => 'Laboratorium Riset SMAIT',
+                    'author' => 'Laboratorium Riset SMA IT Plus',
                     'level' => 'Sains & Humaniora',
                     'cover' => '/uploads/covers/cover-sentra-tkit.webp',
                     'pages' => '88 Halaman',

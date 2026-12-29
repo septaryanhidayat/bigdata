@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'CBT Computer Based Test')
+@section('title', 'Ujian CBT')
 
 @section('content')
 <div class="space-y-6">
@@ -13,7 +13,7 @@
                 <span class="w-2 h-2 rounded-full bg-purple-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                📝 Computer Based Test (CBT Ujian Online)
+                Computer Based Test (CBT Ujian Online)
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">Manajemen bank soal multi-type, jadwal ujian online, proctoring, & auto-scoring e-rapor.</p>
         </div>
@@ -39,7 +39,7 @@
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 grid grid-cols-2 gap-2 text-xs font-bold text-slate-700">
                 <div>
                     <span class="text-[10px] text-slate-400 block uppercase">Durasi</span>
-                    <span>⏱️ {{ $ex->duration_minutes }} Menit</span>
+                    <span>{{ $ex->duration_minutes }} Menit</span>
                 </div>
                 <div>
                     <span class="text-[10px] text-slate-400 block uppercase">Jumlah Soal</span>
@@ -52,7 +52,7 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="text-rose-600 hover:text-rose-700 font-bold text-[11px] p-1">
-                        🗑️ Hapus
+                        Hapus
                     </button>
                 </form>
                 <button onclick="openBankSoalModal('{{ $ex->id }}', '{{ $ex->title }}')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-black hover:bg-slate-800">Kelola Bank Soal ({{ $ex->questions->count() }}) ➔</button>

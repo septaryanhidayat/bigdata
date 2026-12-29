@@ -1067,7 +1067,7 @@ class AcademicController extends Controller
                 ->get()
                 ->flatMap(fn($qg) => array_filter([(float)$qg->tahsin_final_score, (float)$qg->tahfidz_score]));
         }
-        $allUnitScores = $unitGrades->concat($unitQuranScores)->filter(fn($s) => is_numeric($s) && $s > 0);
+        $allUnitScores = $unitGrades->concat($unitQuranScores)->filter(fn($s) => is_numeric($s) && $s >0);
         $countA = $allUnitScores->filter(fn($s) => $s >= 85)->count();
         $countB = $allUnitScores->filter(fn($s) => $s >= 75 && $s < 85)->count();
         $countC = $allUnitScores->filter(fn($s) => $s >= 65 && $s < 75)->count();
@@ -1096,7 +1096,7 @@ class AcademicController extends Controller
                     ->get()
                     ->flatMap(fn($qg) => array_filter([(float)$qg->tahsin_final_score, (float)$qg->tahfidz_score]));
             }
-            $allClsScores = $clsGrades->concat($clsQuranScores)->filter(fn($s) => is_numeric($s) && $s > 0);
+            $allClsScores = $clsGrades->concat($clsQuranScores)->filter(fn($s) => is_numeric($s) && $s >0);
             $cA = $allClsScores->filter(fn($s) => $s >= 85)->count();
             $cB = $allClsScores->filter(fn($s) => $s >= 75 && $s < 85)->count();
             $cC = $allClsScores->filter(fn($s) => $s >= 65 && $s < 75)->count();
@@ -1378,7 +1378,8 @@ class AcademicController extends Controller
         }
 
         // Fallback standar jika GD tidak tersedia
-        $ext = strtolower($uploadedFile->getClientOriginalExtension() ?: 'webp');
+        $rawExt = strtolower($uploadedFile->extension() ?: $uploadedFile->getClientOriginalExtension());
+        $ext = in_array($rawExt, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true) ? $rawExt : 'jpg';
         $fallbackName = $prefix . '_' . uniqid() . '_' . time() . '.' . $ext;
         $uploadedFile->move($targetDir, $fallbackName);
         return $fallbackName;
@@ -1731,7 +1732,9 @@ class AcademicController extends Controller
 
         $classroom = Classroom::findOrFail($classroomId);
         $file = $request->file('homeroom_signature');
-        $filename = 'ttd_walas_' . $classroomId . '_' . time() . '.' . $file->getClientOriginalExtension();
+        $rawExt = strtolower($file->extension() ?: $file->getClientOriginalExtension());
+        $safeExt = in_array($rawExt, ['png', 'jpg', 'jpeg', 'webp'], true) ? $rawExt : 'png';
+        $filename = 'ttd_walas_' . (int) $classroomId . '_' . time() . '.' . $safeExt;
         $dest = public_path('uploads/signatures');
         if (!file_exists($dest)) {
             mkdir($dest, 0755, true);
@@ -2623,10 +2626,10 @@ class AcademicController extends Controller
     {
         $request->validate([
             'school_id' => 'required|exists:schools,id',
-            'school_logo_file' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
-            'kop_image_file' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
-            'stamp_image_file' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
-            'principal_signature_file' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+            'school_logo_file' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            'kop_image_file' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            'stamp_image_file' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            'principal_signature_file' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         $setting = ReportSetting::firstOrNew(['school_id' => $request->school_id]);
@@ -2657,10 +2660,16 @@ class AcademicController extends Controller
             @mkdir($destinationPath, 0755, true);
         }
 
+        $safeImgExt = function ($file): string {
+            $e = strtolower($file->extension() ?: $file->getClientOriginalExtension());
+            return in_array($e, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true) ? $e : 'png';
+        };
+        $safeSchoolId = (int) $request->school_id;
+
         // 1. Logo Sekolah / Yayasan
         if ($request->hasFile('school_logo_file')) {
             $file = $request->file('school_logo_file');
-            $filename = 'logo_' . $request->school_id . '_' . time() . '.' . $file->getClientOriginalExtension();
+            $filename = 'logo_' . $safeSchoolId . '_' . time() . '.' . $safeImgExt($file);
             $file->move($destinationPath, $filename);
             $setting->school_logo_url = '/uploads/reports/' . $filename;
             $school = School::find($request->school_id);
@@ -2680,7 +2689,7 @@ class AcademicController extends Controller
         // 2. Kop Header Image
         if ($request->hasFile('kop_image_file')) {
             $file = $request->file('kop_image_file');
-            $filename = 'kop_' . $request->school_id . '_' . time() . '.' . $file->getClientOriginalExtension();
+            $filename = 'kop_' . $safeSchoolId . '_' . time() . '.' . $safeImgExt($file);
             $file->move($destinationPath, $filename);
             $setting->kop_image_url = '/uploads/reports/' . $filename;
         } elseif ($request->filled('kop_image_url')) {
@@ -2690,7 +2699,7 @@ class AcademicController extends Controller
         // 3. Stempel Resmi Sekolah
         if ($request->hasFile('stamp_image_file')) {
             $file = $request->file('stamp_image_file');
-            $filename = 'stamp_' . $request->school_id . '_' . time() . '.' . $file->getClientOriginalExtension();
+            $filename = 'stamp_' . $safeSchoolId . '_' . time() . '.' . $safeImgExt($file);
             $file->move($destinationPath, $filename);
             $setting->stamp_image_url = '/uploads/reports/' . $filename;
         } elseif ($request->filled('stamp_image_url')) {
@@ -2700,7 +2709,7 @@ class AcademicController extends Controller
         // 4. Tanda Tangan Digital Kepala Sekolah
         if ($request->hasFile('principal_signature_file')) {
             $file = $request->file('principal_signature_file');
-            $filename = 'ttd_' . $request->school_id . '_' . time() . '.' . $file->getClientOriginalExtension();
+            $filename = 'ttd_' . $safeSchoolId . '_' . time() . '.' . $safeImgExt($file);
             $file->move($destinationPath, $filename);
             $setting->principal_signature_url = '/uploads/reports/' . $filename;
         } elseif ($request->filled('principal_signature_url')) {
@@ -3359,7 +3368,7 @@ class AcademicController extends Controller
                         'name' => $cls->name,
                         'walas' => $walasName,
                         'students' => 0,
-                        'status' => '⚠️ Kosong (0 Siswa)',
+                        'status' => 'Kosong (0 Siswa)',
                         'progress_pct' => 0,
                         'note' => 'Belum ada siswa aktif terdaftar di rombel ini.'
                     ];
@@ -3374,15 +3383,15 @@ class AcademicController extends Controller
                 $pct = round((($mapelCount + $quranCount + $charCount + $hrCount) / ($stCount * 4)) * 100);
                 if ($pct >= 100) {
                     $completedClassrooms++;
-                    $stLabel = '✅ Tuntas Lengkap (100%)';
+                    $stLabel = 'Tuntas Lengkap (100%)';
                     $note = "Seluruh komponen ({$stCount} siswa) lengkap 100% dan siap cetak.";
                 } elseif ($pct > 0) {
                     $inProgressClassrooms++;
-                    $stLabel = "⏳ Dalam Proses ({$pct}%)";
+                    $stLabel = "Dalam Proses ({$pct}%)";
                     $note = "Nilai terisi sebagian (Mapel: {$mapelCount}/{$stCount}, Qur'an: {$quranCount}/{$stCount}, Karakter: {$charCount}/{$stCount}, Catatan Walas: {$hrCount}/{$stCount}).";
                 } else {
                     $emptyClassrooms++;
-                    $stLabel = '❌ Belum Mengisi Nilai (0%)';
+                    $stLabel = 'Belum Mengisi Nilai (0%)';
                     $note = "Seluruh komponen nilai masih kosong 0/{$stCount} siswa (Wali Kelas {$walasName} belum menginput nilai Mapel, Al-Qur'an Wafa, Karakter 7 SKL, maupun Catatan Walas).";
                 }
 

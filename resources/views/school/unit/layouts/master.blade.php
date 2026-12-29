@@ -115,6 +115,16 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
+        @media (max-width: 639px) {
+            main section {
+                text-align: center;
+            }
+            main section img {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
         /* Micro-Interactions & Smooth Scroll-Reveal Animation */
         .reveal-fade-up {
             opacity: 0;

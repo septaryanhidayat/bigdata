@@ -1,7 +1,7 @@
 @extends('school.layouts.master')
 
 @section('title', 'Pimpinan & Kepala Unit | ' . ($foundationProfile['name'] ?? $settings['school_name']))
-@section('meta_description', 'Struktur pimpinan Yayasan Generasi Robbani Sumatera Selatan dan Kepala Unit KB/TKIT, SDIT, SMPIT, serta SMAIT Robbani Ogan Ilir.')
+@section('meta_description', 'Struktur pimpinan Yayasan Generasi Robbani Sumatera Selatan dan Kepala Unit KB/TKIT, SD IT, SMP IT, serta SMA IT Plus Robbani Ogan Ilir.')
 
 @section('content')
 @php
@@ -11,8 +11,8 @@
 @endphp
 
 <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+        <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
             <span>Profil</span>
@@ -20,7 +20,7 @@
             <span class="text-amber-300 font-semibold">Pimpinan &amp; Kepala Unit</span>
         </nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Pimpinan Yayasan &amp; Kepala Unit</h1>
-        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl">
+        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl mx-auto sm:mx-0">
             Jajaran pimpinan pengelola Yayasan Generasi Robbani Sumatera Selatan dan para kepala unit pendidikan SIT Robbani.
         </p>
     </div>
@@ -30,8 +30,8 @@
     {{-- Ketua Yayasan --}}
     <div class="max-w-sm mx-auto">
         <div class="bg-white dark:bg-[#111a2e] rounded-3xl p-6 text-center shadow-xl border-2 border-[#00843d]/40 space-y-4">
-            <div class="w-44 h-44 mx-auto rounded-full overflow-hidden border-4 border-[#00843d] bg-white p-1 shadow-md">
-                <img src="{{ asset($chairPhoto) }}" alt="{{ $foundationProfile['chairman_name'] }}" class="w-full h-full object-cover object-top rounded-full" onerror="this.onerror=null;this.src='/images/sughesti_wulandari.webp'">
+            <div class="w-48 aspect-[4/5] mx-auto rounded-2xl overflow-hidden border-4 border-[#00843d] bg-white shadow-md">
+                <img src="{{ asset(ltrim($chairPhoto, '/')) }}" alt="{{ $foundationProfile['chairman_name'] }}" class="w-full h-full object-cover object-top" onerror="this.onerror=null;this.src='/images/sughesti_wulandari.webp'">
             </div>
             <div>
                 <h2 class="text-lg font-black text-gray-900 dark:text-white">{{ $foundationProfile['chairman_name'] ?? 'Sughesti Wulandari, S.Pd' }}</h2>
@@ -54,20 +54,30 @@
             @foreach(['tkit', 'sdit', 'smpit', 'smait'] as $code)
                 @php
                     $up = $unitProfiles[$code] ?? [];
-                    $pPhoto = !empty($up['principal_photo']) ? asset($up['principal_photo']) : asset('/images/avatar-gray-person.svg');
+                    $uName = $up['name'] ?? ($code === 'smait' ? 'SMA IT Plus Robbani' : (strtoupper($code) . ' Robbani'));
+                    $pPhoto = $up['principal_photo'] ?? '';
+                    $hasPhoto = !empty($pPhoto) && !str_contains($pPhoto, 'avatar-gray-person');
                 @endphp
-                <div class="bg-white dark:bg-[#111a2e] rounded-3xl p-5 shadow-md border border-gray-100 dark:border-slate-800 text-center flex flex-col justify-between space-y-4">
+                <div class="bg-white dark:bg-[#111a2e] rounded-3xl p-4 shadow-md border border-gray-100 dark:border-slate-800 text-center flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
-                        <div class="h-56 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800">
-                            <img src="{{ $pPhoto }}" alt="{{ $up['principal_name'] ?? 'Kepala Unit' }}" class="w-full h-full object-cover object-top" onerror="this.onerror=null;this.src='/images/avatar-gray-person.svg'">
+                        <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-[#053d1c] via-emerald-900 to-slate-950">
+                            @if($hasPhoto)
+                                <img src="{{ asset(ltrim($pPhoto, '/')) }}" alt="{{ $up['principal_name'] ?? 'Kepala Unit' }}" class="w-full h-full object-cover object-top" onerror="this.onerror=null;this.src='/images/avatar-gray-person.svg'">
+                            @else
+                                <div class="w-full h-full flex flex-col items-center justify-center p-6 text-white">
+                                    <img src="{{ asset(ltrim($up['logo'] ?? '/images/logo-robbani-official.png', '/')) }}" alt="{{ $uName }}" class="w-20 h-20 object-contain mb-3">
+                                    <span class="text-xs font-bold text-amber-300">{{ $uName }}</span>
+                                    <span class="text-[11px] text-emerald-100/80 mt-1">{{ $up['principal_name'] ?? 'Segera Hadir' }}</span>
+                                </div>
+                            @endif
                         </div>
-                        <div>
-                            <h3 class="font-extrabold text-sm text-gray-900 dark:text-white">{{ $up['principal_name'] ?? '—' }}</h3>
-                            <p class="text-xs text-[#00843d] dark:text-emerald-400 font-semibold mt-0.5">{{ $up['principal_title'] ?? strtoupper($code) }}</p>
+                        <div class="px-1">
+                            <h3 class="font-extrabold text-sm text-gray-900 dark:text-white">{{ $up['principal_name'] ?? 'Segera Hadir' }}</h3>
+                            <p class="text-xs text-[#00843d] dark:text-emerald-400 font-semibold mt-0.5">{{ $up['principal_title'] ?? ('Kepala ' . $uName) }}</p>
                         </div>
                     </div>
                     <a href="{{ route('school.unit', $code) }}" class="w-full py-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800 hover:bg-[#00843d] text-[#00843d] dark:text-emerald-300 hover:text-white font-bold text-xs transition block">
-                        Portal {{ $up['name'] ?? strtoupper($code) }} &rarr;
+                        Portal {{ $uName }} &rarr;
                     </a>
                 </div>
             @endforeach

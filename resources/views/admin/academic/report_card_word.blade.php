@@ -203,7 +203,7 @@ th {
     <!-- 5. Footer Lembaga Satuan Pendidikan -->
     <div style="margin-top: 40pt;">
         <div style="font-size: 12.5pt; font-weight: 900; text-transform: uppercase; color: #000000; letter-spacing: 1px;">
-            {{ $student->school->name ?? ($isSmp ? 'SMP ISLAM TERPADU ROBBANI' : 'SDIT ROBBANI') }}
+            {{ $student->school->name ?? ($isSmp ? 'SMP ISLAM TERPADU ROBBANI' : 'SD IT ROBBANI') }}
         </div>
         <div style="font-size: 10.5pt; font-weight: bold; text-transform: uppercase; margin: 3pt 0; color: #064e3b;">
             YAYASAN GENERASI ROBBANI SUMATERA SELATAN
@@ -240,7 +240,7 @@ th {
             <td style="width: 25pt; text-align: center; font-weight: bold;">1.</td>
             <td style="width: 160pt; font-weight: bold;">Nama Satuan Pendidikan</td>
             <td style="width: 12pt; text-align: center; font-weight: bold;">:</td>
-            <td style="font-weight: 900; text-transform: uppercase;">{{ $school->name ?? ($isSmp ? 'SMP IT ROBBANI' : 'SDIT ROBBANI') }}</td>
+            <td style="font-weight: 900; text-transform: uppercase;">{{ $school->name ?? ($isSmp ? 'SMP IT ROBBANI' : 'SD IT ROBBANI') }}</td>
         </tr>
         <tr>
             <td style="text-align: center; font-weight: bold;">2.</td>
@@ -492,7 +492,7 @@ th {
     <tr>
         <td style="border: none; padding: 1.5pt 0;">Nama Sekolah</td>
         <td style="border: none; padding: 1.5pt 0;">:</td>
-        <td style="border: none; padding: 1.5pt 0;">{{ $school->name ?? ($isSmp ? 'SMP IT Robbani' : 'SDIT Robbani') }}</td>
+        <td style="border: none; padding: 1.5pt 0;">{{ $school->name ?? ($isSmp ? 'SMP IT Robbani' : 'SD IT Robbani') }}</td>
         <td style="border: none; padding: 1.5pt 0;">Tahun Ajaran</td>
         <td style="border: none; padding: 1.5pt 0;">:</td>
         <td style="border: none; padding: 1.5pt 0;">{{ $academicYear->name ?? '2026/2027' }}</td>

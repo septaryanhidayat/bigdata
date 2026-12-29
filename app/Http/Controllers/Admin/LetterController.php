@@ -100,7 +100,9 @@ class LetterController extends Controller
         $fileUrl = null;
         if ($request->hasFile('file')) {
             $file = $request->file('file');
-            $filename = 'incoming_' . time() . '_' . Str::slug($request->title) . '.' . $file->getClientOriginalExtension();
+            $rawExt = strtolower($file->extension() ?: $file->getClientOriginalExtension());
+            $safeExt = in_array($rawExt, ['pdf', 'jpg', 'jpeg', 'png'], true) ? $rawExt : 'pdf';
+            $filename = 'incoming_' . time() . '_' . Str::slug($request->title) . '.' . $safeExt;
             $file->move(public_path('uploads/letters'), $filename);
             $fileUrl = '/uploads/letters/' . $filename;
         }
@@ -191,7 +193,7 @@ class LetterController extends Controller
 
         $school = $schoolId ? School::find($schoolId) : null;
         $schoolCode = $school ? $school->code : 'YAYASAN-ROBBANI';
-        $romanMonths = [1=>'I',2=>'II',3=>'III',4=>'IV',5=>'V',6=>'VI',7=>'VII',8=>'VIII',9=>'IX',10=>'X',11=>'XI',12=>'XII'];
+        $romanMonths = [1=> 'I',2=> 'II',3=> 'III',4=> 'IV',5=> 'V',6=> 'VI',7=> 'VII',8=> 'VIII',9=> 'IX',10=> 'X',11=> 'XI',12=> 'XII'];
         $currentMonthRoman = $romanMonths[(int)date('n')];
         $currentYear = date('Y');
 

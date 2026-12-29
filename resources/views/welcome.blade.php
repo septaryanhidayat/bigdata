@@ -38,7 +38,7 @@
 }">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <title>{{ $settings['app_name'] }} - {{ $settings['school_name'] }} | Platform Digital Sekolah Islam Terpadu</title>
     <meta name="description" content="{{ $settings['hero_desc'] }}">
 
@@ -144,7 +144,7 @@
             <!-- Desktop Navigation Links -->
             <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-700">
                 <a href="{{ route('home') }}" class="text-teal-800 hover:text-teal-900 transition-colors flex items-center gap-1.5 font-extrabold bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-200">
-                    <span>🌐 Website Sekolah</span>
+                    <span>Website Sekolah</span>
                 </a>
                 <a href="#fitur" class="hover:text-teal-700 transition-colors">Modul Fitur</a>
                 <a href="#konsep-aplikasi" class="hover:text-teal-700 transition-colors">Mockup Tampilan</a>
@@ -175,7 +175,7 @@
              x-cloak 
              @click.away="mobileMenuOpen = false" 
              class="md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 font-bold text-xs text-slate-800 shadow-xl">
-            <a href="{{ route('home') }}" class="block py-2 border-b border-slate-100 text-teal-800 font-extrabold">🌐 Website Sekolah (Profil)</a>
+            <a href="{{ route('home') }}" class="block py-2 border-b border-slate-100 text-teal-800 font-extrabold">Website Sekolah (Profil)</a>
             <a href="#fitur" @click="mobileMenuOpen = false" class="block py-2 border-b border-slate-100 hover:text-teal-700">Modul Fitur</a>
             <a href="#konsep-aplikasi" @click="mobileMenuOpen = false" class="block py-2 border-b border-slate-100 hover:text-teal-700">Mockup Tampilan</a>
             @if(($settings['show_sales_section'] ?? '1') === '1')
@@ -364,12 +364,12 @@
                     <button @click="activeConceptTab = 'hp'" 
                             :class="{ 'bg-teal-700 text-white shadow-md': activeConceptTab === 'hp', 'text-slate-300 hover:text-white': activeConceptTab !== 'hp' }"
                             class="px-5 py-2.5 rounded-xl transition-all">
-                        📱 Smartphone Mobile App
+                        Smartphone Mobile App
                     </button>
                     <button @click="activeConceptTab = 'laptop'" 
                             :class="{ 'bg-teal-700 text-white shadow-md': activeConceptTab === 'laptop', 'text-slate-300 hover:text-white': activeConceptTab !== 'laptop' }"
                             class="px-5 py-2.5 rounded-xl transition-all">
-                        💻 Laptop Desktop Admin
+                        Laptop Desktop Admin
                     </button>
                 </div>
             </div>
@@ -392,7 +392,7 @@
                                         <img src="/images/mockup_mobile_1.png" alt="Mobile Photo Mockup Parent App" class="w-full h-[410px] object-cover rounded-2xl shadow-md" onerror="this.onerror=null; this.src='/images/hero_mobile_mockup_3d.png';">
                                     </div>
                                     <div class="p-4 bg-white border-t border-slate-100">
-                                        <h4 class="font-bold text-xs text-slate-900">1. Portal Ortu &amp; Student App 📱</h4>
+                                        <h4 class="font-bold text-xs text-slate-900">1. Portal Ortu &amp; Student App </h4>
                                         <p class="text-[11px] text-slate-600">Presensi realtime, jadwal pelajaran, nilai, &amp; pengumuman.</p>
                                     </div>
                                 </div>
@@ -407,7 +407,7 @@
                                         <img src="/images/mockup_mobile_2.png" alt="Mobile Photo Mockup RFID Gate Scanner" class="w-full h-[410px] object-cover rounded-2xl shadow-md" onerror="this.onerror=null; this.src='/images/hero_mobile_mockup_3d.png';">
                                     </div>
                                     <div class="p-4 bg-white border-t border-slate-100">
-                                        <h4 class="font-bold text-xs text-slate-900">2. Gate Presensi Scanner ⏱️</h4>
+                                        <h4 class="font-bold text-xs text-slate-900">2. Gate Presensi Scanner </h4>
                                         <p class="text-[11px] text-slate-600">Absensi gerbang cepat RFID &amp; QR Code dengan notifikasi WA.</p>
                                     </div>
                                 </div>
@@ -422,7 +422,7 @@
                                         <img src="/images/mockup_mobile_3.png" alt="Mobile Photo Mockup SafeSchool App" class="w-full h-[410px] object-cover rounded-2xl shadow-md" onerror="this.onerror=null; this.src='/images/hero_mobile_mockup_3d.png';">
                                     </div>
                                     <div class="p-4 bg-white border-t border-slate-100">
-                                        <h4 class="font-bold text-xs text-rose-900">3. SafeSchool Anti-Bullying 🚨</h4>
+                                        <h4 class="font-bold text-xs text-rose-900">3. SafeSchool Anti-Bullying </h4>
                                         <p class="text-[11px] text-slate-600">Tombol panic alarm darurat siswa &amp; laporan insiden rahasia.</p>
                                     </div>
                                 </div>
@@ -437,7 +437,7 @@
                                         <img src="/images/mockup_mobile_4.png" alt="Mobile Photo Mockup POS Kantin" class="w-full h-[410px] object-cover rounded-2xl shadow-md" onerror="this.onerror=null; this.src='/images/hero_mobile_mockup_3d.png';">
                                     </div>
                                     <div class="p-4 bg-white border-t border-slate-100">
-                                        <h4 class="font-bold text-xs text-slate-900">4. POS Kantin Cashless Kiosk 🛒</h4>
+                                        <h4 class="font-bold text-xs text-slate-900">4. POS Kantin Cashless Kiosk </h4>
                                         <p class="text-[11px] text-slate-600">Transaksi jajan saldo kartu RFID &amp; batasan limit harian ortu.</p>
                                     </div>
                                 </div>
@@ -452,7 +452,7 @@
                                         <img src="/images/mockup_mobile_5.png" alt="Mobile Photo Mockup Mutabaah BPI" class="w-full h-[410px] object-cover rounded-2xl shadow-md" onerror="this.onerror=null; this.src='/images/hero_mobile_mockup_3d.png';">
                                     </div>
                                     <div class="p-4 bg-white border-t border-slate-100">
-                                        <h4 class="font-bold text-xs text-purple-900">5. Mutaba'ah BPI &amp; Karakter 📖</h4>
+                                        <h4 class="font-bold text-xs text-purple-900">5. Mutaba'ah BPI &amp; Karakter </h4>
                                         <p class="text-[11px] text-slate-600">Jurnal ibadah harian (Sholat 5 waktu, Dhuha, Tilawah, &amp; Hafalan).</p>
                                     </div>
                                 </div>
@@ -485,7 +485,7 @@
                                         <img src="/images/mockup_desktop_1.png" alt="Laptop Photo Mockup Executive Dashboard" class="w-full h-[360px] rounded-2xl object-cover shadow-sm">
                                     </div>
                                     <div class="p-4 bg-white border-t border-slate-100">
-                                        <h4 class="font-bold text-xs text-slate-900">1. Executive Dashboard Multi-Unit 🏢</h4>
+                                        <h4 class="font-bold text-xs text-slate-900">1. Executive Dashboard Multi-Unit </h4>
                                         <p class="text-[11px] text-slate-600">Statistik realtime siswa, guru, SPP, tabungan, &amp; presensi gate.</p>
                                     </div>
                                 </div>
@@ -503,7 +503,7 @@
                                         <img src="/images/mockup_desktop_2.png" alt="Laptop Photo Mockup Keuangan SPP" class="w-full h-[360px] rounded-2xl object-cover shadow-sm">
                                     </div>
                                     <div class="p-4 bg-white border-t border-slate-100">
-                                        <h4 class="font-bold text-xs text-slate-900">2. Keuangan SPP &amp; Akuntansi COA 💳</h4>
+                                        <h4 class="font-bold text-xs text-slate-900">2. Keuangan SPP &amp; Akuntansi COA </h4>
                                         <p class="text-[11px] text-slate-600">Tagihan otomatis, kwitansi PDF, &amp; laporan keuangan sekolah.</p>
                                     </div>
                                 </div>
@@ -521,7 +521,7 @@
                                         <img src="/images/mockup_desktop_3.png" alt="Laptop Photo Mockup Academic E-Rapor" class="w-full h-[360px] rounded-2xl object-cover shadow-sm">
                                     </div>
                                     <div class="p-4 bg-white border-t border-slate-100">
-                                        <h4 class="font-bold text-xs text-slate-900">3. Akademik &amp; E-Rapor Merdeka 🎓</h4>
+                                        <h4 class="font-bold text-xs text-slate-900">3. Akademik &amp; E-Rapor Merdeka </h4>
                                         <p class="text-[11px] text-slate-600">Input nilai guru, leger nilai, &amp; pencetakan rapor PDF terstruktur.</p>
                                     </div>
                                 </div>
@@ -539,7 +539,7 @@
                                         <img src="/images/mockup_desktop_4.png" alt="Laptop Photo Mockup Anti-Bullying" class="w-full h-[360px] rounded-2xl object-cover shadow-sm">
                                     </div>
                                     <div class="p-4 bg-white border-t border-slate-100">
-                                        <h4 class="font-bold text-xs text-rose-900">4. Satgas Anti-Bullying Control 🚨</h4>
+                                        <h4 class="font-bold text-xs text-rose-900">4. Satgas Anti-Bullying Control </h4>
                                         <p class="text-[11px] text-slate-600">Command Center geolokasi panic alarm &amp; alur investigasi insiden.</p>
                                     </div>
                                 </div>
@@ -557,7 +557,7 @@
                                         <img src="/images/mockup_desktop_5.png" alt="Laptop Photo Mockup Alumni" class="w-full h-[360px] rounded-2xl object-cover shadow-sm">
                                     </div>
                                     <div class="p-4 bg-white border-t border-slate-100">
-                                        <h4 class="font-bold text-xs text-slate-900">5. Alumni &amp; Tracer Study 🎓</h4>
+                                        <h4 class="font-bold text-xs text-slate-900">5. Alumni &amp; Tracer Study </h4>
                                         <p class="text-[11px] text-slate-600">Direktori alumni, tracer study PTN, &amp; legalisir e-ijazah QR Code.</p>
                                     </div>
                                 </div>

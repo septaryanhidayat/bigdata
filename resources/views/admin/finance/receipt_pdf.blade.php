@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <title>Kwitansi Pembayaran SPP - {{ $payment->receipt_number }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -49,9 +49,7 @@
     <!-- Top Action Bar (Hidden on print) -->
     <div class="no-print max-w-3xl mx-auto mb-6 p-4 rounded-2xl bg-slate-900 text-white flex items-center justify-between shadow-xl">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 font-black text-lg flex items-center justify-center shadow-md">
-                🧾
-            </div>
+            
             <div>
                 <h4 class="font-black text-sm text-white">Kwitansi Resmi Pembayaran SPP</h4>
                 <p class="text-xs text-slate-300 font-medium">No. Kwitansi: <span class="font-mono text-amber-300 font-bold">{{ $payment->receipt_number }}</span></p>
@@ -59,7 +57,7 @@
         </div>
         <div class="flex items-center gap-2">
             <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-lg transition-all flex items-center gap-1.5">
-                <span>🖨️</span> Cetak Kwitansi
+                Cetak Kwitansi
             </button>
         </div>
     </div>

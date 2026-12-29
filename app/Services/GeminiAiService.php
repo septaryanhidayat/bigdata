@@ -318,8 +318,8 @@ ATURAN BALASAN WHATSAPP:
 3. Hanya jawab pertanyaan seputar SIT Robbani (Pendaftaran SPMB/PPDB, Biaya SPP, Jenjang TKIT/SDIT/SMPIT/SMAIT, Jadwal, Fasilitas, dan Alamat di Indralaya Ogan Ilir).
 4. Gunakan istilah 'siswa' (bukan santri). Sapaan guru untuk jenjang TK adalah 'Amah' dan 'Ustadz', sedangkan untuk SD, SMP, dan SMA adalah 'Bunda' dan 'Ustadz'.
 5. Di akhir balasan selalu sertakan:
-   📞 *Hotline WhatsApp Admin:* 0811-747-472
-   🌐 *Website Pendaftaran:* https://sitrobbani.sch.id/spmb";
+   *Hotline WhatsApp Admin:* 0811-747-472
+   *Website Pendaftaran:* https://sitrobbani.sch.id/spmb";
 
         $prompt = "DATA RESMI SIT ROBBANI:\n" . $context['systemContext'] . "\n" . $context['documentContext'] . "\n\nPesan Masuk dari Orang Tua / Wali Siswa: " . $incomingMessage;
 
@@ -330,6 +330,6 @@ ATURAN BALASAN WHATSAPP:
         }
 
         // Fast fallback if Gemini is offline
-        return "Assalamu'alaikum Warahmatullahi Wabarakatuh Bapak/Ibu. 🙏\n\nTerima kasih telah menghubungi *SIT Robbani Ogan Ilir*. Pendaftaran SPMB Online T.A. 2026/2027 telah dibuka resmi untuk jenjang *KB/TKIT, SDIT, SMPIT, dan SMAIT*.\n\n🌐 *Portal SPMB:* https://sitrobbani.sch.id/spmb\n📞 *Hotline Panitia:* 0811-747-472\n\nAda yang dapat kami bantu lebih lanjut?";
+        return "Assalamu'alaikum Warahmatullahi Wabarakatuh Bapak/Ibu. \n\nTerima kasih telah menghubungi *SIT Robbani Ogan Ilir*. Pendaftaran SPMB Online T.A. 2026/2027 telah dibuka resmi untuk jenjang *KB/TKIT, SDIT, SMPIT, dan SMAIT*.\n\n*Portal SPMB:* https://sitrobbani.sch.id/spmb\n*Hotline Panitia:* 0811-747-472\n\nAda yang dapat kami bantu lebih lanjut?";
     }
 }

@@ -5,8 +5,8 @@
 
 @section('content')
 <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+        <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
             <span>Informasi</span>
@@ -14,7 +14,7 @@
             <span class="text-amber-300 font-semibold">Agenda Kegiatan</span>
         </nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Agenda Akademik &amp; Kegiatan</h1>
-        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl">
+        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl mx-auto sm:mx-0">
             Jadwal kegiatan belajar mengajar, asesmen digital, supercamp tahfidz, dan acara resmi SIT Robbani Ogan Ilir.
         </p>
     </div>
@@ -24,7 +24,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-8 space-y-5">
             @forelse($agendaList ?? [] as $ag)
-                <div class="bg-white dark:bg-[#111a2e] p-6 rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row gap-5 transition">
+                <div class="bg-white dark:bg-[#111a2e] p-6 rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5 transition">
                     <div class="bg-emerald-50 dark:bg-slate-800 border-2 border-emerald-200 dark:border-emerald-700/60 rounded-2xl p-4 text-center flex flex-col items-center justify-center shrink-0 w-24 h-24">
                         <span class="text-3xl font-black text-[#00843d] dark:text-emerald-400 leading-none">{{ $ag['date_day'] ?? '-' }}</span>
                         <span class="text-xs uppercase font-extrabold text-gray-700 dark:text-slate-300 mt-1">{{ $ag['date_month'] ?? '' }}</span>
@@ -37,7 +37,7 @@
                         <h2 class="text-base sm:text-lg font-extrabold text-gray-900 dark:text-white leading-snug">
                             {{ $ag['title'] ?? '' }}
                         </h2>
-                        <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-slate-400">
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-1 text-xs text-gray-500 dark:text-slate-400">
                             @if(!empty($ag['time']))
                                 <span><i class="fa-regular fa-clock text-[#00843d] mr-1.5"></i>{{ $ag['time'] }}</span>
                             @endif

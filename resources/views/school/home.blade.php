@@ -1,7 +1,7 @@
 @extends('school.layouts.master')
 
 @section('title', ($settings['school_name'] ?? 'SIT Robbani Ogan Ilir') . ' | Website Resmi SIT Robbani Ogan Ilir')
-@section('meta_description', $settings['hero_desc'] ?? 'Official Website Sekolah Islam Terpadu (SIT) Robbani Ogan Ilir (KB/TKIT, SDIT, SMPIT, SMAIT) - Yayasan Generasi Robbani Sumatera Selatan.')
+@section('meta_description', $settings['hero_desc'] ?? 'Official Website Sekolah Islam Terpadu (SIT) Robbani Ogan Ilir (KB/TKIT, SD IT, SMP IT, SMA IT Plus Robbani) - Yayasan Generasi Robbani Sumatera Selatan.')
 
 @push('head_meta')
     <link rel="preload" as="image" href="{{ !empty($settings['hero_bg_image']) ? str_replace(' ', '%20', $settings['hero_bg_image']) : asset('uploads/cms/hero_bg_6a7f4563c3595_1786725731.webp') }}" fetchpriority="high">
@@ -77,7 +77,10 @@
         : '/images/sughesti_wulandari.webp';
 
     $phoneDigits = preg_replace('/[^0-9]/', '', $settings['contact_phone'] ?? '0811747472');
-    $waDigits = str_starts_with($phoneDigits, '0') ? ('62' . substr($phoneDigits, 1)) : ($phoneDigits ?: '62811747472');
+    $waRaw = preg_replace('/[^0-9]/', '', $settings['contact_whatsapp'] ?? '');
+    $waDigits = !empty($waRaw)
+        ? (str_starts_with($waRaw, '0') ? ('62' . substr($waRaw, 1)) : $waRaw)
+        : (str_starts_with($phoneDigits, '0') ? ('62' . substr($phoneDigits, 1)) : ($phoneDigits ?: '62811747472'));
 @endphp
 
 {{-- ========================================================
@@ -100,7 +103,7 @@
                 </div>
 
                 <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-tight drop-shadow-xl">
-                    {!! $settings['hero_title'] ?? 'Sekolah Islam Terpadu Robbani Ogan Ilir' !!}
+                    {!! \App\Services\HtmlSanitizer::cleanRichHtml($settings['hero_title'] ?? 'Sekolah Islam Terpadu Robbani Ogan Ilir') !!}
                 </h1>
 
                 <p class="text-xs sm:text-base lg:text-lg text-gray-100 font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed drop-shadow">
@@ -191,7 +194,7 @@
                     ];
 
                     this.isAdzanNow = order.some(o => Math.abs(cur - this.toSec(o.time)) <= 45);
-                    let nextIdx = order.findIndex(o => this.toSec(o.time) > cur);
+                    let nextIdx = order.findIndex(o => this.toSec(o.time) >cur);
                     let prevSec, nextSec;
                     if (nextIdx === -1) {
                         this.nextPrayerKey = order[0].key;
@@ -310,7 +313,7 @@
 </section>
 
 {{-- ========================================================
-     SECTION 2: FLOATING QUICK MENU (Mirrored from PPRU: 8 Cards)
+     SECTION 2: FLOATING QUICK MENU (Dynamic CRUD via Admin CMS)
      ======================================================== --}}
 <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-30 -mt-8 sm:-mt-10 mb-8 sm:mb-12 reveal-fade-up">
     <div class="bg-white dark:bg-[#111a2e] rounded-3xl shadow-2xl border border-gray-100 dark:border-slate-800 p-4 sm:p-6 md:p-7">
@@ -318,42 +321,51 @@
             <div class="text-center sm:text-left">
                 <h2 class="text-base sm:text-lg font-black text-gray-900 dark:text-white tracking-tight flex items-center justify-center sm:justify-start gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-[#00843d] inline-block animate-pulse"></span>
-                    <span>Menu Utama &amp; Akses Cepat SIT Robbani</span>
+                    <span>{{ $settings['quick_menu_title'] ?? 'Menu Utama & Akses Cepat SIT Robbani' }}</span>
                 </h2>
-                <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">Navigasi langsung ke halaman khusus informasi, pendaftaran, galeri, dan layanan sekolah</p>
+                <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">{{ $settings['quick_menu_subtitle'] ?? 'Navigasi langsung ke halaman khusus informasi, pendaftaran, galeri, dan layanan sekolah' }}</p>
             </div>
             <div class="flex items-center justify-center sm:justify-end">
-                <a href="{{ route('school.layanan') }}"
+                <a href="{{ $settings['quick_menu_cta_url'] ?? route('school.layanan') }}"
                    class="bg-gradient-to-r from-[#00843d] to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-xs font-black px-4 py-2.5 rounded-full transition shadow inline-flex items-center space-x-1.5">
                     <i class="fa-solid fa-handshake-angle text-[11px]"></i>
-                    <span>Portal Layanan Terpadu</span>
+                    <span>{{ $settings['quick_menu_cta_text'] ?? 'Portal Layanan Terpadu' }}</span>
                 </a>
             </div>
         </div>
 
         @php
-            $quickMenus = [
-                ['name' => 'SPMB Online', 'icon' => 'fa-solid fa-graduation-cap', 'url' => route('school.spmb')],
-                ['name' => 'Profil', 'icon' => 'fa-solid fa-landmark-dome', 'url' => route('school.profil')],
-                ['name' => 'Unit Sekolah', 'icon' => 'fa-solid fa-building-columns', 'url' => route('school.unit.index')],
-                ['name' => 'Fasilitas', 'icon' => 'fa-solid fa-layer-group', 'url' => route('school.fasilitas')],
-                ['name' => 'Berita', 'icon' => 'fa-solid fa-newspaper', 'url' => route('school.berita')],
-                ['name' => 'Galeri Foto', 'icon' => 'fa-regular fa-images', 'url' => route('school.galeri')],
-                ['name' => 'Galeri Video', 'icon' => 'fa-brands fa-youtube', 'url' => route('school.video')],
-                ['name' => 'E-SPP (ARSI)', 'icon' => 'fa-solid fa-credit-card', 'url' => route('school.espp')],
+            $qmItems = !empty($quickMenus) && is_array($quickMenus) ? $quickMenus : (new \App\Http\Controllers\SchoolWebsiteController())->getQuickMenus();
+            $qmColorMap = [
+                'amber' => 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400',
+                'blue' => 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800 text-sky-600 dark:text-sky-400',
+                'teal' => 'bg-teal-50 dark:bg-teal-950/60 border-teal-200 dark:border-teal-800 text-teal-600 dark:text-teal-400',
+                'purple' => 'bg-purple-50 dark:bg-purple-950/60 border-purple-200 dark:border-purple-800 text-purple-600 dark:text-purple-400',
+                'rose' => 'bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400',
+                'emerald' => 'bg-emerald-50 dark:bg-slate-800 border-emerald-200 dark:border-slate-700 text-[#00843d] dark:text-emerald-400',
             ];
         @endphp
 
-        <div class="grid grid-cols-4 md:grid-cols-8 gap-2.5 sm:gap-3 text-center">
-            @foreach($quickMenus as $qm)
-                <a href="{{ $qm['url'] }}"
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2.5 sm:gap-3 text-center">
+            @foreach($qmItems as $qm)
+                @php
+                    $qmBadgeCls = $qmColorMap[$qm['color'] ?? 'emerald'] ?? $qmColorMap['emerald'];
+                @endphp
+                <a href="{{ $qm['url'] ?? '/' }}"
                    class="group w-full flex flex-col items-center justify-between text-center p-2.5 sm:py-3.5 sm:px-2 rounded-2xl border border-slate-200/90 dark:border-slate-700 hover:border-[#00843d] bg-white dark:bg-slate-900 hover:bg-gradient-to-b hover:from-[#00632e] hover:to-emerald-950 shadow-xs hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 min-h-[96px] sm:min-h-[108px]">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 text-[#00843d] dark:text-emerald-400 group-hover:bg-[#00843d] group-hover:text-white group-hover:border-emerald-400 flex items-center justify-center mx-auto mb-1.5 shadow-xs group-hover:scale-110 transition-all">
-                        <i class="{{ $qm['icon'] }} text-base sm:text-lg"></i>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border {{ $qmBadgeCls }} group-hover:bg-[#00843d] group-hover:text-white group-hover:border-emerald-400 flex items-center justify-center mx-auto mb-1.5 shadow-xs group-hover:scale-110 transition-all">
+                        <i class="{{ $qm['icon'] ?? 'fa-solid fa-compass' }} text-base sm:text-lg"></i>
                     </div>
-                    <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 dark:text-slate-100 group-hover:text-white leading-tight block w-full transition-colors">
-                        {{ $qm['name'] }}
-                    </span>
+                    <div class="w-full">
+                        <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 dark:text-slate-100 group-hover:text-white leading-tight block w-full transition-colors">
+                            {{ $qm['title'] ?? ($qm['name'] ?? 'Menu') }}
+                        </span>
+                        @if(!empty($qm['subtitle']))
+                        <span class="text-[9px] text-slate-400 group-hover:text-emerald-200 leading-tight hidden sm:block truncate mt-0.5">
+                            {{ $qm['subtitle'] }}
+                        </span>
+                        @endif
+                    </div>
                 </a>
             @endforeach
         </div>
@@ -361,7 +373,7 @@
 </div>
 
 {{-- ========================================================
-     SECTION 3: TRISULA KEUNGGULAN SIT ROBBANI (Pure White)
+     SECTION 3: TRISULA KEUNGGULAN SIT ROBBANI (Dynamic via CMS)
      ======================================================== --}}
 <section class="w-full bg-white dark:bg-[#0b1120] py-14 sm:py-20 border-b border-slate-200/80 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
@@ -377,63 +389,41 @@
             </p>
         </div>
 
+        @php
+            $pillarsToRender = (!empty($homePillars) && is_array($homePillars))
+                ? $homePillars
+                : (new \App\Http\Controllers\SchoolWebsiteController())->getHomePillars();
+            $pillarThemes = [
+                ['hover' => 'hover:border-sky-500', 'icon_bg' => 'bg-gradient-to-br from-sky-500 to-blue-600 text-white', 'text' => 'text-sky-700 dark:text-sky-400', 'footer' => 'Ekosistem Digital Terpadu'],
+                ['hover' => 'hover:border-[#00843d]', 'icon_bg' => 'bg-gradient-to-br from-[#00843d] to-emerald-600 text-white', 'text' => 'text-[#00843d] dark:text-emerald-400', 'footer' => 'BPI & Pembiasaan Harian'],
+                ['hover' => 'hover:border-amber-400', 'icon_bg' => 'bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950', 'text' => 'text-amber-700 dark:text-amber-400', 'footer' => 'Hafalan Mutqin & Tartil'],
+            ];
+        @endphp
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            <div class="bg-slate-50 dark:bg-[#111a2e] rounded-3xl p-7 sm:p-8 border border-slate-200/90 dark:border-slate-800 hover:border-sky-500 transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group shadow-xs hover:shadow-xl reveal-fade-up delay-1">
-                <div class="space-y-4">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
-                        <i class="fa-solid fa-laptop-code"></i>
+            @foreach($pillarsToRender as $pIdx => $pl)
+                @php
+                    $pt = $pillarThemes[$pIdx % count($pillarThemes)];
+                @endphp
+                <div class="bg-slate-50 dark:bg-[#111a2e] rounded-3xl p-7 sm:p-8 border border-slate-200/90 dark:border-slate-800 {{ $pt['hover'] }} transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group shadow-xs hover:shadow-xl text-center sm:text-left reveal-fade-up delay-{{ ($pIdx % 3) + 1 }}">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl {{ $pt['icon_bg'] }} flex items-center justify-center text-2xl shadow-lg mx-auto sm:mx-0 group-hover:scale-110 transition">
+                            <i class="{{ $pl['icon'] ?? 'fa-solid fa-star' }}"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-wider {{ $pt['text'] }} block">{{ $pl['badge'] ?? 'Pilar Utama' }}</span>
+                            <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">{{ $pl['title'] ?? '' }}</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
+                            {{ $pl['desc'] ?? '' }}
+                        </p>
                     </div>
-                    <div>
-                        <span class="text-[10px] font-black uppercase tracking-wider text-sky-700 dark:text-sky-400 block">Pilar I • Sains &amp; Digital</span>
-                        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">Jago IT</h3>
+                    <div class="pt-5 mt-6 border-t border-slate-200/80 dark:border-slate-700 flex items-center justify-center sm:justify-between gap-2 text-xs font-bold {{ $pt['text'] }}">
+                        <span>{{ $pl['footer'] ?? $pt['footer'] }}</span>
+                        <i class="fa-solid fa-circle-check"></i>
                     </div>
-                    <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
-                        Integrasi teknologi pendidikan digital (E-Learning, E-Library, E-SPP, Presensi RFID), laboratorium komputer modern, literasi digital, serta pembinaan prestasi sains dan teknologi.
-                    </p>
                 </div>
-                <div class="pt-5 mt-6 border-t border-slate-200/80 dark:border-slate-700 flex items-center justify-between text-xs font-bold text-sky-700 dark:text-sky-400">
-                    <span>Ekosistem Digital Terpadu</span>
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-            </div>
-
-            <div class="bg-slate-50 dark:bg-[#111a2e] rounded-3xl p-7 sm:p-8 border border-slate-200/90 dark:border-slate-800 hover:border-[#00843d] transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group shadow-xs hover:shadow-xl reveal-fade-up delay-2">
-                <div class="space-y-4">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#00843d] to-emerald-600 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
-                    </div>
-                    <div>
-                        <span class="text-[10px] font-black uppercase tracking-wider text-[#00843d] dark:text-emerald-400 block">Pilar II • Karakter &amp; Adab</span>
-                        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">Mandiri</h3>
-                    </div>
-                    <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
-                        Penguatan karakter melalui Bina Pribadi Islami (BPI), pembiasaan sholat berjamaah, adab harian, kepanduan JSIT, dan program mabit untuk membentuk kemandirian murid.
-                    </p>
-                </div>
-                <div class="pt-5 mt-6 border-t border-slate-200/80 dark:border-slate-700 flex items-center justify-between text-xs font-bold text-[#00843d] dark:text-emerald-400">
-                    <span>BPI &amp; Pembiasaan Harian</span>
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-            </div>
-
-            <div class="bg-slate-50 dark:bg-[#111a2e] rounded-3xl p-7 sm:p-8 border border-slate-200/90 dark:border-slate-800 hover:border-amber-400 transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group shadow-xs hover:shadow-xl reveal-fade-up delay-3">
-                <div class="space-y-4">
-                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
-                        <i class="fa-solid fa-book-quran"></i>
-                    </div>
-                    <div>
-                        <span class="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400 block">Pilar III • Tahfidz &amp; Al-Qur'an</span>
-                        <h3 class="text-xl font-black text-gray-900 dark:text-white mt-1">Pinter Ngaji</h3>
-                    </div>
-                    <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
-                        Pembinaan tahsin dan tahfidzul Qur'an terstruktur dengan metode talaqqi, target hafalan bertahap dari Juz 30 hingga Juz 1–5, serta pendampingan guru Qur'an bersertifikat.
-                    </p>
-                </div>
-                <div class="pt-5 mt-6 border-t border-slate-200/80 dark:border-slate-700 flex items-center justify-between text-xs font-bold text-amber-700 dark:text-amber-400">
-                    <span>Hafalan Mutqin &amp; Tartil</span>
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-            </div>
+            @endforeach
         </div>
     </div>
 </section>
@@ -513,22 +503,23 @@
 </section>
 
 {{-- ========================================================
-     SECTION 5: 4 UNIT PENDIDIKAN SIT ROBBANI (Mirrored from PPRU)
+     SECTION 5: 4 UNIT PENDIDIKAN SIT ROBBANI + FOTO KEPALA SEKOLAH
+     (Connected Live to unit_profile_{code} & Schools DB)
      ======================================================== --}}
 <section class="py-16 sm:py-20 bg-slate-50 dark:bg-[#0d1527] border-y border-gray-200/80 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-fade-up">
+        <div class="flex flex-col md:flex-row items-center md:items-end justify-between text-center md:text-left gap-4 mb-10 reveal-fade-up">
             <div>
                 <div class="inline-flex items-center space-x-2 px-3 py-1 bg-emerald-100 dark:bg-emerald-950/70 text-[#00843d] dark:text-emerald-300 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
                     <i class="fa-solid fa-graduation-cap text-xs"></i>
-                    <span>Jenjang &amp; Lembaga Pendidikan</span>
+                    <span>Jenjang &amp; Pimpinan Unit Pendidikan</span>
                 </div>
                 <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-900 dark:text-white tracking-tight">
                     Unit Pendidikan SIT Robbani
                 </h2>
-                <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-400 mt-1 max-w-2xl">
-                    Pendidikan Islam terpadu berjenjang mulai dari usia dini (KB/TKIT), dasar (SDIT), menengah pertama (SMPIT), hingga menengah atas (SMAIT).
+                <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-400 mt-1 max-w-2xl mx-auto md:mx-0">
+                    Pendidikan Islam terpadu berjenjang mulai dari usia dini (KB/TKIT), dasar (SD IT), menengah pertama (SMP IT), hingga menengah atas (SMA IT Plus Robbani).
                 </p>
             </div>
             <a href="{{ route('school.unit.index') }}" class="inline-flex items-center text-xs sm:text-sm font-bold text-[#00843d] dark:text-emerald-400 hover:underline shrink-0">
@@ -537,57 +528,103 @@
             </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach(['tkit', 'sdit', 'smpit', 'smait'] as $idx => $code)
                 @php
                     $up = $unitProfiles[$code] ?? [];
                     $meta = $unitMeta[$code];
                     $schoolObj = isset($schoolsKeyed) ? ($schoolsKeyed[strtoupper($code)] ?? null) : null;
+                    $unitName = $up['name'] ?? ($code === 'smait' ? 'SMA IT Plus Robbani' : (strtoupper($code) . ' Robbani'));
+                    $unitLogo = !empty($up['logo']) ? $up['logo'] : $meta['logo'];
+                    $unitLevel = $up['level'] ?? $meta['level'];
+                    $unitBadge = $up['akreditasi'] ?? ($up['badge'] ?? $meta['badge']);
+                    $unitCategory = $up['category_type'] ?? $meta['type'];
+                    $kepsekPhoto = $up['principal_photo'] ?? '';
+                    $hasRealKepsekPhoto = !empty($kepsekPhoto) && !str_contains($kepsekPhoto, 'avatar-gray-person');
+                    $kepsekName = $up['principal_name'] ?? 'Segera Hadir';
+                    $kepsekTitle = $up['principal_title'] ?? ('Kepala ' . $unitName);
+                    $studentCount = $schoolObj ? ($schoolObj->students_count ?? 0) : ($up['students_count'] ?? 0);
+                    $teacherCount = $schoolObj ? ($schoolObj->employees_count ?? 0) : ($up['employees_count'] ?? 0);
                 @endphp
-                <div class="bg-white dark:bg-[#111a2e] rounded-3xl p-5 shadow-sm hover:shadow-xl border border-gray-200/80 dark:border-slate-800 hover:border-[#00843d]/60 transition-all duration-300 flex flex-col justify-between group transform hover:-translate-y-1.5 reveal-fade-up delay-{{ $idx + 1 }}">
+                <div class="bg-white dark:bg-[#111a2e] rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl border border-gray-200/80 dark:border-slate-800 hover:border-[#00843d]/70 transition-all duration-300 flex flex-col justify-between group transform hover:-translate-y-1.5 reveal-fade-up delay-{{ $idx + 1 }}">
                     <div>
-                        <div class="flex items-start justify-between gap-3 mb-4">
-                            <div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-800 p-1.5 shadow-sm border border-emerald-100 dark:border-slate-700 flex items-center justify-center overflow-hidden">
-                                <img src="{{ asset($meta['logo']) }}" alt="Logo {{ $up['name'] ?? strtoupper($code) }}" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='/images/logo-robbani-official.png'">
+                        {{-- Portrait Kepala Sekolah Frame (4:5) --}}
+                        <a href="{{ route('school.unit', $code) }}" class="block relative aspect-[4/5] w-full overflow-hidden bg-gradient-to-b from-[#053d1c] via-emerald-900 to-slate-950">
+                            @if($hasRealKepsekPhoto)
+                                <img src="{{ asset(ltrim($kepsekPhoto, '/')) }}"
+                                     alt="{{ $kepsekName }} - {{ $unitName }}"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-500"
+                                     onerror="this.onerror=null;this.src='/images/logo-robbani-official.png';this.className='w-24 h-24 m-auto object-contain';">
+                            @else
+                                <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative">
+                                    <div class="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:20px_20px] opacity-15"></div>
+                                    <div class="w-24 h-24 rounded-3xl bg-white/95 p-3 shadow-xl border-2 border-[#f59e0b]/60 flex items-center justify-center mb-4 relative z-10">
+                                        <img src="{{ asset(ltrim($unitLogo, '/')) }}" alt="{{ $unitName }}" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='/images/logo-robbani-official.png'">
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-[#f59e0b] text-slate-950 text-[10px] font-black uppercase tracking-wider relative z-10">
+                                        {{ $unitBadge }}
+                                    </span>
+                                    <h4 class="text-base font-black text-white mt-2.5 relative z-10">{{ $unitName }}</h4>
+                                    <p class="text-[11px] text-emerald-100/85 mt-1 relative z-10">{{ $kepsekName }}</p>
+                                </div>
+                            @endif
+
+                            {{-- Floating Top Badges --}}
+                            <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
+                                <span class="px-2.5 py-1 rounded-full bg-[#053d1c]/90 backdrop-blur-xs text-white border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider shadow">
+                                    <i class="fa-solid fa-certificate text-[#fcd116] mr-1"></i>{{ $unitBadge }}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/95 text-slate-900 text-[10px] font-extrabold uppercase tracking-wider shadow">
+                                    {{ $unitCategory }}
+                                </span>
                             </div>
-                            <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider {{ $meta['tag_class'] }}">
-                                {{ $meta['type'] }}
-                            </span>
-                        </div>
+                        </a>
 
-                        <div class="mb-2">
-                            <span class="text-[11px] font-black text-[#f59e0b] uppercase tracking-wider">{{ $meta['level'] }}</span>
-                            <h3 class="text-base font-black text-gray-900 dark:text-white group-hover:text-[#00843d] dark:group-hover:text-emerald-400 transition leading-snug">
-                                <a href="{{ route('school.unit', $code) }}">
-                                    {{ $up['name'] ?? strtoupper($code) . ' Robbani' }}
-                                </a>
-                            </h3>
-                        </div>
-
-                        <div class="inline-flex items-center space-x-1 px-2 py-0.5 bg-gray-100 dark:bg-slate-800 rounded-md text-[10px] font-bold text-gray-700 dark:text-slate-300 mb-3">
-                            <i class="fa-solid fa-certificate text-amber-500 text-[10px]"></i>
-                            <span>{{ $meta['badge'] }}</span>
-                        </div>
-
-                        <p class="text-xs text-gray-600 dark:text-slate-300 line-clamp-3 leading-relaxed mb-3">
-                            {{ $up['desc'] ?? '' }}
-                        </p>
-
-                        @if($schoolObj)
-                            <div class="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400 pb-3">
-                                <span><i class="fa-solid fa-users text-[#00843d] mr-1"></i>{{ $schoolObj->students_count ?? 0 }} Siswa</span>
-                                <span><i class="fa-solid fa-chalkboard-user text-amber-500 mr-1"></i>{{ $schoolObj->employees_count ?? 0 }} Guru</span>
+                        {{-- Card Body --}}
+                        <div class="p-5 space-y-3 text-center sm:text-left">
+                            <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 p-1.5 shadow-xs border border-emerald-100 dark:border-slate-700 flex items-center justify-center shrink-0">
+                                    <img src="{{ asset(ltrim($unitLogo, '/')) }}" alt="Logo {{ $unitName }}" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='/images/logo-robbani-official.png'">
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-black text-[#f59e0b] uppercase tracking-wider block">{{ $unitLevel }}</span>
+                                    <h3 class="text-base font-black text-gray-900 dark:text-white group-hover:text-[#00843d] dark:group-hover:text-emerald-400 transition leading-snug">
+                                        <a href="{{ route('school.unit', $code) }}">{{ $unitName }}</a>
+                                    </h3>
+                                </div>
                             </div>
-                        @endif
+
+                            {{-- Kepala Sekolah Box --}}
+                            <div class="p-2.5 rounded-2xl bg-emerald-50/70 dark:bg-slate-900/90 border border-emerald-100 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-2 sm:gap-2.5 text-center sm:text-left">
+                                <div class="w-8 h-8 rounded-xl bg-[#00843d] text-white flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="block text-[9px] font-bold uppercase tracking-wider text-[#00843d] dark:text-emerald-400 truncate">{{ $kepsekTitle }}</span>
+                                    <span class="block text-xs font-extrabold text-gray-900 dark:text-white truncate">{{ $kepsekName }}</span>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-gray-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                                {{ $up['desc'] ?? '' }}
+                            </p>
+
+                            <div class="flex items-center justify-center sm:justify-between gap-4 text-[11px] font-semibold text-slate-500 dark:text-slate-400 pt-1">
+                                <span><i class="fa-solid fa-users text-[#00843d] mr-1"></i>{{ $studentCount }} Murid</span>
+                                <span><i class="fa-solid fa-chalkboard-user text-amber-500 mr-1"></i>{{ $teacherCount }} Pendidik</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="pt-3.5 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                        <a href="{{ route('school.unit', $code) }}" class="text-xs font-bold text-[#00843d] dark:text-emerald-400 hover:underline flex items-center">
-                            <span>Detail &amp; Portal Unit</span>
-                            <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                    <div class="px-5 py-3.5 bg-gray-50/80 dark:bg-slate-900/60 border-t border-gray-100 dark:border-slate-800 flex items-center justify-center sm:justify-between gap-3">
+                        <a href="{{ route('school.unit', $code) }}" class="text-xs font-extrabold text-[#00843d] dark:text-emerald-400 hover:underline inline-flex items-center">
+                            <span>Portal Unit</span>
+                            <i class="fa-solid fa-arrow-right ml-1.5 text-[10px]"></i>
                         </a>
-                        <a href="{{ route('school.spmb', ['unit' => $code]) }}" class="w-8 h-8 rounded-full bg-[#00843d] hover:bg-emerald-800 text-white flex items-center justify-center text-xs shadow-xs transition" title="Daftar SPMB {{ strtoupper($code) }}">
-                            <i class="fa-solid fa-user-plus"></i>
+                        <a href="{{ route('school.spmb', ['unit' => $code]) }}" class="px-3 py-1.5 rounded-full bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 font-black text-[11px] shadow-xs transition inline-flex items-center gap-1" title="Daftar SPMB {{ $unitName }}">
+                            <i class="fa-solid fa-graduation-cap text-[10px]"></i>
+                            <span>Daftar SPMB</span>
                         </a>
                     </div>
                 </div>
@@ -631,34 +668,39 @@
                 {{ $settings['ppdb_status'] ?? 'SPMB 2026/2027 Telah Dibuka' }}
             </span>
             <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-                Sistem Penerimaan Murid Baru (SPMB)
+                {{ $settings['ppdb_title'] ?? 'Sistem Penerimaan Murid Baru (SPMB)' }}
             </h2>
             <p class="text-xs sm:text-base text-gray-300 mt-3 max-w-2xl mx-auto leading-relaxed">
-                {{ $settings['ppdb_desc'] ?? 'Ayo menjadi bagian dari SIT Robbani Ogan Ilir untuk jenjang KB/TKIT, SDIT, SMPIT, dan SMAIT melalui pendaftaran online.' }}
+                {{ $settings['ppdb_desc'] ?? 'Ayo menjadi bagian dari SIT Robbani Ogan Ilir untuk jenjang KB/TKIT, SD IT, SMP IT, dan SMA IT Plus Robbani melalui pendaftaran online.' }}
             </p>
             <div class="w-16 h-1 bg-[#f59e0b] mx-auto mt-4 rounded-full"></div>
         </div>
 
+        @php
+            $spmbStepsRender = (!empty($homeSpmbSteps) && is_array($homeSpmbSteps))
+                ? $homeSpmbSteps
+                : (new \App\Http\Controllers\SchoolWebsiteController())->getHomeSpmbSteps();
+            $stepBadgeStyles = [
+                'bg-emerald-500/20 text-emerald-400 border-emerald-500',
+                'bg-amber-400/20 text-amber-300 border-amber-400',
+                'bg-sky-400/20 text-sky-300 border-sky-400',
+            ];
+        @endphp
+
         <div class="bg-gray-800/60 rounded-3xl p-6 sm:p-8 border border-gray-700/70 reveal-fade-up">
             <h3 class="text-center font-bold text-sm sm:text-base text-gray-200 mb-6">
-                Alur Pendaftaran Murid Baru dalam 3 Langkah Praktis
+                Alur Pendaftaran Murid Baru dalam {{ count($spmbStepsRender) }} Langkah Praktis
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                @foreach($spmbStepsRender as $stIdx => $stItem)
                 <div class="flex flex-col items-center space-y-2">
-                    <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500 flex items-center justify-center font-black text-lg">1</div>
-                    <h4 class="font-bold text-sm text-white">Isi Formulir Online</h4>
-                    <p class="text-xs text-gray-400 max-w-xs">Lengkapi biodata calon murid dan orang tua serta unggah berkas persyaratan melalui portal SPMB.</p>
+                    <div class="w-12 h-12 rounded-full border {{ $stepBadgeStyles[$stIdx % count($stepBadgeStyles)] }} flex items-center justify-center font-black text-lg">
+                        {{ $stIdx + 1 }}
+                    </div>
+                    <h4 class="font-bold text-sm text-white">{{ $stItem['title'] ?? '' }}</h4>
+                    <p class="text-xs text-gray-400 max-w-xs">{{ $stItem['desc'] ?? '' }}</p>
                 </div>
-                <div class="flex flex-col items-center space-y-2">
-                    <div class="w-12 h-12 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400 flex items-center justify-center font-black text-lg">2</div>
-                    <h4 class="font-bold text-sm text-white">Observasi &amp; Wawancara</h4>
-                    <p class="text-xs text-gray-400 max-w-xs">Mengikuti jadwal observasi kesiapan belajar, pengenalan Al-Qur'an, dan wawancara orang tua.</p>
-                </div>
-                <div class="flex flex-col items-center space-y-2">
-                    <div class="w-12 h-12 rounded-full bg-sky-400/20 text-sky-300 border border-sky-400 flex items-center justify-center font-black text-lg">3</div>
-                    <h4 class="font-bold text-sm text-white">Pengumuman &amp; Daftar Ulang</h4>
-                    <p class="text-xs text-gray-400 max-w-xs">Cek status kelulusan secara online, unduh kartu bukti pendaftaran, dan lakukan daftar ulang.</p>
-                </div>
+                @endforeach
             </div>
             <div class="pt-7 mt-6 border-t border-gray-700/70 flex flex-wrap items-center justify-center gap-3.5">
                 <a href="{{ route('school.spmb.form') }}" class="bg-gradient-to-r from-[#f59e0b] to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black text-xs sm:text-sm px-8 py-3 rounded-full shadow-xl transition transform hover:scale-105">
@@ -722,7 +764,7 @@
                                 @endif
                             </div>
                         </div>
-                        <div class="p-5 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div class="p-5 sm:p-7 flex-1 flex flex-col justify-between text-center sm:text-left">
                             <div class="space-y-2.5">
                                 <h3 class="text-lg sm:text-2xl font-black text-gray-900 dark:text-white group-hover:text-[#00843d] dark:group-hover:text-emerald-400 transition line-clamp-2 leading-snug">
                                     <a href="{{ route('school.berita.show', $featuredNews['slug']) }}">
@@ -733,7 +775,7 @@
                                     {{ $featuredNews['excerpt'] ?? \Illuminate\Support\Str::limit(strip_tags($featuredNews['content'] ?? ''), 160) }}
                                 </p>
                             </div>
-                            <div class="pt-5 mt-5 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
+                            <div class="pt-5 mt-5 border-t border-gray-100 dark:border-slate-800 flex items-center justify-center sm:justify-between gap-4">
                                 <span class="text-xs font-bold text-[#00843d] dark:text-emerald-400">Warta SIT Robbani</span>
                                 <a href="{{ route('school.berita.show', $featuredNews['slug']) }}" class="text-xs font-bold text-gray-900 dark:text-white hover:text-[#00843d] flex items-center">
                                     <span>Baca Selengkapnya</span>
@@ -747,15 +789,15 @@
 
             <div class="lg:col-span-5 space-y-4">
                 @foreach($sideNews as $idx => $sn)
-                    <article class="bg-white dark:bg-[#111a2e] rounded-2xl p-3.5 sm:p-4 shadow-xs hover:shadow-md border border-gray-100 dark:border-slate-800 hover:border-[#00843d]/40 transition flex items-center space-x-3.5 group reveal-fade-up delay-{{ ($idx % 4) + 1 }}">
-                        <div class="w-24 h-24 sm:w-28 sm:h-24 rounded-2xl overflow-hidden bg-gray-100 dark:bg-slate-800 shrink-0">
+                    <article class="bg-white dark:bg-[#111a2e] rounded-2xl p-3.5 sm:p-4 shadow-xs hover:shadow-md border border-gray-100 dark:border-slate-800 hover:border-[#00843d]/40 transition flex flex-col sm:flex-row items-center text-center sm:text-left gap-3.5 group reveal-fade-up delay-{{ ($idx % 4) + 1 }}">
+                        <div class="w-full h-40 sm:w-28 sm:h-24 rounded-2xl overflow-hidden bg-gray-100 dark:bg-slate-800 shrink-0">
                             <img src="{{ $sn['image'] ?? '/images/logo-robbani-official.png' }}"
                                  alt="{{ $sn['title'] }}"
                                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                                  onerror="this.onerror=null;this.src='/images/logo-robbani-official.png';this.className='w-full h-full object-contain p-3 bg-white';">
                         </div>
                         <div class="flex-1 min-w-0 space-y-1">
-                            <div class="text-[10px] text-gray-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+                            <div class="text-[10px] text-gray-500 dark:text-slate-400 flex items-center justify-center sm:justify-start gap-2 flex-wrap">
                                 <span class="font-bold text-[#00843d] dark:text-emerald-400 truncate max-w-[140px]">{{ $sn['category'] ?? 'Berita' }}</span>
                                 <span>• {{ $sn['date'] ?? '' }}</span>
                             </div>
@@ -785,11 +827,11 @@
             <div class="p-5 bg-white/10 backdrop-blur-xs rounded-3xl border border-white/15">
                 <div class="text-3xl sm:text-5xl font-black text-amber-400 mb-1 tracking-tight">{{ count($schools ?? []) ?: 4 }}</div>
                 <div class="text-xs font-bold uppercase tracking-wider text-emerald-100">Unit Pendidikan</div>
-                <p class="text-[11px] text-emerald-100/80 mt-1">KB/TKIT, SDIT, SMPIT &amp; SMAIT</p>
+                <p class="text-[11px] text-emerald-100/80 mt-1">KB/TKIT, SD IT, SMP IT &amp; SMA IT Plus</p>
             </div>
             <div class="p-5 bg-white/10 backdrop-blur-xs rounded-3xl border border-white/15">
                 <div class="text-3xl sm:text-5xl font-black text-amber-400 mb-1 tracking-tight">{{ number_format($totalStudents ?? 0) }}</div>
-                <div class="text-xs font-bold uppercase tracking-wider text-emerald-100">Siswa Terdata</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-100">Murid Terdata</div>
                 <p class="text-[11px] text-emerald-100/80 mt-1">Peserta didik aktif di sistem</p>
             </div>
             <div class="p-5 bg-white/10 backdrop-blur-xs rounded-3xl border border-white/15">
@@ -913,7 +955,7 @@
                             <span class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-bold px-2 py-0.5 rounded">{{ $v['duration'] }}</span>
                         @endif
                     </a>
-                    <div class="p-4">
+                    <div class="p-4 text-center sm:text-left">
                         <span class="text-[10px] font-bold uppercase text-amber-400">{{ $v['category'] ?? 'Video' }}</span>
                         <h3 class="font-bold text-xs sm:text-sm text-white group-hover:text-amber-300 transition line-clamp-2 mt-0.5">
                             {{ $v['title'] }}
@@ -1009,14 +1051,14 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach(array_slice($testimonialList ?? [], 0, 4) as $idx => $t)
-                <div class="bg-white dark:bg-[#111a2e] p-5 sm:p-6 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between reveal-fade-up delay-{{ $idx + 1 }}">
+                <div class="bg-white dark:bg-[#111a2e] p-5 sm:p-6 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between text-center sm:text-left reveal-fade-up delay-{{ $idx + 1 }}">
                     <div class="space-y-3">
                         <div class="text-[#f59e0b] text-2xl"><i class="fa-solid fa-quote-left"></i></div>
                         <p class="text-xs sm:text-sm text-gray-700 dark:text-slate-300 leading-relaxed italic line-clamp-4">
                             "{{ $t['text'] }}"
                         </p>
                     </div>
-                    <div class="pt-4 mt-4 border-t border-gray-100 dark:border-slate-800 flex items-center space-x-3">
+                    <div class="pt-4 mt-4 border-t border-gray-100 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3">
                         <div class="w-10 h-10 rounded-full overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
                             <img src="{{ asset($t['avatar'] ?? '/images/avatar-gray-person.svg') }}" alt="{{ $t['name'] }}" class="w-full h-full object-cover">
                         </div>

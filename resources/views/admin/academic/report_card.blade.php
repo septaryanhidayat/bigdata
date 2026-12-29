@@ -183,19 +183,19 @@
             <div>
                 <h4 class="font-black text-sm text-emerald-400">
                     @if($printType === 'academic')
-                        📄 Mode Cetak: Rapor Akademik (Kurikulum Merdeka Hal 1 & 2)
+                        Mode Cetak: Rapor Akademik (Kurikulum Merdeka Hal 1 & 2)
                     @elseif($printType === 'cover')
-                        📕 Mode Cetak: Cover Rapor & Profil Singkat Sekolah
+                        Mode Cetak: Cover Rapor & Profil Singkat Sekolah
                     @elseif($printType === 'identity')
-                        👤 Mode Cetak: Identitas Peserta Didik (Data Diri Siswa)
+                        Mode Cetak: Identitas Peserta Didik (Data Diri Siswa)
                     @elseif($printType === 'quran')
-                        📖 Mode Cetak: Rapor Al-Qur'an Metode Wafa & Tahfidz
+                        Mode Cetak: Rapor Al-Qur'an Metode Wafa & Tahfidz
                     @elseif($printType === 'character')
-                        🌙 Mode Cetak: Rapor Karakter 7 SKL JSIT & Mutaba'ah BPI
+                        Mode Cetak: Rapor Karakter 7 SKL JSIT & Mutaba'ah BPI
                     @elseif($printType === 'leger')
-                        📊 Mode Cetak: Leger Rekap Nilai 1 Kelas
+                        Mode Cetak: Leger Rekap Nilai 1 Kelas
                     @else
-                        ⭐ Mode Cetak: Rapor Lengkap All-in-One (Cover, Identitas, Rapor Merdeka, Wafa & JSIT)
+                        Mode Cetak: Rapor Lengkap All-in-One (Cover, Identitas, Rapor Merdeka, Wafa & JSIT)
                     @endif
                 </h4>
                 <p class="text-[11px] text-slate-300">
@@ -208,7 +208,7 @@
             <!-- Format Switcher Buttons -->
             <div class="flex items-center bg-slate-800 p-1 rounded-xl flex-wrap gap-1">
                 <a href="{{ route('admin.academic.report-card', [$student->id, 'type' => 'all_in_one', 'paper' => $paperSize]) }}" class="px-2.5 py-1 rounded-lg text-xs font-bold {{ $printType === 'all_in_one' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white' }}" title="Cetak Seluruh Lembar Rapor Lengkap">
-                    ⭐ Lengkap (All-in-One)
+                    Lengkap (All-in-One)
                 </a>
                 <a href="{{ route('admin.academic.report-card', [$student->id, 'type' => 'cover', 'paper' => $paperSize]) }}" class="px-2.5 py-1 rounded-lg text-xs font-bold {{ $printType === 'cover' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white' }}">
                     Cover & Profil
@@ -235,19 +235,19 @@
                 <button type="button" id="btn-paper-a4" onclick="setPaperSize('a4')" 
                         class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer {{ $paperSize === 'a4' ? 'bg-amber-400 text-slate-950 font-black shadow-md' : 'text-slate-300 hover:text-white bg-slate-800' }}"
                         title="Ukuran Standar A4 (210 x 297 mm)">
-                    📄 A4
+                    A4
                 </button>
                 <button type="button" id="btn-paper-f4" onclick="setPaperSize('f4')" 
                         class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer {{ $paperSize === 'f4' ? 'bg-amber-400 text-slate-950 font-black shadow-md' : 'text-slate-300 hover:text-white bg-slate-800' }}"
                         title="Ukuran Standar F4 / Folio (215 x 330 mm)">
-                    📜 F4 (Folio)
+                    F4 (Folio)
                 </button>
             </div>
 
             @if($printType === 'leger')
             <a href="{{ route('admin.academic.leger.export', ['classroom_id' => $student->classroom_id]) }}" 
                class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl shadow-lg transition active:scale-95 cursor-pointer flex items-center gap-1.5">
-                <span>📥</span> <span>DOWNLOAD EXCEL</span>
+                <span>DOWNLOAD EXCEL</span>
             </a>
             @endif
 
@@ -255,11 +255,11 @@
             <a href="{{ route('admin.academic.report-card.word', $student->id) }}" 
                class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-black text-xs rounded-xl shadow-lg transition active:scale-95 cursor-pointer flex items-center gap-1.5"
                title="Unduh e-Rapor Microsoft Word (.doc) untuk diedit manual">
-                <span>📝</span> <span>DOWNLOAD WORD (.DOC)</span>
+                <span>DOWNLOAD WORD (.DOC)</span>
             </a>
 
             <button onclick="window.print()" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs rounded-xl shadow-lg transition active:scale-95 cursor-pointer flex items-center gap-1.5">
-                <span>🖨️</span> <span>CETAK / SIMPAN PDF</span>
+                <span>CETAK / SIMPAN PDF</span>
             </button>
         </div>
     </div>
@@ -304,7 +304,7 @@
             window.history.replaceState({}, '', url);
 
             // Update format switcher links
-            document.querySelectorAll('a[href*="type="]').forEach(a => {
+            document.querySelectorAll('a[href*=" type="]').forEach(a => {
                 try {
                     const u = new URL(a.href, window.location.origin);
                     u.searchParams.set('paper', size);
@@ -530,7 +530,7 @@
                         <td class="w-8 text-center py-2 sm:py-2.5 px-3 font-bold border-r border-slate-900 text-slate-900">1.</td>
                         <td class="w-56 py-2 sm:py-2.5 px-3 font-bold text-slate-800 border-r border-slate-900">Nama Satuan Pendidikan</td>
                         <td class="w-4 text-center font-bold border-r border-slate-900">:</td>
-                        <td class="py-2 sm:py-2.5 px-3 font-black text-slate-950 uppercase">{{ $student->school->name ?? (($isSmp ?? false) ? 'SMP IT ROBBANI' : 'SDIT ROBBANI') }}</td>
+                        <td class="py-2 sm:py-2.5 px-3 font-black text-slate-950 uppercase">{{ $student->school->name ?? (($isSmp ?? false) ? 'SMP IT ROBBANI' : 'SD IT ROBBANI') }}</td>
                     </tr>
                     <tr class="border-b border-slate-900">
                         <td class="text-center py-2 sm:py-2.5 px-3 font-bold border-r border-slate-900 text-slate-900">2.</td>
@@ -827,7 +827,7 @@
     @if($printType === 'all_in_one' || $printType === 'academic')
     <div class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-300 shadow-md print:border-none print:p-0 print:shadow-none print:m-0 page-container">
         
-        <!-- KOP SURAT RESMI SDIT ROBBANI -->
+        <!-- KOP SURAT RESMI SD IT ROBBANI -->
         <div class="w-full pb-1 mb-1">
             @php
                 $kopImage = $reportSetting?->kop_image_url ?: ($student->school?->kop_image_url ?: null);
@@ -838,10 +838,10 @@
 
             @if(!empty($kopImage) && file_exists(public_path($kopImage)))
                 <div class="text-center">
-                    <img src="{{ asset($kopImage) }}" class="w-full max-h-32 object-contain mx-auto" alt="Kop Surat Resmi SDIT Robbani">
+                    <img src="{{ asset($kopImage) }}" class="w-full max-h-32 object-contain mx-auto" alt="Kop Surat Resmi SD IT Robbani">
                 </div>
             @else
-                <!-- KOP HTML/CSS RESMI SESUAI FOTO RESMI SDIT ROBBANI -->
+                <!-- KOP HTML/CSS RESMI SESUAI FOTO RESMI SD IT ROBBANI -->
                 <div class="border-double-custom pb-1.5 text-center relative flex items-center justify-between gap-4">
                     <!-- Logo JSIT Indonesia Kiri -->
                     <div class="w-20 text-center shrink-0">
@@ -872,7 +872,7 @@
                         </p>
                     </div>
 
-                    <!-- Logo Bulat SDIT Robbani Kanan -->
+                    <!-- Logo Bulat SD IT Robbani Kanan -->
                     <div class="w-20 text-center shrink-0">
                         <div class="w-16 h-16 rounded-full border border-amber-500 bg-white mx-auto flex flex-col items-center justify-center p-1">
                             <span class="text-[7px] font-bold text-slate-700">SD IT</span>
@@ -1412,7 +1412,7 @@
                     </td>
                     <td class="text-center px-4" style="vertical-align: bottom;">
                         <p class="font-bold underline text-slate-950 leading-snug">{{ $wafaTeacherName ?? 'Nurul Hamidah Yanti, S.E' }}</p>
-                        <p class="text-[10px] text-slate-600 font-normal leading-tight mt-0.5">{{ $wafaTeacherTitle ?? 'Guru Tahfidz SMPIT Robbani' }}</p>
+                        <p class="text-[10px] text-slate-600 font-normal leading-tight mt-0.5">{{ $wafaTeacherTitle ?? 'Guru Tahfidz SMP IT Robbani' }}</p>
                     </td>
                 </tr>
             </table>
@@ -1423,7 +1423,7 @@
         <div class="page-break"></div>
     @endif
     @else
-    <!-- LEMBAR AL-QUR'AN METODE WAFA & TAHFIDZ SDIT ROBBANI -->
+    <!-- LEMBAR AL-QUR'AN METODE WAFA & TAHFIDZ SD IT ROBBANI -->
     <div class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-300 shadow-md print:border-none print:p-0 print:shadow-none print:m-0 page-container">
         
         <!-- Header Rapor Al-Qur'an Wafa -->
@@ -1728,7 +1728,7 @@
                     </td>
                     <td class="text-center px-4" style="vertical-align: bottom;">
                         <p class="font-bold underline text-slate-950 leading-snug">Syaifudin, S.Sn., Gr.</p>
-                        <p class="text-[10px] text-slate-600 font-normal leading-tight mt-0.5">Pembina BPI SMPIT Robbani</p>
+                        <p class="text-[10px] text-slate-600 font-normal leading-tight mt-0.5">Pembina BPI SMP IT Robbani</p>
                     </td>
                 </tr>
             </table>
@@ -1889,7 +1889,7 @@
     @elseif($printType === 'character' && !($isBpiAllowed ?? true))
     <!-- PEMBERITAHUAN ATURAN BPI UNTUK SD KELAS 1-3 -->
     <div class="bg-white p-8 sm:p-12 rounded-2xl border border-slate-300 shadow-md text-center space-y-4 max-w-xl mx-auto my-12 page-container print:hidden">
-        <div class="text-4xl">ℹ️</div>
+        <div class="text-4xl">ℹ</div>
         <h3 class="text-base font-black text-slate-900">Buku Rapor Siswa Kelas {{ $classroomGrade ?? 1 }} SD</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
             Sesuai standar kurikulum SIT Robbani, Penilaian dan Buku Rapor <b>Bina Pribadi Islam (BPI)</b> resmi diselenggarakan khusus untuk <b>Jenjang SMP</b> serta <b>Jenjang SD Kelas 4, 5, dan 6</b>.

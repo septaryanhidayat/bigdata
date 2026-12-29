@@ -1,24 +1,24 @@
 @extends('admin.layout')
 
-@section('title', 'Pengaturan Landing Page Sales 25 Modul')
+@section('title', 'Halaman Produk')
 
 @section('content')
 <div class="max-w-4xl space-y-6">
     <!-- Sub-navigation Tabs -->
     <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
         <a href="{{ route('admin.settings.portal') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-            🏛️ Web Portal Sekolah
+            Web Portal Sekolah
         </a>
         <a href="{{ route('admin.settings.sales') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-theme-gradient text-white shadow-md">
-            📦 Landing Sales 25 Modul
+            Landing Sales 25 Modul
         </a>
         <a href="{{ route('admin.settings.units') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-            🏢 Profil Unit Sekolah (SDIT/SMPIT/SMAIT)
+            Profil Unit Sekolah (SD IT/SMP IT/SMA IT Plus)
         </a>
     </div>
 
     <div>
-        <h1 class="text-2xl font-black text-slate-900 tracking-tight">Pengaturan Halaman Sales & Lisensi Produk (`/sales`)</h1>
+        <h1 class="text-2xl font-black text-slate-900 tracking-tight">Halaman Produk</h1>
         <p class="text-xs text-slate-600 font-medium mt-1">Sunting visibilitas penawaran, judul promo, harga paket lisensi (1.5jt, 3jt, 5.5jt), daftar fitur, dan tautan WhatsApp.</p>
     </div>
 
@@ -28,7 +28,7 @@
         <div class="space-y-6">
             <div class="flex items-center justify-between border-l-4 border-theme-accent pl-3">
                 <div>
-                    <h3 class="font-extrabold text-sm text-slate-900">📦 Seksi Sales & Paket Harga Lisensi SmartEdu</h3>
+                    <h3 class="font-extrabold text-sm text-slate-900">Seksi Sales & Paket Harga Lisensi SmartEdu</h3>
                     <p class="text-[11px] text-slate-500 font-normal">Seksi ini ditampilkan di halaman `/sales` dan halaman utama jika diaktifkan.</p>
                 </div>
                 <div class="flex items-center gap-2">
@@ -58,7 +58,7 @@
 
             <!-- Paket 1 Editor -->
             <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
-                <h4 class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-2">📦 Paket 1 (Source Code Standar)</h4>
+                <h4 class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-2">Paket 1 (Source Code Standar)</h4>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Paket 1:</label>
@@ -77,7 +77,7 @@
 
             <!-- Paket 2 Editor -->
             <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
-                <h4 class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-2">🔥 Paket 2 (Server + Reseller Affiliate - Best Value)</h4>
+                <h4 class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-2">Paket 2 (Server + Reseller Affiliate - Best Value)</h4>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Paket 2:</label>
@@ -96,7 +96,7 @@
 
             <!-- Paket 3 Editor -->
             <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
-                <h4 class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-2">🏛️ Paket 3 (Enterprise Yayasan)</h4>
+                <h4 class="font-extrabold text-xs text-slate-900 border-b border-slate-200 pb-2">Paket 3 (Enterprise Yayasan)</h4>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Paket 3:</label>

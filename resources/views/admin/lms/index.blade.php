@@ -13,7 +13,7 @@
                 <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                💻 E-Learning LMS & Materi Pembelajaran KBM
+                E-Learning LMS & Materi Pembelajaran KBM
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">Upload materi PDF/Video interaktif, penugasan mandiri siswa, forum diskusi, & Live Class.</p>
         </div>
@@ -43,7 +43,7 @@
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="text-rose-600 hover:text-rose-700 font-bold text-[11px] p-1">
-                            🗑️ Hapus
+                            Hapus
                         </button>
                     </form>
                 </div>

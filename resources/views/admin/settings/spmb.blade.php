@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Pengaturan SPMB & Formulir')
+@section('title', 'Pengaturan SPMB')
 
 @section('content')
 <div class="max-w-5xl space-y-6" x-data="spmbCmsApp()">
@@ -8,21 +8,21 @@
     <!-- Sub-navigation Tabs -->
     <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
         <a href="{{ route('admin.settings.portal') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-            🏛️ Web Portal Sekolah
+            Web Portal Sekolah
         </a>
         <a href="{{ route('admin.settings.spmb') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-700 text-white shadow-md">
-            📝 SPMB & Formulir
+            SPMB & Formulir
         </a>
         @if(Auth::user()->isSuperAdmin() || Auth::user()->isYayasan())
         <a href="{{ route('admin.settings.sales') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-            📦 Landing Sales Modul
+            Landing Sales Modul
         </a>
         @endif
         <a href="{{ route('admin.settings.units') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-            🏢 Profil Unit Sekolah
+            Profil Unit Sekolah
         </a>
         <a href="{{ route('admin.ppdb-admin.index') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-            📋 Data Pendaftar SPMB
+            Data Pendaftar SPMB
         </a>
     </div>
 
@@ -36,19 +36,19 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                ⚙️ Pengelolaan Konten SPMB & Landing Page
+                ⚙ Pengelolaan Konten SPMB & Landing Page
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">
-                Kelola fungsi CRUD lengkap: Tambah (+), Edit, dan Hapus (🗑️) untuk Pilihan Unit Sekolah, Program Unggulan, Testimoni, Syarat Berkas, serta Rekening Bank.
+                Kelola fungsi CRUD lengkap: Tambah (+), Edit, dan Hapus () untuk Pilihan Unit Sekolah, Program Unggulan, Testimoni, Syarat Berkas, serta Rekening Bank.
             </p>
         </div>
 
         <div class="flex items-center gap-2">
             <a href="{{ route('school.spmb') }}" target="_blank" class="px-4 py-2.5 rounded-2xl bg-slate-900 text-amber-300 font-black text-xs shadow-md hover:bg-slate-800 flex items-center gap-1.5 whitespace-nowrap">
-                <span>🌐</span> Buka Landing Page ↗
+                Buka Landing Page ↗
             </a>
             <a href="{{ route('school.spmb.form') }}" target="_blank" class="px-4 py-2.5 rounded-2xl bg-emerald-700 text-white font-black text-xs shadow-md hover:bg-emerald-800 flex items-center gap-1.5 whitespace-nowrap">
-                <span>📝</span> Buka Form Isian ↗
+                Buka Form Isian ↗
             </a>
         </div>
     </div>
@@ -67,28 +67,28 @@
         <!-- Tab Selector -->
         <div class="flex flex-wrap gap-2 p-1.5 bg-slate-200/80 rounded-2xl">
             <button type="button" @click="activeTab = 'unit'" :class="activeTab === 'unit' ? 'bg-white text-emerald-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900 font-bold'" class="px-4 py-2 rounded-xl text-xs transition-all">
-                🏫 Pilihan Unit & Biaya
+                Pilihan Unit & Biaya
             </button>
             <button type="button" @click="activeTab = 'header'" :class="activeTab === 'header' ? 'bg-white text-emerald-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900 font-bold'" class="px-4 py-2 rounded-xl text-xs transition-all">
-                📢 Header & Pengumuman
+                Header & Pengumuman
             </button>
             <button type="button" @click="activeTab = 'hero'" :class="activeTab === 'hero' ? 'bg-white text-emerald-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900 font-bold'" class="px-4 py-2 rounded-xl text-xs transition-all">
-                🚀 Banner Hero
+                Banner Hero
             </button>
             <button type="button" @click="activeTab = 'banner'" :class="activeTab === 'banner' ? 'bg-white text-emerald-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900 font-bold'" class="px-4 py-2 rounded-xl text-xs transition-all">
-                🎯 Flyer &amp; Banner Promo SPMB
+                Flyer &amp; Banner Promo SPMB
             </button>
             <button type="button" @click="activeTab = 'program'" :class="activeTab === 'program' ? 'bg-white text-emerald-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900 font-bold'" class="px-4 py-2 rounded-xl text-xs transition-all">
-                🌟 Program Unggulan
+                Program Unggulan
             </button>
             <button type="button" @click="activeTab = 'syarat'" :class="activeTab === 'syarat' ? 'bg-white text-emerald-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900 font-bold'" class="px-4 py-2 rounded-xl text-xs transition-all">
-                📋 Syarat & Rekening Bank
+                Syarat & Rekening Bank
             </button>
             <button type="button" @click="activeTab = 'testi'" :class="activeTab === 'testi' ? 'bg-white text-emerald-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900 font-bold'" class="px-4 py-2 rounded-xl text-xs transition-all">
-                💬 Testimoni
+                Testimoni
             </button>
             <button type="button" @click="activeTab = 'form'" :class="activeTab === 'form' ? 'bg-white text-emerald-900 font-black shadow-sm' : 'text-slate-600 hover:text-slate-900 font-bold'" class="px-4 py-2 rounded-xl text-xs transition-all">
-                📝 Formulir Isian SPMB
+                Formulir Isian SPMB
             </button>
         </div>
 
@@ -97,7 +97,7 @@
             <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                     <div>
-                        <h3 class="font-black text-base text-slate-900">🏫 Kelola Pilihan Unit Sekolah & Biaya Pendaftaran</h3>
+                        <h3 class="font-black text-base text-slate-900">Kelola Pilihan Unit Sekolah & Biaya Pendaftaran</h3>
                         <p class="text-xs text-slate-500 font-medium">
                             Fungsi CRUD: Anda dapat menambah unit baru (+), mengubah data unit, mengatur nominal biaya formulir, serta menghapus unit yang tidak aktif.
                         </p>
@@ -121,7 +121,7 @@
                                         <span>Aktif</span>
                                     </label>
                                     <button type="button" @click="removeUnit(index)" title="Hapus Unit Ini" class="text-rose-600 hover:text-rose-800 text-xs font-black p-1 hover:bg-rose-50 rounded-lg transition-colors">
-                                        🗑️ Hapus
+                                        Hapus
                                     </button>
                                 </div>
                             </div>
@@ -176,7 +176,7 @@
         <div x-show="activeTab === 'header'" class="space-y-6">
             <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h3 class="font-black text-base text-slate-900">📢 Pengaturan Top Announcement Bar & Header Navigasi</h3>
+                    <h3 class="font-black text-base text-slate-900">Pengaturan Top Announcement Bar & Header Navigasi</h3>
                     <p class="text-xs text-slate-500 font-medium">Atur informasi gelombang pendaftaran, tanggal dibuka, nomor WhatsApp panitia, dan judul brand header.</p>
                 </div>
 
@@ -214,7 +214,7 @@
         <div x-show="activeTab === 'hero'" class="space-y-6">
             <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h3 class="font-black text-base text-slate-900">🚀 Pengaturan Banner Hero Utama</h3>
+                    <h3 class="font-black text-base text-slate-900">Pengaturan Banner Hero Utama</h3>
                     <p class="text-xs text-slate-500 font-medium">Atur judul besar, penjelasan, foto ilustrasi anak/siswa hero, dan 3 poin kemudahan pendaftaran.</p>
                 </div>
 
@@ -269,7 +269,7 @@
                 <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                     <div>
                         <h3 class="font-black text-base text-slate-900 flex items-center gap-2">
-                            <span>🎯</span> <span>Pengaturan Flyer &amp; Banner Promo SPMB Resmi</span>
+                            <span>Pengaturan Flyer &amp; Banner Promo SPMB Resmi</span>
                         </h3>
                         <p class="text-xs text-slate-500 font-medium mt-0.5">Kelola flyer poster vertikal resmi (Poster 3 Siswa Robbani), badge pendaftaran, judul promo banner, deskripsi sambutan, 3 kartu benefit, serta tombol WhatsApp &amp; pendaftaran.</p>
                     </div>
@@ -279,7 +279,7 @@
                     <!-- Upload Flyer Vertikal Resmi (Choose File) -->
                     <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
                         <label class="block font-black text-slate-900 uppercase tracking-wider">
-                            📸 Brosur / Flyer Resmi SPMB (Vertikal):
+                            Brosur / Flyer Resmi SPMB (Vertikal):
                         </label>
                         
                         <div class="w-full max-w-[260px] mx-auto aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-4 border-amber-400 bg-slate-900 relative group flex items-center justify-center">
@@ -317,7 +317,7 @@
                         <!-- 3 Kartu Benefit Highlight -->
                         <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-3">
                             <label class="block font-black text-amber-950 uppercase tracking-wider">
-                                ⭐ 3 Kartu Benefit Highlight Banner Promo:
+                                3 Kartu Benefit Highlight Banner Promo:
                             </label>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div class="space-y-1.5 p-2.5 rounded-xl bg-white border border-amber-200 shadow-2xs">
@@ -359,7 +359,7 @@
             <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                     <div>
-                        <h3 class="font-black text-base text-slate-900">🌟 Kelola Program Unggulan Sekolah</h3>
+                        <h3 class="font-black text-base text-slate-900">Kelola Program Unggulan Sekolah</h3>
                         <p class="text-xs text-slate-500 font-medium">Fungsi CRUD: Tambah program baru (+), edit judul & deskripsi, unggah ikon/gambar, atau hapus program.</p>
                     </div>
                     <button type="button" @click="addProgram()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow-md flex items-center gap-1.5 self-start sm:self-auto shrink-0">
@@ -401,7 +401,7 @@
                                 </div>
                                 <div class="flex items-end justify-end">
                                     <button type="button" @click="removeProgram(index)" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold text-xs flex items-center gap-1 transition-colors">
-                                        🗑️ Hapus Program Ini
+                                        Hapus Program Ini
                                     </button>
                                 </div>
                             </div>
@@ -417,7 +417,7 @@
             <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                     <div>
-                        <h3 class="font-black text-base text-slate-900">📋 Pengaturan Syarat & Kelengkapan Berkas</h3>
+                        <h3 class="font-black text-base text-slate-900">Pengaturan Syarat & Kelengkapan Berkas</h3>
                         <p class="text-xs text-slate-500 font-medium">Fungsi CRUD: Tambah syarat dokumen baru (+), ubah keterangan, tandai wajib/opsional, atau hapus syarat.</p>
                     </div>
                     <button type="button" @click="addSyarat()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow-md flex items-center gap-1.5 self-start sm:self-auto shrink-0">
@@ -456,7 +456,7 @@
                                     <span>Wajib</span>
                                 </label>
                                 <button type="button" @click="removeSyarat(index)" title="Hapus Dokumen Ini" class="text-rose-600 hover:text-rose-800 text-xs font-bold p-1 hover:bg-rose-50 rounded-lg">
-                                    🗑️ Hapus
+                                    Hapus
                                 </button>
                             </div>
                         </div>
@@ -468,7 +468,7 @@
             <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                     <div>
-                        <h3 class="font-black text-base text-slate-900">💳 Rekening Resmi Pembayaran Formulir</h3>
+                        <h3 class="font-black text-base text-slate-900">Rekening Resmi Pembayaran Formulir</h3>
                         <p class="text-xs text-slate-500 font-medium">Fungsi CRUD: Tambah nomor rekening baru (+), edit rekening, atau hapus rekening bank yayasan.</p>
                     </div>
                     <button type="button" @click="addBank()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow-md flex items-center gap-1.5 self-start sm:self-auto shrink-0">
@@ -482,7 +482,7 @@
                             <div class="flex items-center justify-between">
                                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900 font-black text-[10px] uppercase" x-text="'Rekening #' + (index + 1)"></span>
                                 <button type="button" @click="removeBank(index)" class="text-rose-600 hover:text-rose-800 text-xs font-bold p-1 hover:bg-rose-100 rounded-lg">
-                                    🗑️ Hapus Rekening
+                                    Hapus Rekening
                                 </button>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -515,7 +515,7 @@
             <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                     <div>
-                        <h3 class="font-black text-base text-slate-900">💬 Kelola Testimoni Orang Tua Siswa</h3>
+                        <h3 class="font-black text-base text-slate-900">Kelola Testimoni Orang Tua Siswa</h3>
                         <p class="text-xs text-slate-500 font-medium">Fungsi CRUD: Tambah ulasan baru (+), edit nama & kutipan, atau hapus testimoni.</p>
                     </div>
                     <button type="button" @click="addTestimonial()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow-md flex items-center gap-1.5 self-start sm:self-auto shrink-0">
@@ -529,7 +529,7 @@
                             <div class="flex items-center justify-between">
                                 <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 font-black text-[10px] uppercase" x-text="'Testimoni #' + (index + 1)"></span>
                                 <button type="button" @click="removeTestimonial(index)" class="text-rose-600 hover:text-rose-800 text-xs font-bold p-1 hover:bg-rose-100 rounded-lg">
-                                    🗑️ Hapus Testimoni
+                                    Hapus Testimoni
                                 </button>
                             </div>
 
@@ -558,7 +558,7 @@
         <div x-show="activeTab === 'form'" class="space-y-6">
             <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h3 class="font-black text-base text-slate-900">📝 Pengaturan Teks Formulir Isian SPMB (/spmb/daftar)</h3>
+                    <h3 class="font-black text-base text-slate-900">Pengaturan Teks Formulir Isian SPMB (/spmb/daftar)</h3>
                     <p class="text-xs text-slate-500 font-medium">Atur judul form, kode formulir, dan petunjuk yang muncul di bagian paling atas form pendaftaran.</p>
                 </div>
 
@@ -579,7 +579,7 @@
                     </div>
 
                     <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1">
-                        <strong class="font-black text-xs block">💡 Sinkronisasi Otomatis dengan Sistem SmartEdu:</strong>
+                        <strong class="font-black text-xs block">Sinkronisasi Otomatis dengan Sistem SmartEdu:</strong>
                         <p class="text-[11px] leading-relaxed">
                             Biaya pendaftaran masing-masing unit sekolah diatur pada <strong>Tab "Pilihan Unit & Biaya"</strong>. Ketika nominal diubah di tab tersebut, nominal yang ditagihkan di formulir pendaftaran serta modul Keuangan SPP otomatis disinkronkan.
                         </p>
@@ -598,7 +598,7 @@
                     Reset
                 </a>
                 <button type="submit" class="px-7 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow-lg shadow-emerald-700/25 transition-all transform hover:-translate-y-0.5">
-                    💾 Simpan Semua Perubahan (CRUD)
+                    Simpan Semua Perubahan (CRUD)
                 </button>
             </div>
         </div>

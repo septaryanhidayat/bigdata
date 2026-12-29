@@ -24,7 +24,7 @@
 x-init="initClock()">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#004532">
     <title>Portal Masuk SmartEdu | Yayasan Generasi Robbani Sumatera Selatan</title>
 
@@ -120,6 +120,7 @@ x-init="initClock()">
             border-radius: 9999px;
         }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body class="h-full antialiased flex flex-col justify-between selection:bg-emerald-500 selection:text-white relative overflow-x-hidden min-h-screen bg-slate-50 text-slate-900 dark:bg-[#061107] dark:text-slate-100">
 
@@ -183,19 +184,19 @@ x-init="initClock()">
                     class="px-3.5 py-2 rounded-2xl bg-white dark:bg-[#0d1e0f] text-slate-700 dark:text-[#c6f634] border border-slate-200 dark:border-[#1a381c] shadow-sm hover:shadow-md hover:border-emerald-500 dark:hover:border-[#c6f634] transition-all flex items-center gap-2 text-xs font-black cursor-pointer select-none">
                 <!-- Light Mode Icon (Visible in Light Mode) -->
                 <span x-show="!darkMode" class="flex items-center gap-1.5 text-amber-600 font-extrabold">
-                    <span>☀️</span>
+                    <span>☀</span>
                     <span class="hidden sm:inline">Mode Terang</span>
                 </span>
                 <!-- Dark Mode Icon (Visible in Dark Mode) -->
                 <span x-show="darkMode" x-cloak class="flex items-center gap-1.5 text-[#c6f634] font-extrabold">
-                    <span>🌙</span>
+                    
                     <span class="hidden sm:inline">Obsidian Lime</span>
                 </span>
             </button>
 
             <!-- Link to Main Portal -->
             <a href="{{ route('home') }}" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-600 dark:bg-emerald-500/20 text-white dark:text-emerald-300 border border-emerald-700 dark:border-emerald-500/40 text-xs font-bold hover:bg-emerald-700 dark:hover:bg-emerald-500/30 transition-all shadow-sm">
-                <span>🌐 Web Utama</span>
+                <span>Web Utama</span>
                 <span class="text-xs">↗</span>
             </a>
         </div>
@@ -214,7 +215,7 @@ x-init="initClock()">
                 <div class="space-y-6 relative z-10">
                     <!-- Top Pill Tag -->
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/25 border border-emerald-400/40 dark:bg-[#c6f634]/20 dark:border-[#c6f634]/40 text-emerald-200 dark:text-[#c6f634] text-xs font-black shadow-sm">
-                        <span>🏛️</span>
+                        
                         <span>YAYASAN GENERASI ROBBANI</span>
                     </div>
 
@@ -236,30 +237,30 @@ x-init="initClock()">
                         <span class="text-[10px] uppercase tracking-wider font-extrabold text-emerald-200/80 dark:text-slate-400 block">Unit Sekolah Terpadu:</span>
                         <div class="grid grid-cols-2 gap-2 text-xs">
                             <div class="p-2.5 rounded-xl bg-white/10 dark:bg-white/[0.05] border border-white/15 dark:border-white/10 flex items-center gap-2 text-white shadow-xs">
-                                <span class="text-base">🧸</span>
+                                
                                 <div>
                                     <div class="font-extrabold text-[11px]">KB / TKIT</div>
                                     <div class="text-[9px] text-emerald-200 dark:text-slate-400">Pendidikan Usia Dini</div>
                                 </div>
                             </div>
                             <div class="p-2.5 rounded-xl bg-white/10 dark:bg-white/[0.05] border border-white/15 dark:border-white/10 flex items-center gap-2 text-white shadow-xs">
-                                <span class="text-base">🎒</span>
+                                
                                 <div>
-                                    <div class="font-extrabold text-[11px]">SDIT Robbani</div>
+                                    <div class="font-extrabold text-[11px]">SD IT Robbani</div>
                                     <div class="text-[9px] text-emerald-200 dark:text-slate-400">Sekolah Dasar Islam</div>
                                 </div>
                             </div>
                             <div class="p-2.5 rounded-xl bg-white/10 dark:bg-white/[0.05] border border-white/15 dark:border-white/10 flex items-center gap-2 text-white shadow-xs">
-                                <span class="text-base">📖</span>
+                                
                                 <div>
-                                    <div class="font-extrabold text-[11px]">SMPIT Robbani</div>
+                                    <div class="font-extrabold text-[11px]">SMP IT Robbani</div>
                                     <div class="text-[9px] text-emerald-200 dark:text-slate-400">Boarding &amp; Reguler</div>
                                 </div>
                             </div>
                             <div class="p-2.5 rounded-xl bg-white/10 dark:bg-white/[0.05] border border-white/15 dark:border-white/10 flex items-center gap-2 text-white shadow-xs">
-                                <span class="text-base">🎓</span>
+                                
                                 <div>
-                                    <div class="font-extrabold text-[11px]">SMAIT Robbani</div>
+                                    <div class="font-extrabold text-[11px]">SMA IT Plus Robbani</div>
                                     <div class="text-[9px] text-emerald-200 dark:text-slate-400">Kader Pemimpin Umat</div>
                                 </div>
                             </div>
@@ -297,7 +298,7 @@ x-init="initClock()">
                             <img src="{{ asset('images/logo robbani light.png') }}" alt="Logo SIT Robbani" class="h-10 sm:h-12 w-auto object-contain">
                         </div>
                         <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-white/10 dark:text-[#c6f634] dark:border-[#c6f634]/30">
-                            🔒 Autentikasi Pengguna
+                            Autentikasi Pengguna
                         </span>
                     </div>
 
@@ -413,7 +414,7 @@ x-init="initClock()">
                             <span>Ingat Saya</span>
                         </label>
                         <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300/90 flex items-center gap-1">
-                            <span>🔒</span> SSO Terintegrasi
+                            SSO Terintegrasi
                         </span>
                     </div>
 

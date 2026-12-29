@@ -1,12 +1,12 @@
 @extends('school.layouts.master')
 
 @section('title', 'Berita Sekolah & Pengumuman | ' . ($settings['school_name'] ?? 'SIT Robbani Ogan Ilir'))
-@section('meta_description', 'Informasi resmi seputar Haflah, Wisuda Tahfidz, Prestasi Siswa, dan Kegiatan Unit KB/TKIT, SDIT, SMPIT, SMAIT Robbani Ogan Ilir.')
+@section('meta_description', 'Informasi resmi seputar Haflah, Wisuda Tahfidz, Prestasi Siswa, dan Kegiatan Unit KB/TKIT, SD IT, SMP IT, SMA IT Plus Robbani Ogan Ilir.')
 
 @section('content')
 <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+        <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
             <span>Informasi</span>
@@ -14,8 +14,8 @@
             <span class="text-amber-300 font-semibold">Berita Sekolah</span>
         </nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Berita, Kegiatan &amp; Prestasi</h1>
-        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl">
-            Seluruh berita resmi yayasan serta kegiatan unit KB/TKIT, SDIT, SMPIT, dan SMAIT Robbani Ogan Ilir.
+        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl mx-auto sm:mx-0">
+            Seluruh berita resmi yayasan serta kegiatan unit KB/TKIT, SD IT, SMP IT, dan SMA IT Plus Robbani Ogan Ilir.
         </p>
     </div>
 </div>
@@ -25,13 +25,13 @@
 
     {{-- Filter & Search Bar --}}
     <div class="bg-white dark:bg-[#111a2e] rounded-3xl p-4 sm:p-5 shadow-sm border border-gray-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
             @foreach([
                 ['key' => 'all', 'label' => 'Semua Berita'],
                 ['key' => 'tkit', 'label' => 'KB/TKIT'],
-                ['key' => 'sdit', 'label' => 'SDIT'],
-                ['key' => 'smpit', 'label' => 'SMPIT'],
-                ['key' => 'smait', 'label' => 'SMAIT'],
+                ['key' => 'sdit', 'label' => 'SD IT'],
+                ['key' => 'smpit', 'label' => 'SMP IT'],
+                ['key' => 'smait', 'label' => 'SMA IT Plus'],
                 ['key' => 'yayasan', 'label' => 'Yayasan'],
             ] as $tab)
                 <button type="button" @click="activeCategory = '{{ $tab['key'] }}'"
@@ -53,6 +53,7 @@
             @php
                 $u = strtolower($news['unit'] ?? 'yayasan');
                 $rawCat = strtolower($news['category'] ?? 'berita');
+                $rawCatCompact = str_replace(' ', '', $rawCat);
                 $rawTitle = strtolower($news['title'] ?? '');
                 $badgeBg = match($u) {
                     'tkit' => 'bg-amber-600 text-white',
@@ -62,7 +63,7 @@
                     default => 'bg-slate-800 text-white'
                 };
             @endphp
-            <article x-show="(activeCategory === 'all' || activeCategory === '{{ $u }}' || {{ Js::from($rawCat) }}.includes(activeCategory)) && (!searchQuery || {{ Js::from($rawTitle) }}.includes(searchQuery.toLowerCase()) || {{ Js::from($rawCat) }}.includes(searchQuery.toLowerCase()))"
+            <article x-show="(activeCategory === 'all' || activeCategory === '{{ $u }}' || {{ Js::from($rawCatCompact) }}.includes(activeCategory)) && (!searchQuery || {{ Js::from($rawTitle) }}.includes(searchQuery.toLowerCase()) || {{ Js::from($rawCat) }}.includes(searchQuery.toLowerCase()))"
                      class="bg-white dark:bg-[#111a2e] border border-gray-100 dark:border-slate-800 rounded-3xl overflow-hidden flex flex-col justify-between group shadow-sm hover:shadow-xl hover:border-[#00843d]/50 transition-all">
                 <div>
                     <a href="{{ route('school.berita.show', $news['slug'] ?? \Illuminate\Support\Str::slug($news['title'])) }}" class="block relative h-44 bg-slate-900 overflow-hidden">
@@ -73,8 +74,8 @@
                             {{ $news['category'] ?? 'Berita' }}
                         </span>
                     </a>
-                    <div class="p-5 space-y-2">
-                        <span class="text-[10px] font-semibold text-gray-400 flex items-center gap-1.5">
+                    <div class="p-5 space-y-2 text-center sm:text-left">
+                        <span class="text-[10px] font-semibold text-gray-400 flex items-center justify-center sm:justify-start gap-1.5">
                             <i class="fa-regular fa-calendar text-[#00843d]"></i>
                             <span>{{ $news['date'] }}</span>
                         </span>
@@ -86,7 +87,7 @@
                         </p>
                     </div>
                 </div>
-                <div class="px-5 pb-5 pt-2 border-t border-gray-100 dark:border-slate-800">
+                <div class="px-5 pb-5 pt-2 border-t border-gray-100 dark:border-slate-800 text-center sm:text-left">
                     <a href="{{ route('school.berita.show', $news['slug'] ?? \Illuminate\Support\Str::slug($news['title'])) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00843d] dark:text-emerald-400 hover:underline">
                         <span>Baca Selengkapnya</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>

@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Manajemen Biometrik Wajah Pegawai (Face ID)')
+@section('title', 'Data Wajah')
 
 @section('content')
 <div class="space-y-6">
@@ -9,9 +9,9 @@
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/20 text-emerald-300 text-xs font-black tracking-wider uppercase border border-emerald-400/40 mb-3">
-                    <span>👤</span> Face Recognition Database
+                    Face Recognition Database
                 </div>
-                <h1 class="text-2xl lg:text-3xl font-black tracking-tight text-white">Database Biometrik Wajah Pegawai (Face ID)</h1>
+                <h1 class="text-2xl lg:text-3xl font-black tracking-tight text-white">Data Wajah Pegawai</h1>
                 <p class="text-emerald-100 text-sm mt-1.5 max-w-2xl font-medium">
                     Daftar sampel biometrik wajah terverifikasi seluruh guru dan staf untuk presensi selfie mobile SIT Robbani.
                 </p>
@@ -61,7 +61,7 @@
                         </td>
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-400">
-                                <span>🧠</span> SmartEdu-FaceNet-v2 (98.5%)
+                                SmartEdu-FaceNet-v2 (98.5%)
                             </span>
                         </td>
                     </tr>

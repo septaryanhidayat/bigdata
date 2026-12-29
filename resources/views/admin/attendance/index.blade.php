@@ -5,7 +5,7 @@
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
             <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase">Modul 3: Sub-Modul 3.1</span>
-            <h1 class="text-2xl font-black text-slate-900 mt-1">Absensi Realtime RFID & QR Code Gate</h1>
+            <h1 class="text-2xl font-black text-slate-900 mt-1">Presensi Siswa</h1>
             <p class="text-xs text-slate-500 font-medium">Monitoring kehadiran realtime gate sekolah, tap kartu RFID, scan QR sesi, & simulator gate.</p>
         </div>
     </div>
@@ -36,7 +36,7 @@
     <!-- RFID Simulator Terminal -->
     <div class="bg-gradient-to-r from-slate-950 to-emerald-950 text-white p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
         <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider">🪪 Hardware Terminal Simulator Gate Scanner</span>
+            <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Hardware Terminal Simulator Gate Scanner</span>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black">ONLINE 24/7</span>
         </div>
 
@@ -81,7 +81,7 @@
                         </td>
                         <td class="p-4">
                             <span class="px-2.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-700 border">
-                                🪪 {{ $att->method }}
+                                {{ $att->method }}
                             </span>
                         </td>
                         <td class="p-4">

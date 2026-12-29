@@ -10,7 +10,7 @@
         </div>
         <div>
             <a href="{{ route('admin.master.teachers.export') }}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-300 transition-colors inline-flex items-center gap-1">
-                📥 Export CSV Guru
+                Export CSV Guru
             </a>
         </div>
     </div>
@@ -49,8 +49,8 @@
                             </span>
                         </td>
                         <td class="py-3.5 px-4 text-slate-600">
-                            <div>📞 {{ $tch->phone ?? '-' }}</div>
-                            <div class="text-[10px] text-slate-400">✉️ {{ $tch->email ?? '-' }}</div>
+                            <div>{{ $tch->phone ?? '-' }}</div>
+                            <div class="text-[10px] text-slate-400">✉ {{ $tch->email ?? '-' }}</div>
                         </td>
                         <td class="py-3.5 px-4 text-center">
                             <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">

@@ -160,7 +160,7 @@
                 {
                     sender: 'ai',
                     time: 'Baru saja',
-                    text: 'Assalamu\'alaikum! 👋 Saya **Robbani AI**, asisten kecerdasan buatan resmi SIT Robbani Ogan Ilir.\n\nSaya telah mempelajari seluruh informasi sekolah, kurikulum tahfidz, pendaftaran SPMB, dan sistem kami. Silakan tanyakan hal apa pun yang ingin Anda ketahui!'
+                    text: 'Assalamu\'alaikum! Saya **Robbani AI**, asisten kecerdasan buatan resmi SIT Robbani Ogan Ilir.\n\nSaya telah mempelajari seluruh informasi sekolah, kurikulum tahfidz, pendaftaran SPMB, dan sistem kami. Silakan tanyakan hal apa pun yang ingin Anda ketahui!'
                 }
             ],
             inputMessage: '',
@@ -225,7 +225,7 @@
                     this.messages.push({
                         sender: 'ai',
                         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                        text: "Assalamu'alaikum! Terima kasih telah bertanya kepada Robbani AI Assistant.\n\nSIT Robbani Ogan Ilir menyelenggarakan jenjang KB/TKIT, SDIT, SMPIT, dan SMAIT Robbani.\n\nUntuk informasi pendaftaran siswa baru, silakan kunjungi menu **[Pendaftaran SPMB]** (`/spmb`) atau WhatsApp Admin **0811747472**."
+                        text: "Assalamu'alaikum! Terima kasih telah bertanya kepada Robbani AI Assistant.\n\nSIT Robbani Ogan Ilir menyelenggarakan jenjang KB/TKIT, SD IT, SMP IT, dan SMA IT Plus Robbani.\n\nUntuk informasi pendaftaran siswa baru, silakan kunjungi menu **[Pendaftaran SPMB]** (`/spmb`) atau WhatsApp Admin **0811747472**."
                     });
                     this.$nextTick(() => { this.scrollToBottom(); });
                 });

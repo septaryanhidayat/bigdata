@@ -13,7 +13,7 @@
                 <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                📦 Manajemen Aset Sarpras & Barcode Gedung
+                Manajemen Aset Sarpras & Barcode Gedung
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">Inventaris barang, barcode aset, pergerakan barang habis pakai, & lokasi gedung.</p>
         </div>
@@ -57,7 +57,7 @@
                         <td class="p-4 font-black text-slate-900">{{ $ast->name }}</td>
                         <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-black text-[10px]">{{ $ast->category }}</span></td>
                         <td class="p-4 font-black text-slate-900">{{ number_format($ast->quantity) }} Unit</td>
-                        <td class="p-4 font-bold text-slate-600">📍 {{ $ast->location }}</td>
+                        <td class="p-4 font-bold text-slate-600">{{ $ast->location }}</td>
                         <td class="p-4 font-mono font-black text-emerald-600">Rp {{ number_format($ast->purchase_cost, 0, ',', '.') }}</td>
                         <td class="p-4">
                             <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">✓ {{ $ast->condition }}</span>
@@ -67,7 +67,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-black text-[11px] transition-colors" title="Hapus Aset">
-                                    🗑️ Hapus
+                                    Hapus
                                 </button>
                             </form>
                         </td>
@@ -123,7 +123,7 @@
 
             <div>
                 <label class="block text-slate-700 mb-1">Lokasi Ruangan / Gedung:</label>
-                <input type="text" name="location" required placeholder="Contoh: Lab Komputer SMPIT Lantai 2" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <input type="text" name="location" required placeholder="Contoh: Lab Komputer SMP IT Lantai 2" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200">
             </div>
 
             <div>

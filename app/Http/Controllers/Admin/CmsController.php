@@ -218,30 +218,15 @@ class CmsController extends Controller
 
     public function settingsPortal()
     {
-        $settings = [
+        $ctrl = app(\App\Http\Controllers\SchoolWebsiteController::class);
+        $base = $ctrl->getSettings();
+
+        $settings = array_merge($base, [
             'website_theme' => SiteSetting::get('website_theme', 'theme-emerald'),
-            'app_name' => SiteSetting::get('app_name', 'SmartEdu'),
-            'school_name' => SiteSetting::get('school_name', 'Sekolah Islam Terpadu Robbani'),
-            'tagline' => SiteSetting::get('tagline', 'Sekolah Islam Terpadu Digital Platform'),
-            'school_hero_badge' => SiteSetting::get('school_hero_badge', '✨ YAYASAN PENDIDIKAN ISLAM TERPADU ROBBANI'),
-            'school_hero_title' => SiteSetting::get('school_hero_title', 'Pendidikan Karakter Islami & Keunggulan Akademik Digital'),
-            'school_hero_desc' => SiteSetting::get('school_hero_desc', 'Sekolah Islam Terpadu Robbani menyelenggarakan pendidikan terpadu dari jenjang TK, SD, SMP hingga SMA dengan Kurikulum Merdeka, Kekhasan JSIT, Pembiasaan Al-Qur\'an (Tahfidz), Mutaba\'ah BPI, dan Platform Digital SmartEdu.'),
-            'principal_name' => SiteSetting::get('principal_name', 'Ustadz Ahmad Fauzi, S.Pd.I, M.Pd'),
-            'principal_title' => SiteSetting::get('principal_title', 'Ketua Yayasan / Kepala Sekolah SIT Robbani'),
-            'principal_greeting' => SiteSetting::get('principal_greeting', 'Assalamu\'alaikum Warahmatullahi Wabarakatuh. Selamat datang di portal resmi Sekolah Islam Terpadu Robbani. Kami berkomitmen mendidik ananda menjadi pribadi beriman, bertakwa, berakhlak karimah, serta siap menghadapi era digital.'),
-            'ppdb_status' => SiteSetting::get('ppdb_status', 'GELOMBANG 1 DIBUKA'),
-            'ppdb_desc' => SiteSetting::get('ppdb_desc', 'Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027 telah dibuka untuk jenjang TK, SDIT, SMPIT, & SMAIT.'),
-            'contact_phone' => SiteSetting::get('contact_phone', '0812-3456-7890'),
-            'contact_email' => SiteSetting::get('contact_email', 'info@robbani.sch.id'),
-            'contact_address' => SiteSetting::get('contact_address', 'Jl. Pendidikan Karakter No. 1-2, Kota Bandung, Jawa Barat'),
-            'hero_bg_image' => SiteSetting::get('hero_bg_image', 'https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=1600'),
-            'hero_banner_opacity' => SiteSetting::get('hero_banner_opacity', '70'),
-            'logo_light' => SiteSetting::get('logo_light', '/images/logo robbani light.png'),
-            'logo_dark' => SiteSetting::get('logo_dark', '/images/logo robbani dark.png'),
-            'website_favicon' => SiteSetting::get('website_favicon', '/favicon.png'),
-            'social_share_image' => SiteSetting::get('social_share_image', '/images/logo robbani light.png'),
-            'principal_photo' => SiteSetting::get('principal_photo', '/images/logo robbani light.png'),
-        ];
+            'school_hero_badge' => SiteSetting::get('hero_badge', SiteSetting::get('school_hero_badge', $base['hero_badge'])),
+            'school_hero_title' => SiteSetting::get('hero_title', SiteSetting::get('school_hero_title', $base['hero_title'])),
+            'school_hero_desc' => SiteSetting::get('hero_desc', SiteSetting::get('school_hero_desc', $base['hero_desc'])),
+        ]);
 
         return view('admin.settings.portal', compact('settings'));
     }
@@ -259,7 +244,7 @@ class CmsController extends Controller
             'pkg1_features' => SiteSetting::get('pkg1_features', "Full Source Code Laravel 13 & SQLite/MySQL\n25 Modul Digital Terpadu Siap Pakai\nFitur SafeSchool Anti-Bullying & SmartBot AI\nHak Milik Selamanya (Tanpa Biaya Bulanan)"),
             'pkg2_title' => SiteSetting::get('pkg2_title', 'Paket Server + Reseller'),
             'pkg2_price' => SiteSetting::get('pkg2_price', 'Rp 3.000.000'),
-            'pkg2_badge' => SiteSetting::get('pkg2_badge', '🔥 BEST SELLER & RESELLER READY'),
+            'pkg2_badge' => SiteSetting::get('pkg2_badge', 'BEST SELLER & RESELLER READY'),
             'pkg2_desc' => SiteSetting::get('pkg2_desc', 'Solusi lengkap siap pakai untuk sekolah + lisensi hak jual kembali!'),
             'pkg2_features' => SiteSetting::get('pkg2_features', "Semua Fitur Paket Source Code 1,5 Juta\nFREE Setup & Deploy Server VPS/Cloud Sampai Live\nPaket Hak Jual Kembali / Reseller Affiliate (Profit 100%)\nCustom Branding Logo & Nama Sekolah Anda"),
             'pkg3_title' => SiteSetting::get('pkg3_title', 'Paket Enterprise Yayasan'),
@@ -519,7 +504,7 @@ class CmsController extends Controller
         if (empty($default['org_structure'])) $default['org_structure'] = $websiteController->getDefaultOrgStructure($default);
         if (empty($default['socials'])) $default['socials'] = $websiteController->getDefaultSocials();
         if (!isset($default['status'])) $default['status'] = ($cleanCode === 'smait') ? 'BELUM_DIBUKA' : 'AKTIF';
-        if (empty($default['status_alert_message'])) $default['status_alert_message'] = ($cleanCode === 'smait') ? 'SMA IT Robbani saat ini dalam tahap persiapan operasional pembukaan. Data kegiatan dan pendaftaran belum dibuka.' : '';
+        if (empty($default['status_alert_message'])) $default['status_alert_message'] = ($cleanCode === 'smait') ? 'SMA IT Plus Robbani saat ini dalam tahap persiapan operasional pembukaan. Data kegiatan dan pendaftaran belum dibuka.' : '';
 
         return $default;
     }
@@ -541,6 +526,8 @@ class CmsController extends Controller
         $data = [
             'name' => $request->input('name', $exData['name'] ?? ''),
             'code' => strtoupper($cleanCode),
+            'level' => $request->input('level', $exData['level'] ?? ($defaultInfo['level'] ?? '')),
+            'category_type' => $request->input('category_type', $exData['category_type'] ?? ($defaultInfo['category_type'] ?? 'Fullday School')),
             'npsn' => $request->input('npsn', $exData['npsn'] ?? ''),
             'akreditasi' => $request->input('akreditasi', $exData['akreditasi'] ?? 'Terakreditasi B'),
             'tagline' => $request->input('tagline', $exData['tagline'] ?? ''),
@@ -655,7 +642,7 @@ class CmsController extends Controller
                 if (empty($p['title'])) continue;
                 $processedPrograms[] = [
                     'title' => trim($p['title']),
-                    'icon' => trim($p['icon'] ?? '📖'),
+                    'icon' => trim($p['icon'] ?? ''),
                     'desc' => trim($p['desc'] ?? ''),
                 ];
             }
@@ -676,7 +663,7 @@ class CmsController extends Controller
                 $processedFacilities[] = [
                     'title' => trim($f['title']),
                     'badge' => trim($f['badge'] ?? 'Fasilitas Unit'),
-                    'icon' => trim($f['icon'] ?? '🏫'),
+                    'icon' => trim($f['icon'] ?? ''),
                     'desc' => trim($f['desc'] ?? ''),
                     'image' => $fImg,
                 ];
@@ -698,7 +685,7 @@ class CmsController extends Controller
                 $processedEkskul[] = [
                     'title' => trim($e['title']),
                     'badge' => trim($e['badge'] ?? 'Ekstrakurikuler'),
-                    'icon' => trim($e['icon'] ?? '⭐'),
+                    'icon' => trim($e['icon'] ?? ''),
                     'desc' => trim($e['desc'] ?? ''),
                     'image' => $eImg,
                 ];
@@ -1009,7 +996,22 @@ class CmsController extends Controller
         // Save complete JSON to site_settings
         SiteSetting::set("unit_profile_{$cleanCode}", json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 
-        return redirect()->back()->with('success', "✓ Seluruh Profil, Menu, Dokumen, & Tampilan Web Unit " . strtoupper($cleanCode) . " berhasil disimpan dan diperbarui!");
+        // Sync core identity columns on schools table so homepage, unit cards & dashboard remain consistent
+        if ($schoolObj) {
+            $schoolUpdate = array_filter([
+                'name' => $data['name'] ?? null,
+                'npsn' => $data['npsn'] ?? null,
+                'principal_name' => $data['principal_name'] ?? null,
+                'address' => $data['address'] ?? null,
+                'phone' => $data['phone'] ?? null,
+                'logo_url' => !empty($data['logo']) ? strtok($data['logo'], '?') : null,
+            ], fn($v) => $v !== null && $v !== '');
+            if (!empty($schoolUpdate)) {
+                $schoolObj->update($schoolUpdate);
+            }
+        }
+
+        return redirect()->back()->with('success', "Profil, Foto Kepala Sekolah, Menu & Konten Web Unit " . ($data['name'] ?: strtoupper($cleanCode)) . "berhasil disimpan!");
     }
 
     public function updateSettings(Request $request)
@@ -1212,7 +1214,18 @@ class CmsController extends Controller
             SiteSetting::set($key, $val);
         }
 
-        return redirect()->back()->with('success', 'Pengaturan branding, logo, favicon, gambar sosmed, foto ketua yayasan, dan opacity berhasil diperbarui!');
+        // Sync legacy school_hero_* keys with live homepage hero_* keys
+        if (isset($data['school_hero_badge'])) {
+            SiteSetting::set('hero_badge', $data['school_hero_badge']);
+        }
+        if (isset($data['school_hero_title'])) {
+            SiteSetting::set('hero_title', $data['school_hero_title']);
+        }
+        if (isset($data['school_hero_desc'])) {
+            SiteSetting::set('hero_desc', $data['school_hero_desc']);
+        }
+
+        return redirect()->back()->with('success', 'Pengaturan branding, logo, favicon, dan identitas portal berhasil diperbarui!');
     }
 
     public function modules()
@@ -1408,20 +1421,54 @@ class CmsController extends Controller
         $agendaList = $schoolWebsiteCtrl->getAgendaData();
         $announcementList = $schoolWebsiteCtrl->getAnnouncementData();
         $facilityList = $schoolWebsiteCtrl->getFacilityData();
-        $galleryList = $schoolWebsiteCtrl->getGalleryData();
+        $galleryList = $schoolWebsiteCtrl->getPortalGalleryData();
         $headerMenus = $schoolWebsiteCtrl->getHeaderMenus();
+        $quickMenus = $schoolWebsiteCtrl->getQuickMenus(true);
+        $homePillars = $schoolWebsiteCtrl->getHomePillars();
+        $homeSpmbSteps = $schoolWebsiteCtrl->getHomeSpmbSteps();
+        $foundationProfile = $schoolWebsiteCtrl->getFoundationProfile();
+        $sejarahData = $schoolWebsiteCtrl->getSejarahData();
+        $testimonialList = $schoolWebsiteCtrl->getTestimonialData();
+        $unitProfiles = $schoolWebsiteCtrl->getUnitProfilesSummary();
+        $portalSettings = $schoolWebsiteCtrl->getSettings();
 
         $heroSettings = [
-            'hero_badge' => SiteSetting::get('hero_badge', '✨ Penerimaan Peserta Didik Baru (PPDB) 2026/2027'),
-            'hero_title' => SiteSetting::get('hero_title', 'Taman Pendidikan & Sekolah Islam Terpadu Robbani'),
-            'hero_desc' => SiteSetting::get('hero_desc', 'Mencetak Generasi Qur\'ani, Berakhlak Mulia, Cerdas, dan Berprestasi Nasional di Kabupaten Ogan Ilir, Sumatera Selatan.'),
-            'hero_bg_image' => SiteSetting::get('hero_bg_image', 'https://lh3.googleusercontent.com/aida/AP1WRLuf5i7pWfq9dzqqqjNB6dJ3JNiFjsv6Iv0erwSW9QTXek-Ur1VI-e_ULP2zi3qLQIbKln9GGYMrKRcDMpgsk8uELhhqxDf4J0N_tZ3ObFRa1UmfynfH5wzEfpsoQwZd8ofmDXnfj0-gwTaJjxlH2Gt_qt3XIBHF0DtXovfyqeC4E7-y7dd3rgARHyA57tjdlEywmGuLbJ1q3jagkMiPIv2sK3XpKR-CEw_Kr3hiDZtYNpxD6JtANagJSWCU'),
+            'hero_badge' => $portalSettings['hero_badge'],
+            'hero_title' => $portalSettings['hero_title'],
+            'hero_desc' => $portalSettings['hero_desc'],
+            'hero_bg_image' => $portalSettings['hero_bg_image'],
+            'quick_menu_title' => $portalSettings['quick_menu_title'],
+            'quick_menu_subtitle' => $portalSettings['quick_menu_subtitle'],
+            'quick_menu_cta_text' => $portalSettings['quick_menu_cta_text'],
+            'quick_menu_cta_url' => $portalSettings['quick_menu_cta_url'],
+            'ppdb_status' => $portalSettings['ppdb_status'],
+            'ppdb_title' => $portalSettings['ppdb_title'],
+            'ppdb_desc' => $portalSettings['ppdb_desc'],
         ];
 
         $activeTab = $request->get('tab', $userUnit ? 'news' : 'hero');
 
+        $commentsList = collect();
+        $pendingCommentsCount = 0;
+        if (\Illuminate\Support\Facades\Schema::hasTable('post_comments')) {
+            $cQuery = \App\Models\PostComment::with('replies')->whereNull('parent_id')->latest();
+            if ($userUnit) {
+                $cQuery->where('unit_code', $userUnit);
+            }
+            $commentsList = $cQuery->take(100)->get();
+            $pQuery = \App\Models\PostComment::where('is_approved', false);
+            if ($userUnit) {
+                $pQuery->where('unit_code', $userUnit);
+            }
+            $pendingCommentsCount = $pQuery->count();
+        }
+
         return view('admin.cms.content', compact(
-            'newsList', 'videoList', 'agendaList', 'announcementList', 'facilityList', 'galleryList', 'headerMenus', 'heroSettings', 'activeTab', 'isGlobalAdmin', 'userUnit', 'selectedUnit', 'unitCounts'
+            'newsList', 'videoList', 'agendaList', 'announcementList', 'facilityList', 'galleryList',
+            'headerMenus', 'quickMenus', 'homePillars', 'homeSpmbSteps', 'foundationProfile', 'sejarahData',
+            'testimonialList', 'unitProfiles', 'portalSettings', 'heroSettings',
+            'commentsList', 'pendingCommentsCount',
+            'activeTab', 'isGlobalAdmin', 'userUnit', 'selectedUnit', 'unitCounts'
         ));
     }
 
@@ -1434,9 +1481,25 @@ class CmsController extends Controller
         $module = $request->input('module');
 
         if ($module === 'hero') {
-            SiteSetting::set('hero_badge', $request->input('hero_badge', ''));
-            SiteSetting::set('hero_title', $request->input('hero_title', ''));
-            SiteSetting::set('hero_desc', $request->input('hero_desc', ''));
+            $scalarHeroKeys = [
+                'hero_badge', 'hero_title', 'hero_desc',
+                'quick_menu_title', 'quick_menu_subtitle', 'quick_menu_cta_text', 'quick_menu_cta_url',
+                'ppdb_status', 'ppdb_title', 'ppdb_desc',
+            ];
+            foreach ($scalarHeroKeys as $hKey) {
+                if ($request->has($hKey)) {
+                    $rawVal = trim((string) $request->input($hKey, ''));
+                    if ($hKey === 'hero_title') {
+                        $rawVal = \App\Services\HtmlSanitizer::cleanRichHtml($rawVal);
+                    } elseif ($hKey === 'quick_menu_cta_url') {
+                        $rawVal = \App\Services\HtmlSanitizer::cleanUrl($rawVal, '/layanan');
+                    }
+                    SiteSetting::set($hKey, $rawVal);
+                }
+            }
+            if ($request->has('hero_badge')) SiteSetting::set('school_hero_badge', trim((string) $request->input('hero_badge', '')));
+            if ($request->has('hero_title')) SiteSetting::set('school_hero_title', \App\Services\HtmlSanitizer::cleanRichHtml((string) $request->input('hero_title', '')));
+            if ($request->has('hero_desc')) SiteSetting::set('school_hero_desc', trim((string) $request->input('hero_desc', '')));
 
             if ($request->hasFile('hero_bg_file')) {
                 $uploadedHero = $this->moveSafeUploadedFile($request->file('hero_bg_file'), 'uploads/cms', 'hero_' . time());
@@ -1447,7 +1510,111 @@ class CmsController extends Controller
                 SiteSetting::set('hero_bg_image', $request->input('hero_bg_image'));
             }
 
-            return redirect()->route('admin.cms.content', ['tab' => 'hero'])->with('success', 'Banner Hero & Gambar Background Sekolah berhasil diperbarui!');
+            if (is_array($request->input('pillars'))) {
+                $pillars = [];
+                foreach ($request->input('pillars') as $p) {
+                    if (empty($p['title'])) continue;
+                    $pillars[] = [
+                        'badge' => trim($p['badge'] ?? 'Keunggulan Utama'),
+                        'title' => trim($p['title']),
+                        'icon' => trim($p['icon'] ?? 'fa-solid fa-star'),
+                        'desc' => trim($p['desc'] ?? ''),
+                    ];
+                }
+                if (!empty($pillars)) {
+                    SiteSetting::set('cms_home_pillars', json_encode(array_values($pillars), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                }
+            }
+
+            if (is_array($request->input('spmb_steps'))) {
+                $steps = [];
+                foreach ($request->input('spmb_steps') as $idx => $st) {
+                    if (empty($st['title'])) continue;
+                    $steps[] = [
+                        'step' => trim($st['step'] ?? str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT)),
+                        'title' => trim($st['title']),
+                        'desc' => trim($st['desc'] ?? ''),
+                    ];
+                }
+                if (!empty($steps)) {
+                    SiteSetting::set('cms_home_spmb_steps', json_encode(array_values($steps), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                }
+            }
+
+            return redirect()->route('admin.cms.content', ['tab' => 'hero'])->with('success', 'Konten Beranda (Hero, Pilar Keunggulan & Section SPMB) berhasil diperbarui!');
+        }
+
+        if ($module === 'quick_menu') {
+            if ($request->has('quick_menu_title')) SiteSetting::set('quick_menu_title', trim((string) $request->input('quick_menu_title', '')));
+            if ($request->has('quick_menu_subtitle')) SiteSetting::set('quick_menu_subtitle', trim((string) $request->input('quick_menu_subtitle', '')));
+            if ($request->has('quick_menu_cta_text')) SiteSetting::set('quick_menu_cta_text', trim((string) $request->input('quick_menu_cta_text', '')));
+            if ($request->has('quick_menu_cta_url')) SiteSetting::set('quick_menu_cta_url', trim((string) $request->input('quick_menu_cta_url', '')));
+
+            $items = $request->input('quick_menus', []);
+            $formatted = [];
+            if (is_array($items)) {
+                foreach ($items as $idx => $qm) {
+                    if (empty($qm['title'])) continue;
+                    $formatted[] = [
+                        'title' => trim($qm['title']),
+                        'subtitle' => trim($qm['subtitle'] ?? ''),
+                        'icon' => trim($qm['icon'] ?? 'fa-solid fa-compass'),
+                        'url' => \App\Services\HtmlSanitizer::cleanUrl($qm['url'] ?? '/', '/'),
+                        'color' => trim($qm['color'] ?? 'emerald'),
+                        'order' => isset($qm['order']) ? (int) $qm['order'] : ($idx + 1),
+                        'is_active' => isset($qm['is_active']) && ($qm['is_active'] == '1' || $qm['is_active'] === true),
+                    ];
+                }
+            }
+            usort($formatted, fn($a, $b) => ($a['order'] ?? 99) <=> ($b['order'] ?? 99));
+            SiteSetting::set('cms_quick_menus', json_encode(array_values($formatted), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            return redirect()->route('admin.cms.content', ['tab' => 'quick_menu'])->with('success', 'Quick Menu Halaman Utama berhasil diperbarui!');
+        }
+
+        if ($module === 'contact') {
+            $contactKeys = [
+                'school_name', 'tagline',
+                'contact_phone', 'contact_whatsapp', 'contact_email', 'contact_hours',
+                'contact_address', 'contact_maps_embed',
+                'social_youtube', 'social_instagram', 'social_facebook', 'social_tiktok',
+            ];
+            foreach ($contactKeys as $ck) {
+                if ($request->has($ck)) {
+                    $cVal = trim((string) $request->input($ck, ''));
+                    if ($ck === 'contact_maps_embed') {
+                        $cVal = \App\Services\HtmlSanitizer::cleanMapsEmbed($cVal);
+                    } elseif (str_starts_with($ck, 'social_') && $cVal !== '') {
+                        $cVal = \App\Services\HtmlSanitizer::cleanUrl($cVal, '');
+                    }
+                    SiteSetting::set($ck, $cVal);
+                }
+            }
+            return redirect()->route('admin.cms.content', ['tab' => 'contact'])->with('success', 'Informasi Kontak, Sosial Media & Peta Lokasi berhasil diperbarui!');
+        }
+
+        if ($module === 'testimonial') {
+            $items = $request->input('items', []);
+            $fileItems = $request->file('items', []);
+            $formatted = [];
+            if (is_array($items)) {
+                foreach ($items as $idx => $tm) {
+                    if (empty($tm['name']) && empty($tm['quote'])) continue;
+                    $avatar = trim($tm['avatar'] ?? '/images/avatar-gray-person.svg');
+                    if (isset($fileItems[$idx]['avatar_file']) && $fileItems[$idx]['avatar_file']->isValid()) {
+                        $uploaded = $this->moveSafeUploadedFile($fileItems[$idx]['avatar_file'], 'uploads/cms', 'testi_' . time() . '_' . $idx . '_' . \Illuminate\Support\Str::random(5));
+                        if ($uploaded) $avatar = $uploaded;
+                    }
+                    $formatted[] = [
+                        'name' => trim($tm['name'] ?? 'Wali Murid'),
+                        'role' => trim($tm['role'] ?? 'Wali Murid SIT Robbani'),
+                        'quote' => trim($tm['quote'] ?? ''),
+                        'rating' => max(1, min(5, (int) ($tm['rating'] ?? 5))),
+                        'avatar' => $avatar ?: '/images/avatar-gray-person.svg',
+                    ];
+                }
+            }
+            SiteSetting::set('cms_testimonial_data', json_encode(array_values($formatted), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            return redirect()->route('admin.cms.content', ['tab' => 'testimonial'])->with('success', 'Data Testimoni Wali Murid & Alumni berhasil diperbarui!');
         }
 
         if ($module === 'menu') {
@@ -1457,7 +1624,7 @@ class CmsController extends Controller
                 if (!empty($m['title'])) {
                     $formattedMenus[] = [
                         'title' => $m['title'],
-                        'url' => $m['url'] ?? '#',
+                        'url' => \App\Services\HtmlSanitizer::cleanUrl($m['url'] ?? '#', '#'),
                         'is_active' => isset($m['is_active']) && $m['is_active'] == '1' ? true : false,
                     ];
                 }
@@ -1567,16 +1734,53 @@ class CmsController extends Controller
         $module = $request->input('module');
         $schoolWebsiteCtrl = new \App\Http\Controllers\SchoolWebsiteController();
 
+        if ($module === 'quick_menu') {
+            $currentData = $schoolWebsiteCtrl->getQuickMenus(true);
+            $nextOrder = count($currentData) + 1;
+            $newItem = [
+                'title' => trim($request->input('title', 'Menu Cepat Baru')),
+                'subtitle' => trim($request->input('subtitle', 'Tautan Pintas')),
+                'icon' => trim($request->input('icon', 'fa-solid fa-compass')),
+                'url' => \App\Services\HtmlSanitizer::cleanUrl($request->input('url', '/'), '/'),
+                'color' => trim($request->input('color', 'emerald')),
+                'order' => (int) $request->input('order', $nextOrder),
+                'is_active' => true,
+            ];
+            $currentData[] = $newItem;
+            usort($currentData, fn($a, $b) => ($a['order'] ?? 99) <=> ($b['order'] ?? 99));
+            SiteSetting::set('cms_quick_menus', json_encode(array_values($currentData), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            return redirect()->route('admin.cms.content', ['tab' => 'quick_menu'])->with('success', 'Item Quick Menu baru berhasil ditambahkan!');
+        }
+
         if ($module === 'menu') {
             $currentData = $schoolWebsiteCtrl->getHeaderMenus();
             $newItem = [
                 'title' => $request->input('title', 'Menu Baru'),
-                'url' => $request->input('url', '#'),
+                'url' => \App\Services\HtmlSanitizer::cleanUrl($request->input('url', '#'), '#'),
                 'is_active' => true,
             ];
             $currentData[] = $newItem;
             SiteSetting::set('cms_header_menus', json_encode(array_values($currentData)));
             return redirect()->route('admin.cms.content', ['tab' => 'menu'])->with('success', 'Menu header baru berhasil ditambahkan!');
+        }
+
+        if ($module === 'testimonial') {
+            $currentData = $schoolWebsiteCtrl->getTestimonialData();
+            $avatar = trim($request->input('avatar', '/images/avatar-gray-person.svg'));
+            if ($request->hasFile('avatar_file') && $request->file('avatar_file')->isValid()) {
+                $up = $this->moveSafeUploadedFile($request->file('avatar_file'), 'uploads/cms', 'testi_' . time() . '_' . \Illuminate\Support\Str::random(5));
+                if ($up) $avatar = $up;
+            }
+            $newItem = [
+                'name' => trim($request->input('name', 'Wali Murid')),
+                'role' => trim($request->input('role', 'Wali Murid SIT Robbani')),
+                'quote' => trim($request->input('quote', '')),
+                'rating' => max(1, min(5, (int) $request->input('rating', 5))),
+                'avatar' => $avatar ?: '/images/avatar-gray-person.svg',
+            ];
+            array_unshift($currentData, $newItem);
+            SiteSetting::set('cms_testimonial_data', json_encode(array_values($currentData), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            return redirect()->route('admin.cms.content', ['tab' => 'testimonial'])->with('success', 'Testimoni baru berhasil ditambahkan!');
         }
 
         $currentData = [];
@@ -1585,7 +1789,7 @@ class CmsController extends Controller
         elseif ($module === 'agenda') $currentData = $schoolWebsiteCtrl->getAgendaData();
         elseif ($module === 'announcement') $currentData = $schoolWebsiteCtrl->getAnnouncementData();
         elseif ($module === 'facility') $currentData = $schoolWebsiteCtrl->getFacilityData();
-        elseif ($module === 'gallery') $currentData = $schoolWebsiteCtrl->getGalleryData();
+        elseif ($module === 'gallery') $currentData = $schoolWebsiteCtrl->getPortalGalleryData();
 
         $newItem = $request->except(['_token', 'module', 'image_file', 'thumbnail_file']);
 
@@ -1671,28 +1875,44 @@ class CmsController extends Controller
 
             // Bulk delete for other modules
             $currentData = [];
+            $settingKeyTarget = 'cms_' . $module . '_data';
             if ($module === 'video') $currentData = $schoolWebsiteCtrl->getVideoData();
             elseif ($module === 'agenda') $currentData = $schoolWebsiteCtrl->getAgendaData();
             elseif ($module === 'announcement') $currentData = $schoolWebsiteCtrl->getAnnouncementData();
             elseif ($module === 'facility') $currentData = $schoolWebsiteCtrl->getFacilityData();
-            elseif ($module === 'gallery') $currentData = $schoolWebsiteCtrl->getGalleryData();
+            elseif ($module === 'gallery') $currentData = $schoolWebsiteCtrl->getPortalGalleryData();
+            elseif ($module === 'testimonial') $currentData = $schoolWebsiteCtrl->getTestimonialData();
+            elseif ($module === 'quick_menu') {
+                $currentData = $schoolWebsiteCtrl->getQuickMenus(true);
+                $settingKeyTarget = 'cms_quick_menus';
+            }
 
             $deletedCount = 0;
             $filteredData = [];
             foreach ($currentData as $idx => $item) {
-                if (in_array((string)$idx, $selectedItems) || in_array($item['title'] ?? '', $selectedItems)) {
+                if (in_array((string)$idx, $selectedItems) || in_array($item['title'] ?? ($item['name'] ?? ''), $selectedItems)) {
                     $deletedCount++;
                 } else {
                     $filteredData[] = $item;
                 }
             }
 
-            SiteSetting::set('cms_' . $module . '_data', json_encode(array_values($filteredData)));
+            SiteSetting::set($settingKeyTarget, json_encode(array_values($filteredData), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
             return redirect()->route('admin.cms.content', ['tab' => $module])
-                ->with('success', "Sebanyak {$deletedCount} item {$module} berhasil dihapus sekaligus!");
+                ->with('success', "Sebanyak {$deletedCount} item berhasil dihapus sekaligus!");
         }
 
         // 2. SINGLE ITEM DELETION
+        if ($module === 'quick_menu') {
+            $currentData = $schoolWebsiteCtrl->getQuickMenus(true);
+            $index = (int) $request->input('index');
+            if (isset($currentData[$index])) {
+                array_splice($currentData, $index, 1);
+                SiteSetting::set('cms_quick_menus', json_encode(array_values($currentData), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                return redirect()->route('admin.cms.content', ['tab' => 'quick_menu'])->with('success', 'Item Quick Menu berhasil dihapus!');
+            }
+        }
+
         if ($module === 'menu') {
             $currentData = $schoolWebsiteCtrl->getHeaderMenus();
             $index = (int) $request->input('index');
@@ -1781,7 +2001,8 @@ class CmsController extends Controller
         elseif ($module === 'agenda') $currentData = $schoolWebsiteCtrl->getAgendaData();
         elseif ($module === 'announcement') $currentData = $schoolWebsiteCtrl->getAnnouncementData();
         elseif ($module === 'facility') $currentData = $schoolWebsiteCtrl->getFacilityData();
-        elseif ($module === 'gallery') $currentData = $schoolWebsiteCtrl->getGalleryData();
+        elseif ($module === 'gallery') $currentData = $schoolWebsiteCtrl->getPortalGalleryData();
+        elseif ($module === 'testimonial') $currentData = $schoolWebsiteCtrl->getTestimonialData();
 
         $index = (int) $request->input('index');
         if (isset($currentData[$index])) {
@@ -1821,7 +2042,7 @@ class CmsController extends Controller
             // Ignore error
         }
 
-        return redirect()->back()->with('success', '⚡ Proses Auto-Mitigasi & Recovery Cache sistem berhasil dijalankan! Seluruh error telah dimitigasi.');
+        return redirect()->back()->with('success', 'Proses Auto-Mitigasi & Recovery Cache sistem berhasil dijalankan! Seluruh error telah dimitigasi.');
     }
 
     public function simulateTestError()
@@ -1840,13 +2061,19 @@ class CmsController extends Controller
             'mitigation_solution' => "1. Ini adalah error simulasi pengujian.\n2. Klik tombol [Selesaikan Masalah ✓] untuk menandai pengujian berhasil.\n3. Pemantauan & mitigasi error berjalan 100% normal.",
         ]);
 
-        return redirect()->back()->with('success', '🧪 Error simulasi berhasil dibuat & terekam di Pusat Pemantauan Error!');
+        return redirect()->back()->with('success', 'Error simulasi berhasil dibuat & terekam di Pusat Pemantauan Error!');
     }
 
     public function logClientError(Request $request)
     {
-        $message = $request->input('message', 'JavaScript Device Error');
-        $file = $request->input('file', 'Client Browser / Device App');
+        $rateKey = 'client-err:' . $request->ip();
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($rateKey, 15)) {
+            return response()->json(['status' => 'throttled'], 429);
+        }
+        \Illuminate\Support\Facades\RateLimiter::hit($rateKey, 60);
+
+        $message = mb_substr(strip_tags((string) $request->input('message', 'JavaScript Device Error')), 0, 500);
+        $file = mb_substr(strip_tags((string) $request->input('file', 'Client Browser / Device App')), 0, 255);
         $line = (int) $request->input('line', 0);
 
         \App\Models\SystemErrorLog::create([
@@ -1855,9 +2082,9 @@ class CmsController extends Controller
             'message' => $message,
             'file' => $file,
             'line' => $line,
-            'stack_trace' => $request->input('stack_trace'),
-            'url' => $request->input('url', $request->header('referer')),
-            'user_agent' => $request->userAgent(),
+            'stack_trace' => mb_substr((string) $request->input('stack_trace', ''), 0, 1500),
+            'url' => mb_substr((string) $request->input('url', $request->header('referer')), 0, 500),
+            'user_agent' => mb_substr((string) $request->userAgent(), 0, 255),
             'ip_address' => $request->ip(),
             'status' => 'UNRESOLVED',
             'mitigation_solution' => \App\Models\SystemErrorLog::generateMitigation('JS Device Runtime Error', $message, $file),
@@ -1876,9 +2103,9 @@ class CmsController extends Controller
             
             $messages = [
                 'NORMAL' => '✓ Mode Sistem dikembalikan ke Mode Normal (Standar).',
-                'PRESENSI_MASSAL' => '🪪 Mode Presensi Massal Gate RFID diaktifkan! Latensi API Gate diprioritaskan < 20ms.',
-                'CBT_EXAM' => '📝 Mode Ujian CBT Massal diaktifkan! DB pool & buffer jawaban siswa dioptimalkan.',
-                'ELEARNING_PEAK' => '📚 Mode E-Learning Peak Hours diaktifkan! Caching materi & CDN streaming aktif.'
+                'PRESENSI_MASSAL' => 'Mode Presensi Massal Gate RFID diaktifkan! Latensi API Gate diprioritaskan < 20ms.',
+                'CBT_EXAM' => 'Mode Ujian CBT Massal diaktifkan! DB pool & buffer jawaban siswa dioptimalkan.',
+                'ELEARNING_PEAK' => 'Mode E-Learning Peak Hours diaktifkan! Caching materi & CDN streaming aktif.'
             ];
 
             return redirect()->back()->with('success', $messages[$mode]);
@@ -1893,7 +2120,7 @@ class CmsController extends Controller
             \Illuminate\Support\Facades\DB::table('sessions')->where('last_activity', '<', now()->subHours(2)->timestamp)->delete();
         } catch (\Throwable $e) {}
 
-        return redirect()->back()->with('success', '🧹 Purge Session Berhasil: Sesi kedaluwarsa dibersihkan dan RAM server telah dibebaskan.');
+        return redirect()->back()->with('success', 'Purge Session Berhasil: Sesi kedaluwarsa dibersihkan dan RAM server telah dibebaskan.');
     }
 
     public function optimizeDbPool()
@@ -1903,7 +2130,7 @@ class CmsController extends Controller
             \Illuminate\Support\Facades\Artisan::call('cache:clear');
         } catch (\Throwable $e) {}
 
-        return redirect()->back()->with('success', '🗄️ Database Pool & Query Cache berhasil di-flush dan dioptimalkan!');
+        return redirect()->back()->with('success', 'Database Pool & Query Cache berhasil di-flush dan dioptimalkan!');
     }
 
     public function importWordPress(Request $request)
@@ -1921,17 +2148,30 @@ class CmsController extends Controller
 
         if ($request->hasFile('xml_file')) {
             $file = $request->file('xml_file');
+            $ext = strtolower($file->getClientOriginalExtension() ?: '');
+            if (!in_array($ext, ['xml', 'txt'], true)) {
+                return redirect()->back()->with('error', 'Hanya berkas berekstensi .xml atau .txt WXR yang diizinkan.');
+            }
             $filePath = $file->getRealPath();
         } elseif ($request->filled('server_file_path')) {
-            $candidatePath = trim($request->server_file_path);
-            if (file_exists($candidatePath)) {
-                $filePath = $candidatePath;
-            } elseif (file_exists(base_path($candidatePath))) {
-                $filePath = base_path($candidatePath);
-            } elseif (file_exists(storage_path('app/' . $candidatePath))) {
-                $filePath = storage_path('app/' . $candidatePath);
-            } else {
-                return redirect()->back()->with('error', "Berkas XML tidak ditemukan pada path: '{$candidatePath}'. Pastikan file diletakkan di server/project.");
+            $candidateName = basename(trim((string) $request->server_file_path));
+            if (strtolower(pathinfo($candidateName, PATHINFO_EXTENSION)) !== 'xml') {
+                return redirect()->back()->with('error', 'Path server hanya mengizinkan berkas berekstensi .xml.');
+            }
+            $allowedDirs = array_filter([
+                realpath(storage_path('app/xml')),
+                realpath(storage_path('app')),
+                realpath(public_path('uploads/xml')),
+            ]);
+            foreach ($allowedDirs as $allowedDir) {
+                $tryPath = realpath($allowedDir . DIRECTORY_SEPARATOR . $candidateName);
+                if ($tryPath && str_starts_with($tryPath, $allowedDir) && is_file($tryPath)) {
+                    $filePath = $tryPath;
+                    break;
+                }
+            }
+            if (!$filePath) {
+                return redirect()->back()->with('error', "Berkas XML '{$candidateName}'tidak ditemukan pada direktori resmi storage/app/xml.");
             }
         } else {
             return redirect()->back()->with('error', 'Silakan pilih berkas XML yang akan diunggah atau masukkan path berkas di server.');
@@ -2037,23 +2277,23 @@ class CmsController extends Controller
                         $unitName = 'KB/TKIT Robbani';
                     } elseif (preg_match('/\b(sdit|sd\s*it|sekolah\s*dasar|sd\s*robbani|pramuka\s*siaga|kelas\s*[1-6])\b/i', $searchCorpus)) {
                         $unitCode = 'sdit';
-                        $unitName = 'SDIT Robbani';
+                        $unitName = 'SD IT Robbani';
                     } elseif (preg_match('/\b(smpit|smp\s*it|sekolah\s*menengah\s*pertama|smp\s*robbani|boarding|asrama\s*putr|(?:siswa|santri)\s*smp)\b/i', $searchCorpus)) {
                         $unitCode = 'smpit';
-                        $unitName = 'SMPIT Robbani';
+                        $unitName = 'SMP IT Robbani';
                     } elseif (preg_match('/\b(smait|sma\s*it|sekolah\s*menengah\s*atas|sma\s*robbani|(?:siswa|santri)\s*sma|jurusan\s*(ipa|ips)|snbt|utbk)\b/i', $searchCorpus)) {
                         $unitCode = 'smait';
-                        $unitName = 'SMAIT Robbani';
+                        $unitName = 'SMA IT Plus Robbani';
                     }
 
                     if ($unitCode === 'tkit') {
                         $category = $isArticle ? 'Artikel TKIT' : 'Berita TKIT';
                     } elseif ($unitCode === 'sdit') {
-                        $category = $isArticle ? 'Artikel SDIT' : 'Berita SDIT';
+                        $category = $isArticle ? 'Artikel SD IT' : 'Berita SD IT';
                     } elseif ($unitCode === 'smpit') {
-                        $category = $isArticle ? 'Artikel SMPIT' : 'Berita SMPIT';
+                        $category = $isArticle ? 'Artikel SMP IT' : 'Berita SMP IT';
                     } elseif ($unitCode === 'smait') {
-                        $category = $isArticle ? 'Artikel SMAIT' : 'Berita SMAIT';
+                        $category = $isArticle ? 'Artikel SMA IT Plus' : 'Berita SMA IT Plus';
                     } else {
                         $category = $isArticle ? 'Artikel Edukasi' : 'Berita Yayasan';
                     }
@@ -2134,7 +2374,7 @@ class CmsController extends Controller
 
         return redirect()->back()->with(
             'success',
-            "🎉 SUKSES IMPORT & AUTO-KATEGORISASI! Berhasil mengimpor " . count($deduped) . " postingan dengan urutan terbaru (2026 di atas). Rincian kategori unit: TKIT ({$unitCounts['TKIT']}), SDIT ({$unitCounts['SDIT']}), SMPIT ({$unitCounts['SMPIT']}), SMAIT ({$unitCounts['SMAIT']}), Yayasan ({$unitCounts['YAYASAN']})."
+            "SUKSES IMPORT & AUTO-KATEGORISASI! Berhasil mengimpor " . count($deduped) . "postingan dengan urutan terbaru (2026 di atas). Rincian kategori unit: TKIT ({$unitCounts['TKIT']}), SD IT ({$unitCounts['SDIT']}), SMP IT ({$unitCounts['SMPIT']}), SMA IT Plus ({$unitCounts['SMAIT']}), Yayasan ({$unitCounts['YAYASAN']})."
         );
     }
 
@@ -2171,23 +2411,23 @@ class CmsController extends Controller
                 $unitName = 'KB/TKIT Robbani';
             } elseif (preg_match('/\b(sdit|sd\s*it|sekolah\s*dasar|sd\s*robbani|pramuka\s*siaga|kelas\s*[1-6])\b/i', $searchCorpus)) {
                 $unitCode = 'sdit';
-                $unitName = 'SDIT Robbani';
+                $unitName = 'SD IT Robbani';
             } elseif (preg_match('/\b(smpit|smp\s*it|sekolah\s*menengah\s*pertama|smp\s*robbani|boarding|asrama\s*putr|(?:siswa|santri)\s*smp)\b/i', $searchCorpus)) {
                 $unitCode = 'smpit';
-                $unitName = 'SMPIT Robbani';
+                $unitName = 'SMP IT Robbani';
             } elseif (preg_match('/\b(smait|sma\s*it|sekolah\s*menengah\s*atas|sma\s*robbani|(?:siswa|santri)\s*sma|jurusan\s*(ipa|ips)|snbt|utbk)\b/i', $searchCorpus)) {
                 $unitCode = 'smait';
-                $unitName = 'SMAIT Robbani';
+                $unitName = 'SMA IT Plus Robbani';
             }
 
             if ($unitCode === 'tkit') {
                 $category = $isArticle ? 'Artikel TKIT' : 'Berita TKIT';
             } elseif ($unitCode === 'sdit') {
-                $category = $isArticle ? 'Artikel SDIT' : 'Berita SDIT';
+                $category = $isArticle ? 'Artikel SD IT' : 'Berita SD IT';
             } elseif ($unitCode === 'smpit') {
-                $category = $isArticle ? 'Artikel SMPIT' : 'Berita SMPIT';
+                $category = $isArticle ? 'Artikel SMP IT' : 'Berita SMP IT';
             } elseif ($unitCode === 'smait') {
-                $category = $isArticle ? 'Artikel SMAIT' : 'Berita SMAIT';
+                $category = $isArticle ? 'Artikel SMA IT Plus' : 'Berita SMA IT Plus';
             } else {
                 $category = $isArticle ? 'Artikel Edukasi' : 'Berita Yayasan';
             }
@@ -2232,7 +2472,7 @@ class CmsController extends Controller
 
         return redirect()->back()->with(
             'success',
-            "✨ AUTO-KATEGORISASI SELESAI! " . count($deduped) . " berita & artikel berhasil dikelompokkan ke unit masing-masing dan diurutkan dari tahun 2026 terbaru: TKIT ({$unitCounts['TKIT']}), SDIT ({$unitCounts['SDIT']}), SMPIT ({$unitCounts['SMPIT']}), SMAIT ({$unitCounts['SMAIT']}), Yayasan ({$unitCounts['YAYASAN']})."
+            "AUTO-KATEGORISASI SELESAI! " . count($deduped) . "berita & artikel berhasil dikelompokkan ke unit masing-masing dan diurutkan dari tahun 2026 terbaru: TKIT ({$unitCounts['TKIT']}), SD IT ({$unitCounts['SDIT']}), SMP IT ({$unitCounts['SMPIT']}), SMA IT Plus ({$unitCounts['SMAIT']}), Yayasan ({$unitCounts['YAYASAN']})."
         );
     }
 
@@ -2389,7 +2629,7 @@ class CmsController extends Controller
         $date = $request->input('date', date('d F Y'));
         $author = $request->input('author', $user ? $user->name : 'Admin');
         $excerpt = $request->input('excerpt');
-        $content = $request->input('content');
+        $content = \App\Services\HtmlSanitizer::cleanRichHtml($request->input('content'));
 
         if (empty($excerpt)) {
             $excerpt = \Illuminate\Support\Str::limit(strip_tags($content), 160);
@@ -2572,7 +2812,9 @@ class CmsController extends Controller
 
     public function updateFoundationProfile(Request $request)
     {
-        $existingPhoto = SiteSetting::get('principal_photo') ?: '/uploads/cms/principal_photo_6a7f525a6292e_1786729050.webp';
+        $schoolWebsiteCtrl = app(\App\Http\Controllers\SchoolWebsiteController::class);
+        $existingProfile = $schoolWebsiteCtrl->getFoundationProfile();
+        $existingPhoto = SiteSetting::get('principal_photo') ?: ($existingProfile['chairman_photo'] ?? '/uploads/cms/principal_photo_6a7f525a6292e_1786729050.webp');
         $photo = $request->input('chairman_photo', $existingPhoto);
 
         if ($request->hasFile('chairman_photo_file')) {
@@ -2585,31 +2827,82 @@ class CmsController extends Controller
             SiteSetting::set('principal_photo', $photo);
         }
 
+        // Dynamic 5 Pillars of Foundation Curriculum
+        $pillarsInput = $request->input('pillars', []);
+        $pillars = [];
+        if (is_array($pillarsInput)) {
+            foreach ($pillarsInput as $pl) {
+                if (empty($pl['title'])) continue;
+                $pillars[] = [
+                    'title' => trim($pl['title']),
+                    'desc' => trim($pl['desc'] ?? ''),
+                    'icon' => trim($pl['icon'] ?? 'fa-solid fa-book-quran'),
+                ];
+            }
+        }
+        if (empty($pillars)) {
+            $pillars = $existingProfile['pillars'] ?? [
+                ['title' => 'Pembiasaan & Tahfidz Al-Qur\'an', 'desc' => 'Target hafalan mutqin Juz 30 & Juz 1–5 dengan bimbingan dewan guru teruji.', 'icon' => 'fa-solid fa-book-quran'],
+                ['title' => 'Bina Pribadi Islami (BPI)', 'desc' => 'Pembinaan akhlak, adab harian, mabit, dan mutabaah yaumiyah secara terukur.', 'icon' => 'fa-solid fa-hands-praying'],
+                ['title' => 'Integrasi Kurikulum JSIT & Merdeka', 'desc' => 'Perpaduan standar akademis nasional Kurikulum Merdeka dengan kekhasan JSIT.', 'icon' => 'fa-solid fa-graduation-cap'],
+                ['title' => 'Ekosistem Digital SmartEdu', 'desc' => 'Presensi RFID gate, E-SPP cashless, dan portal belajar digital modern.', 'icon' => 'fa-solid fa-laptop-code'],
+                ['title' => 'Sinergi Orang Tua & Sekolah', 'desc' => 'Komunikasi intensif melalui Parenting Session dan POMG berkala.', 'icon' => 'fa-solid fa-people-group'],
+            ];
+        }
+
+        $chairmanName = $request->input('chairman_name', 'Sughesti Wulandari, S.Pd');
+        $chairmanTitle = $request->input('chairman_title', 'Ketua Yayasan Generasi Robbani Sumatera Selatan');
+        $chairmanGreeting = \App\Services\HtmlSanitizer::cleanRichHtml($request->input('chairman_greeting', ''));
+
+        SiteSetting::set('principal_name', $chairmanName);
+        SiteSetting::set('principal_title', $chairmanTitle);
+        if (!empty($chairmanGreeting)) {
+            SiteSetting::set('principal_greeting', $chairmanGreeting);
+        }
+
         $data = [
             'name' => $request->input('name', 'Yayasan Generasi Robbani Sumatera Selatan'),
-            'tagline' => $request->input('tagline', 'Penyelenggara Pendidikan Islam Terpadu (KB/TKIT, SDIT, SMPIT, & SMAIT Robbani Ogan Ilir)'),
+            'tagline' => $request->input('tagline', 'Penyelenggara Pendidikan Islam Terpadu (KB/TKIT, SD IT, SMP IT, & SMA IT Plus Robbani Ogan Ilir)'),
             'founded_year' => $request->input('founded_year', '2014'),
-            'chairman_name' => $request->input('chairman_name', 'Sughesti Wulandari, S.Pd'),
-            'chairman_title' => $request->input('chairman_title', 'Ketua Yayasan Generasi Robbani Sumatera Selatan'),
+            'chairman_name' => $chairmanName,
+            'chairman_title' => $chairmanTitle,
             'chairman_photo' => $photo,
-            'chairman_greeting' => $request->input('chairman_greeting', ''),
+            'chairman_greeting' => $chairmanGreeting,
             'vision' => $request->input('vision', ''),
-            'missions' => array_filter(array_map('trim', explode("\n", $request->input('missions', '')))),
-            'pillars' => [
-                ['title' => 'Pembiasaan & Tahfidz Al-Qur\'an', 'desc' => 'Target hafalan mutqin Juz 30 & Juz 1–5 dengan bimbingan dewan guru teruji.', 'icon' => '📖'],
-                ['title' => 'Bina Pribadi Islami (BPI)', 'desc' => 'Pembinaan akhlak, adab harian, mabit, dan mutabaah yaumiyah secara terukur.', 'icon' => '🤲'],
-                ['title' => 'Integrasi Kurikulum JSIT & Merdeka', 'desc' => 'Perpaduan standar akademis nasional Kurikulum Merdeka dengan kekhasan JSIT.', 'icon' => '🎓'],
-                ['title' => 'Ekosistem Digital SmartEdu', 'desc' => 'Presensi RFID gate, E-SPP cashless, dan portal belajar digital modern.', 'icon' => '💻'],
-                ['title' => 'Sinergi Orang Tua & Sekolah', 'desc' => 'Komunikasi intensif melalui Parenting Session dan POMG berkala.', 'icon' => '🤝']
-            ],
+            'missions' => array_values(array_filter(array_map('trim', explode("\n", $request->input('missions', ''))))),
+            'pillars' => $pillars,
             'executives' => [
-                ['name' => $request->input('chairman_name', 'Sughesti Wulandari, S.Pd'), 'role' => 'Ketua Yayasan', 'photo' => $photo]
+                ['name' => $chairmanName, 'role' => 'Ketua Yayasan', 'photo' => $photo]
             ]
         ];
 
         SiteSetting::set('foundation_profile_data', json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
-        return redirect()->back()->with('success', '✨ Pengaturan Profil Yayasan & Foto Ketua berhasil disimpan!');
+        // Save Sejarah Timeline (/sejarah) if submitted
+        if ($request->has('sejarah_title') || is_array($request->input('sejarah_items'))) {
+            $existingSejarah = $schoolWebsiteCtrl->getSejarahData();
+            $sejarahItems = [];
+            if (is_array($request->input('sejarah_items'))) {
+                foreach ($request->input('sejarah_items') as $sItem) {
+                    if (empty($sItem['title']) && empty($sItem['desc'])) continue;
+                    $sejarahItems[] = [
+                        'year' => trim($sItem['year'] ?? '2014'),
+                        'title' => trim($sItem['title'] ?? ''),
+                        'desc' => trim($sItem['desc'] ?? ''),
+                        'icon' => trim($sItem['icon'] ?? 'fa-solid fa-landmark'),
+                    ];
+                }
+            }
+            $sejarahPayload = [
+                'badge' => trim($request->input('sejarah_badge', $existingSejarah['badge'] ?? 'Jejak Langkah')),
+                'title' => trim($request->input('sejarah_title', $existingSejarah['title'] ?? 'Sejarah Yayasan & SIT Robbani')),
+                'subtitle' => trim($request->input('sejarah_subtitle', $existingSejarah['subtitle'] ?? '')),
+                'items' => !empty($sejarahItems) ? $sejarahItems : ($existingSejarah['items'] ?? []),
+            ];
+            SiteSetting::set('cms_sejarah_data', json_encode($sejarahPayload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        }
+
+        return redirect()->route('admin.cms.content', ['tab' => 'foundation'])->with('success', 'Profil Yayasan, Sambutan, Visi-Misi & Sejarah berhasil disimpan!');
     }
 
     /**
@@ -2664,7 +2957,68 @@ class CmsController extends Controller
         $service = \App\Models\PublicServiceRequest::findOrFail($id);
         $service->delete();
 
-        return redirect()->back()->with('success', '✓ Permohonan Layanan Publik berhasil dihapus.');
+        return redirect()->back()->with('success', 'Permohonan Layanan Publik berhasil dihapus.');
+    }
+
+    public function toggleCommentStatus($id)
+    {
+        $comment = \App\Models\PostComment::findOrFail($id);
+        $user = auth()->user();
+        $isGlobalAdmin = $user && in_array($user->role, [\App\Models\User::ROLE_SUPER_ADMIN, \App\Models\User::ROLE_YAYASAN_CHAIRMAN, \App\Models\User::ROLE_HUMAS]);
+        if (!$isGlobalAdmin && $user && $user->school && strtolower($user->school->code) !== strtolower((string) $comment->unit_code)) {
+            abort(403, 'Akses ditolak.');
+        }
+
+        $comment->update(['is_approved' => !$comment->is_approved]);
+        $label = $comment->is_approved ? 'ditampilkan' : 'disembunyikan';
+        return redirect()->route('admin.cms.content', ['tab' => 'comments'])->with('success', "Komentar berhasil {$label}.");
+    }
+
+    public function replyComment(Request $request, $id)
+    {
+        $request->validate(['body' => 'required|string|min:2|max:1200']);
+        $parent = \App\Models\PostComment::findOrFail($id);
+        $user = auth()->user();
+        $isGlobalAdmin = $user && in_array($user->role, [\App\Models\User::ROLE_SUPER_ADMIN, \App\Models\User::ROLE_YAYASAN_CHAIRMAN, \App\Models\User::ROLE_HUMAS]);
+        if (!$isGlobalAdmin && $user && $user->school && strtolower($user->school->code) !== strtolower((string) $parent->unit_code)) {
+            abort(403, 'Akses ditolak.');
+        }
+
+        $targetParentId = $parent->parent_id ?: $parent->id;
+        \App\Models\PostComment::create([
+            'post_slug' => $parent->post_slug,
+            'post_title' => $parent->post_title,
+            'post_type' => $parent->post_type,
+            'unit_code' => $parent->unit_code,
+            'parent_id' => $targetParentId,
+            'author_name' => $user ? $user->name : 'Admin SIT Robbani',
+            'author_email' => $user?->email,
+            'author_role' => 'Tim Humas SIT Robbani',
+            'body' => trim(strip_tags($request->input('body'))),
+            'is_approved' => true,
+            'is_admin_reply' => true,
+        ]);
+
+        if (!$parent->is_approved) {
+            $parent->update(['is_approved' => true]);
+        }
+
+        return redirect()->route('admin.cms.content', ['tab' => 'comments'])->with('success', 'Balasan komentar berhasil dikirim.');
+    }
+
+    public function destroyComment($id)
+    {
+        $comment = \App\Models\PostComment::findOrFail($id);
+        $user = auth()->user();
+        $isGlobalAdmin = $user && in_array($user->role, [\App\Models\User::ROLE_SUPER_ADMIN, \App\Models\User::ROLE_YAYASAN_CHAIRMAN, \App\Models\User::ROLE_HUMAS]);
+        if (!$isGlobalAdmin && $user && $user->school && strtolower($user->school->code) !== strtolower((string) $comment->unit_code)) {
+            abort(403, 'Akses ditolak.');
+        }
+
+        \App\Models\PostComment::where('parent_id', $comment->id)->delete();
+        $comment->delete();
+
+        return redirect()->route('admin.cms.content', ['tab' => 'comments'])->with('success', 'Komentar berhasil dihapus.');
     }
 }
 

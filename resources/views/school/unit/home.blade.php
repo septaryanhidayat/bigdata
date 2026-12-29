@@ -220,16 +220,16 @@
                     <span>{{ $isSmait ? 'Tahap Persiapan Operasional Pembukaan' : ($spmbSettings['banner_badge'] ?? 'Pendaftaran Tahun Ajaran 2026/2027') }}</span>
                 </div>
                 <h2 class="text-xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight">
-                    {{ $isSmait ? 'Menuju Pembukaan Resmi Jenjang SMA IT Robbani' : ($spmbSettings['banner_title'] ?? 'SPMB Gelombang Exclusive & Class Meeting Semester Genap') }}
+                    {{ $isSmait ? 'Menuju Pembukaan Resmi Jenjang SMA IT Plus Robbani' : ($spmbSettings['banner_title'] ?? 'SPMB Gelombang Exclusive & Class Meeting Semester Genap') }}
                 </h2>
-                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed max-w-2xl mx-auto lg:mx-0 text-justify">
-                    {{ $isSmait ? 'SMA IT Robbani saat ini dalam tahap perampungan sarana prasarana modern dan perizinan operasional resmi. Insya Allah segera melayani pendidikan tingkat menengah atas berkarakter Qur\'ani dan unggul IPTEK.' : ($spmbSettings['banner_desc'] ?? ('Wujudkan impian pendidikan ananda bersama ' . $info['name'] . '. Pembelajaran terintegrasi tahfidz mutqin, penguatan sains-teknologi, dan pembentukan karakter kepemimpinan islami.')) }}
+                <p class="text-xs sm:text-sm text-slate-100 font-light leading-relaxed max-w-2xl mx-auto lg:mx-0 text-center lg:text-left">
+                    {{ $isSmait ? 'SMA IT Plus Robbani saat ini dalam tahap perampungan sarana prasarana modern dan perizinan operasional resmi. Insya Allah segera melayani pendidikan tingkat menengah atas berkarakter Qur\'ani dan unggul IPTEK.' : ($spmbSettings['banner_desc'] ?? ('Wujudkan impian pendidikan ananda bersama ' . $info['name'] . '. Pembelajaran terintegrasi tahfidz mutqin, penguatan sains-teknologi, dan pembentukan karakter kepemimpinan islami.')) }}
                 </p>
 
                 {{-- 3 KARTU BENEFIT BERKONTRAS TINGGI --}}
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2 text-left sm:text-center">
-                    <div class="{{ $codeLower === 'tkit' ? 'bg-slate-950/45 border-white/20' : 'bg-white/10 border-white/10' }} backdrop-blur-md rounded-2xl p-3.5 border flex sm:flex-col items-center sm:justify-center space-x-3 sm:space-x-0 shadow-sm">
-                        <div class="w-8 h-8 rounded-xl {{ $codeLower === 'tkit' ? 'bg-cyan-500/20 text-cyan-300' : 'text-amber-400' }} flex items-center justify-center text-base mb-0 sm:mb-1.5 shrink-0">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2 text-center">
+                    <div class="{{ $codeLower === 'tkit' ? 'bg-slate-950/45 border-white/20' : 'bg-white/10 border-white/10' }} backdrop-blur-md rounded-2xl p-3.5 border flex flex-col items-center justify-center shadow-sm">
+                        <div class="w-8 h-8 rounded-xl {{ $codeLower === 'tkit' ? 'bg-cyan-500/20 text-cyan-300' : 'text-amber-400' }} flex items-center justify-center text-base mb-1.5 shrink-0">
                             <i class="fa-solid fa-building-columns"></i>
                         </div>
                         <div>
@@ -237,8 +237,8 @@
                             <p class="text-[10px] {{ $codeLower === 'tkit' ? 'text-cyan-100' : 'text-slate-200' }}">{{ $isSmait ? 'Tahap Persiapan' : ($spmbSettings['banner_benefit1_sub'] ?? '24 Siswa / Kelas') }}</p>
                         </div>
                     </div>
-                    <div class="{{ $codeLower === 'tkit' ? 'bg-slate-950/45 border-white/20' : 'bg-white/10 border-white/10' }} backdrop-blur-md rounded-2xl p-3.5 border flex sm:flex-col items-center sm:justify-center space-x-3 sm:space-x-0 shadow-sm">
-                        <div class="w-8 h-8 rounded-xl {{ $codeLower === 'tkit' ? 'bg-emerald-500/20 text-emerald-300' : 'text-amber-400' }} flex items-center justify-center text-base mb-0 sm:mb-1.5 shrink-0">
+                    <div class="{{ $codeLower === 'tkit' ? 'bg-slate-950/45 border-white/20' : 'bg-white/10 border-white/10' }} backdrop-blur-md rounded-2xl p-3.5 border flex flex-col items-center justify-center shadow-sm">
+                        <div class="w-8 h-8 rounded-xl {{ $codeLower === 'tkit' ? 'bg-emerald-500/20 text-emerald-300' : 'text-amber-400' }} flex items-center justify-center text-base mb-1.5 shrink-0">
                             <i class="fa-solid fa-gift"></i>
                         </div>
                         <div>
@@ -246,8 +246,8 @@
                             <p class="text-[10px] {{ $codeLower === 'tkit' ? 'text-emerald-100' : 'text-slate-200' }}">{{ $isSmait ? 'Tahfidz & PTN' : ($spmbSettings['banner_benefit2_sub'] ?? 'Potongan Uang Masuk') }}</p>
                         </div>
                     </div>
-                    <div class="{{ $codeLower === 'tkit' ? 'bg-slate-950/45 border-white/20' : 'bg-white/10 border-white/10' }} backdrop-blur-md rounded-2xl p-3.5 border flex sm:flex-col items-center sm:justify-center space-x-3 sm:space-x-0 shadow-sm">
-                        <div class="w-8 h-8 rounded-xl {{ $codeLower === 'tkit' ? 'bg-amber-500/20 text-amber-300' : 'text-amber-400' }} flex items-center justify-center text-base mb-0 sm:mb-1.5 shrink-0">
+                    <div class="{{ $codeLower === 'tkit' ? 'bg-slate-950/45 border-white/20' : 'bg-white/10 border-white/10' }} backdrop-blur-md rounded-2xl p-3.5 border flex flex-col items-center justify-center shadow-sm">
+                        <div class="w-8 h-8 rounded-xl {{ $codeLower === 'tkit' ? 'bg-amber-500/20 text-amber-300' : 'text-amber-400' }} flex items-center justify-center text-base mb-1.5 shrink-0">
                             <i class="fa-solid fa-award"></i>
                         </div>
                         <div>
@@ -418,7 +418,7 @@
                 <h4 class="text-base font-bold text-gray-800">Belum Ada Warta Publikasi</h4>
                 <p class="text-xs text-gray-500 max-w-md mx-auto leading-relaxed text-center">
                     @if($codeLower === 'smait')
-                        Publikasi warta dan agenda kegiatan SMA IT Robbani akan diperbarui menjelang pembukaan tahun ajaran baru.
+                        Publikasi warta dan agenda kegiatan SMA IT Plus Robbani akan diperbarui menjelang pembukaan tahun ajaran baru.
                     @else
                         Warta dan informasi terbaru unit {{ $info['name'] }} akan dipublikasikan secara berkala.
                     @endif
@@ -441,21 +441,27 @@
 
     @php
         $programs = $info['programs'] ?? [
-            ['title' => 'Tahfidz Al-Qur\'an Mutqin', 'icon' => '📖', 'desc' => 'Bimbingan tasmi\', murojaah harian, dan wisuda tahfidz tahunan bersama hafidz tersertifikasi.'],
-            ['title' => 'Bilingual Arabic & English', 'icon' => '🗣️', 'desc' => 'Pembiasaan percakapan bahasa Arab dan Inggris dalam aktivitas siswa sehari-hari.'],
-            ['title' => 'Bina Prestasi Sains & Riset', 'icon' => '🔬', 'desc' => 'Inkubator olimpiade matematika, sains terapan, dan koding dasar berbasis nalar ilmiah.'],
-            ['title' => 'Karakter Mandiri & Kepemimpinan', 'icon' => '🌟', 'desc' => 'Mentoring kelompok kecil (BPI), kepanduan Pramuka SIT, serta pembinaan adab siswa.']
+            ['title' => 'Tahfidz Al-Qur\'an Mutqin', 'icon' => '', 'desc' => 'Bimbingan tasmi\', murojaah harian, dan wisuda tahfidz tahunan bersama hafidz tersertifikasi.'],
+            ['title' => 'Bilingual Arabic & English', 'icon' => '', 'desc' => 'Pembiasaan percakapan bahasa Arab dan Inggris dalam aktivitas siswa sehari-hari.'],
+            ['title' => 'Bina Prestasi Sains & Riset', 'icon' => '', 'desc' => 'Inkubator olimpiade matematika, sains terapan, dan koding dasar berbasis nalar ilmiah.'],
+            ['title' => 'Karakter Mandiri & Kepemimpinan', 'icon' => '', 'desc' => 'Mentoring kelompok kecil (BPI), kepanduan Pramuka SIT, serta pembinaan adab siswa.']
         ];
     @endphp
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        @forelse($programs as $prog)
-            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xl border border-gray-100 hover:border-amber-400 hover:-translate-y-1 transition duration-300 space-y-3 reveal-fade-up">
-                <div class="w-12 h-12 rounded-2xl bg-slate-50 text-unit-primary flex items-center justify-center text-2xl shadow-inner">
-                    <span>{{ $prog['icon'] ?? '🌟' }}</span>
+        @forelse($programs as $pIdx => $prog)
+            @php
+                $defaultProgIcons = ['fa-solid fa-book-quran', 'fa-solid fa-comments', 'fa-solid fa-flask', 'fa-solid fa-compass'];
+                $progIcon = (!empty($prog['icon']) && str_contains($prog['icon'], 'fa-'))
+                    ? $prog['icon']
+                    : $defaultProgIcons[$pIdx % count($defaultProgIcons)];
+            @endphp
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xl border border-gray-100 hover:border-amber-400 hover:-translate-y-1 transition duration-300 space-y-3 text-center sm:text-left reveal-fade-up">
+                <div class="w-12 h-12 rounded-2xl bg-slate-50 text-unit-primary flex items-center justify-center text-xl shadow-inner mx-auto sm:mx-0">
+                    <i class="{{ $progIcon }}"></i>
                 </div>
                 <h3 class="font-extrabold text-sm sm:text-base text-gray-900">{{ $prog['title'] }}</h3>
-                <p class="text-xs text-gray-600 leading-relaxed font-light text-justify">{{ $prog['desc'] }}</p>
+                <p class="text-xs text-gray-600 leading-relaxed font-light text-center sm:text-left">{{ $prog['desc'] }}</p>
             </div>
         @empty
             <div class="col-span-1 sm:col-span-2 lg:col-span-4 bg-white rounded-3xl p-8 text-center border border-gray-100 shadow-sm space-y-2 reveal-fade-up">
@@ -464,7 +470,7 @@
                 </div>
                 <h4 class="text-sm font-bold text-gray-800">Kurikulum &amp; Program Unggulan Dalam Tahap Finalisasi</h4>
                 <p class="text-xs text-gray-500 max-w-md mx-auto leading-relaxed">
-                    Rancangan kurikulum terpadu JSIT dan program peminatan unggulan SMA IT Robbani sedang dipersiapkan untuk menyambut pembukaan resmi.
+                    Rancangan kurikulum terpadu JSIT dan program peminatan unggulan SMA IT Plus Robbani sedang dipersiapkan untuk menyambut pembukaan resmi.
                 </p>
             </div>
         @endforelse
@@ -514,7 +520,7 @@
                 </div>
                 <h4 class="text-sm font-bold text-gray-800">Formasi Pendidik Sedang Dipersiapkan</h4>
                 <p class="text-xs text-gray-500 max-w-md mx-auto leading-relaxed">
-                    Perekrutan dan penempatan guru serta tenaga kependidikan SMA IT Robbani dalam proses seleksi kualifikasi terbaik.
+                    Perekrutan dan penempatan guru serta tenaga kependidikan SMA IT Plus Robbani dalam proses seleksi kualifikasi terbaik.
                 </p>
             </div>
         @endforelse
@@ -898,7 +904,7 @@
                 {{ $isSmait ? 'Pusat Informasi ' . $info['name'] : 'Daftar Sekarang di ' . $info['name'] }}
             </h3>
             <p class="text-xs sm:text-sm text-slate-100 font-light max-w-xl text-justify">
-                {{ $isSmait ? 'Dapatkan update informasi jadwal pembukaan dan konsultasi kurikulum jenjang SMA IT Robbani.' : 'Amankan kursi belajar terbaik ananda sekarang juga sebelum kuota penerimaan terpenuhi.' }}
+                {{ $isSmait ? 'Dapatkan update informasi jadwal pembukaan dan konsultasi kurikulum jenjang SMA IT Plus Robbani.' : 'Amankan kursi belajar terbaik ananda sekarang juga sebelum kuota penerimaan terpenuhi.' }}
             </p>
         </div>
         @if($isSmait)
@@ -959,7 +965,7 @@
         ],
         'sdit' => [
             [
-                'title' => 'Buku Saku 10 Karakter Muwashofat SDIT',
+                'title' => 'Buku Saku 10 Karakter Muwashofat SD IT',
                 'category' => 'Adab & Karakter',
                 'cover' => '/uploads/covers/cover-karakter-siswa.webp',
                 'pdf' => '/downloads/ebooks/buku-saku-adab-karakter-siswa.pdf',
@@ -967,7 +973,7 @@
                 'size' => '1.4 MB'
             ],
             [
-                'title' => 'Target Mutqin Tahfidz Juz 29 & 30 SDIT',
+                'title' => 'Target Mutqin Tahfidz Juz 29 & 30 SD IT',
                 'category' => 'Tahfidz Al-Qur\'an',
                 'cover' => '/uploads/covers/cover-tahfidz-mutqin.webp',
                 'pdf' => '/downloads/ebooks/panduan-kurikulum-tahfidz-mutqin.pdf',
@@ -975,7 +981,7 @@
                 'size' => '1.9 MB'
             ],
             [
-                'title' => 'Kamus Percakapan Bilingual SDIT',
+                'title' => 'Kamus Percakapan Bilingual SD IT',
                 'category' => 'Bahasa Arab & Inggris',
                 'cover' => '/uploads/covers/cover-bilingual-arab-inggris.webp',
                 'pdf' => '/downloads/ebooks/buku-saku-kosakata-bilingual-arab-inggris.pdf',
@@ -983,7 +989,7 @@
                 'size' => '1.6 MB'
             ],
             [
-                'title' => 'Modul Literasi Sains Tematik SDIT',
+                'title' => 'Modul Literasi Sains Tematik SD IT',
                 'category' => 'Sains & Literasi',
                 'cover' => '/uploads/covers/cover-tematik-sdit.webp',
                 'pdf' => '/downloads/ebooks/modul-literasi-sains-tematik-sdit.pdf',
@@ -997,7 +1003,7 @@
                 'category' => 'Tahfidz Al-Qur\'an',
                 'cover' => '/uploads/covers/cover-tahfidz-mutqin.webp',
                 'pdf' => '/downloads/ebooks/panduan-kurikulum-tahfidz-mutqin.pdf',
-                'desc' => 'Panduan tasmi\' bersanad, mutabaah munaqosah hafalan Al-Qur\'an 3 Juz SMPIT.',
+                'desc' => 'Panduan tasmi\' bersanad, mutabaah munaqosah hafalan Al-Qur\'an 3 Juz SMP IT.',
                 'size' => '1.9 MB'
             ],
             [
@@ -1025,7 +1031,7 @@
                 'size' => '1.5 MB'
             ],
             [
-                'title' => 'Kamus Kosakata Harian Bilingual SMPIT',
+                'title' => 'Kamus Kosakata Harian Bilingual SMP IT',
                 'category' => 'Language Center',
                 'cover' => '/uploads/covers/cover-bilingual-arab-inggris.webp',
                 'pdf' => '/downloads/ebooks/buku-saku-kosakata-bilingual-arab-inggris.pdf',

@@ -13,8 +13,14 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
-    # Protect WordPress XML dumps & backup/SQL/log files from public download
-    <FilesMatch "\.(xml|sql|log|bak|env|ini)$">
+    # Block access to hidden dotfiles (.env, .git, .htaccess, etc.)
+    RewriteRule (^\.|/\.) - [F,L]
+
+    # Route all SPMB uploaded applicant documents through Laravel authorization check
+    RewriteRule ^uploads/spmb/(.*)$ index.php [L,NC]
+
+    # Protect WordPress XML dumps & backup/SQL/log/config files from public download
+    <FilesMatch "\.(xml|sql|log|bak|env|ini|sh|yml|yaml|lock)$">
         <IfModule mod_authz_core.c>
             Require all denied
         </IfModule>

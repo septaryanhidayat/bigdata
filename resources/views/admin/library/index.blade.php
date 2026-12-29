@@ -13,7 +13,7 @@
                 <span class="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                📚 Perpustakaan Digital & Sirkulasi QR Code
+                Perpustakaan Digital & Sirkulasi QR Code
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">Katalog buku ISBN, sirkulasi peminjaman QR code, e-book reader, & denda otomatis.</p>
         </div>
@@ -56,7 +56,7 @@
                         <td class="p-4">
                             @if(!empty($bk->file_path))
                                 <a href="{{ asset('storage/' . $bk->file_path) }}" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-black text-[10px] inline-flex items-center gap-1 hover:bg-slate-800">
-                                    📖 Buka PDF
+                                    Buka PDF
                                 </a>
                             @else
                                 <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-bold text-[10px]">Fisik di Rak</span>
@@ -67,7 +67,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-black text-[11px] transition-colors" title="Hapus Buku">
-                                    🗑️ Hapus
+                                    Hapus
                                 </button>
                             </form>
                         </td>

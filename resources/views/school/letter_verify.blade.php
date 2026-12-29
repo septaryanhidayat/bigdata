@@ -2,7 +2,7 @@
 <html lang="id" class="h-full">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <title>Verifikasi TTE Digital Internal - SmartEdu</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,6 +36,7 @@
         .delay-400 { transition-delay: 400ms; }
         .delay-500 { transition-delay: 500ms; }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body class="bg-slate-950 text-white min-h-screen py-8 sm:py-12 px-4 flex flex-col justify-between">
 
@@ -138,7 +139,7 @@
                 </a>
 
                 <a href="{{ route('admin.letters.preview-pdf', $signature->letter_id) }}" target="_blank" class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-1.5">
-                    <span>📄</span> Buka & Unduh Dokumen PDF
+                    Buka & Unduh Dokumen PDF
                 </a>
             </div>
 

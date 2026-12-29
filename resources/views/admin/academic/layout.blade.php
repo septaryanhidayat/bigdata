@@ -2,7 +2,7 @@
 <html lang="id" class="h-full">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Aplikasi e-Rapor SIT Terpadu') - SmartEdu</title>
 
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}?v=2">
@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"crossorigin="anonymous"referrerpolicy="no-referrer" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -35,8 +36,8 @@
         <!-- Sidebar Brand Header -->
         <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800 bg-slate-950/60">
             <div class="flex items-center gap-2.5 overflow-hidden">
-                <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-black text-lg shadow-sm shrink-0">
-                    🏫
+                <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-black text-sm shadow-sm shrink-0">
+                    <i class="fa-solid fa-book-open"></i>
                 </div>
                 <div class="truncate">
                     <h2 class="font-black text-sm text-white tracking-tight leading-none">e-Rapor SIT</h2>
@@ -57,130 +58,117 @@
             <div class="space-y-1">
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'dashboard']) }}" 
                    class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors {{ ($activeMenu ?? 'dashboard') === 'dashboard' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">🎛️</span>
+                    <i class="fa-solid fa-gauge-high w-4 text-center"></i>
                     <span>Dashboard</span>
                 </a>
             </div>
 
-            <!-- Group 2: DATA MASTER & ROMBEL (Kepsek, Operator & Super Admin) -->
+            <!-- Group 2: DATA MASTER -->
             <div class="space-y-1">
                 <div class="px-3 text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">
-                    Data Master Unit
+                    Master Unit
                 </div>
 
-                <!-- 1. Data Siswa Unit -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'students']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'students' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">👥</span>
-                    <span>Data Siswa Unit</span>
+                    <i class="fa-solid fa-users w-4 text-center"></i>
+                    <span>Data Murid</span>
                 </a>
 
-                <!-- 2. Data Rombel & Wali Kelas -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'classrooms']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'classrooms' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">🏫</span>
-                    <span>Rombel & Wali Kelas</span>
+                    <i class="fa-solid fa-chalkboard w-4 text-center"></i>
+                    <span>Kelas &amp; Walas</span>
                 </a>
 
-                <!-- 3. Data Mata Pelajaran -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'subjects']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'subjects' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">📚</span>
+                    <i class="fa-solid fa-book w-4 text-center"></i>
                     <span>Mata Pelajaran</span>
                 </a>
 
-                <!-- 4. Tujuan Pembelajaran (TP) Kurikulum Merdeka -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'tp']) }}" 
                    class="flex items-center justify-between px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'tp' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
                     <div class="flex items-center gap-3">
-                        <span class="text-base">🎯</span>
-                        <span>Tujuan Pembelajaran</span>
+                        <i class="fa-solid fa-list-check w-4 text-center"></i>
+                        <span>Tujuan Belajar</span>
                     </div>
                     <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded {{ ($activeMenu ?? '') === 'tp' ? 'bg-white/20 text-white' : 'bg-emerald-950 text-emerald-400 border border-emerald-800' }}">TP</span>
                 </a>
 
-                <!-- 4. Ekstrakurikuler -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'extracurriculars']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'extracurriculars' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">🥋</span>
+                    <i class="fa-solid fa-medal w-4 text-center"></i>
                     <span>Ekstrakurikuler</span>
                 </a>
 
-                <!-- 5. Ko-Kurikuler / P5 -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'p5']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'p5' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">🌱</span>
-                    <span>Ko-Kurikuler / P5</span>
+                    <i class="fa-solid fa-seedling w-4 text-center"></i>
+                    <span>Projek P5</span>
                 </a>
 
-                <!-- 6. Pengguna & Guru Unit (Kepsek & Super Admin) -->
                 @if(auth()->user()?->isSuperAdmin() || auth()->user()?->isHeadmaster() || auth()->user()?->role === 'HEADMASTER')
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'users']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'users' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">👤</span>
-                    <span>Pengguna & Guru Unit</span>
+                    <i class="fa-solid fa-user-gear w-4 text-center"></i>
+                    <span>Akun Guru</span>
                 </a>
                 @endif
             </div>
 
-            <!-- Group 3: PENILAIAN E-RAPOR -->
+            <!-- Group 3: PENILAIAN -->
             <div class="space-y-1">
                 <div class="px-3 text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">
-                    Penilaian Rapor
+                    Penilaian
                 </div>
 
-                <!-- 1. Nilai Mapel (Guru Mapel) -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'academic']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'academic' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">📝</span>
-                    <span>Nilai Mata Pelajaran</span>
+                    <i class="fa-solid fa-pen-to-square w-4 text-center"></i>
+                    <span>Nilai Mapel</span>
                 </a>
 
-                <!-- 2. Al-Qur'an Wafa / TTQ (Guru Qur'an) -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'quran']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'quran' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">📖</span>
-                    <span>{{ ($isSmp ?? false) ? 'TTQ (Tahsin & Tahfidz)' : 'Al-Qur\'an Wafa' }}</span>
+                    <i class="fa-solid fa-book-quran w-4 text-center"></i>
+                    <span>{{ ($isSmp ?? false) ? 'TTQ Qur\'an' : 'Al-Qur\'an Wafa' }}</span>
                 </a>
 
-                <!-- 3. Karakter 7 SKL JSIT / BPI -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'character']) }}" 
                    class="flex items-center justify-between px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'character' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
                     <div class="flex items-center gap-3 truncate">
-                        <span class="text-base">🌙</span>
-                        <span>{{ ($isSmp ?? false) ? 'Bina Pribadi Islam (BPI)' : 'BPI & Karakter JSIT' }}</span>
+                        <i class="fa-solid fa-star w-4 text-center"></i>
+                        <span>{{ ($isSmp ?? false) ? 'Karakter BPI' : 'BPI & Karakter' }}</span>
                     </div>
                     @if(!($isSmp ?? false))
-                        <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60 font-black shrink-0">Kls 4-6</span>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60 font-black shrink-0">4-6</span>
                     @endif
                 </a>
 
-                <!-- 4. Menu Wali Kelas -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'homeroom']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'homeroom' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">📋</span>
-                    <span>Menu Wali Kelas</span>
+                    <i class="fa-solid fa-clipboard-user w-4 text-center"></i>
+                    <span>Wali Kelas</span>
                 </a>
             </div>
 
-            <!-- Group 4: CETAK & PENGATURAN -->
+            <!-- Group 4: CETAK -->
             <div class="space-y-1">
                 <div class="px-3 text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">
-                    Laporan & Cetak
+                    Laporan
                 </div>
 
-                <!-- 1. Cetak Rapor & Leger -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'print']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'print' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">🖨️</span>
-                    <span>Cetak Nilai & Leger</span>
+                    <i class="fa-solid fa-print w-4 text-center"></i>
+                    <span>Cetak Rapor</span>
                 </a>
 
-                <!-- 2. Pengaturan Profil Sekolah, Logo & TTD -->
                 <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'settings']) }}" 
                    class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors {{ ($activeMenu ?? '') === 'settings' ? 'bg-emerald-600 text-white font-black shadow-sm' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                    <span class="text-base">⚙️</span>
-                    <span>Profil & Pengaturan Rapor</span>
+                    <i class="fa-solid fa-sliders w-4 text-center"></i>
+                    <span>Pengaturan</span>
                 </a>
             </div>
 
@@ -190,13 +178,13 @@
         <div class="p-3 border-t border-slate-800 bg-slate-950/40 space-y-1.5">
             <a href="{{ route('admin.dashboard') }}" 
                class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition">
-                <span>🏛️</span> <span>Menu Utama Yayasan</span>
+                <i class="fa-solid fa-arrow-left w-4 text-center"></i> <span>Dashboard Utama</span>
             </a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" 
                         class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-400 hover:bg-rose-500/10 font-bold text-xs transition cursor-pointer">
-                    <span>🚪</span> <span>Keluar (Logout)</span>
+                    <i class="fa-solid fa-right-from-bracket w-4 text-center"></i> <span>Keluar</span>
                 </button>
             </form>
         </div>
@@ -241,9 +229,9 @@
             @else
             <!-- Center: Locked School Unit Display for Unit Operator / Teacher / Principal -->
             <div class="flex items-center gap-2 bg-[#022c22] px-3 py-1.5 rounded-xl border border-emerald-700/60 shadow-inner text-xs font-black">
-                <span class="text-emerald-400 font-extrabold uppercase tracking-wider text-[11px] hidden sm:inline">🏫 Unit Kerja:</span>
+                <span class="text-emerald-400 font-extrabold uppercase tracking-wider text-[11px] hidden sm:inline">Unit Kerja:</span>
                 <span class="bg-emerald-800/90 text-white px-2 py-0.5 rounded-md border border-emerald-600/50 font-black tracking-wide">{{ $activeSchool->code ?? $activeSchool->name ?? 'Unit Sekolah' }}</span>
-                <span class="text-[10px] text-emerald-300 font-bold bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-700/40 hidden md:inline">🔒 Terisolasi</span>
+                <span class="text-[10px] text-emerald-300 font-bold bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-700/40 hidden md:inline">Terisolasi</span>
             </div>
             @endif
 
@@ -253,7 +241,7 @@
                 <button onclick="openPanduanModal()" 
                         title="Buku Petunjuk Alur Penggunaan e-Rapor SIT" 
                         class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-black text-xs flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer">
-                    <span>💡</span> <span class="hidden md:inline">Petunjuk e-Rapor</span>
+                    <span class="hidden md:inline">Petunjuk e-Rapor</span>
                 </button>
 
                 <div class="text-right hidden sm:block">
@@ -273,7 +261,7 @@
                     <button type="submit" 
                             title="Keluar dari Sistem (Logout)" 
                             class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer border border-rose-500">
-                        <span>🚪</span> <span class="hidden sm:inline">Logout</span>
+                        <span class="hidden sm:inline">Logout</span>
                     </button>
                 </form>
             </div>
@@ -305,7 +293,7 @@
             <div class="bg-[#064e3b] p-6 text-white shrink-0 flex items-start justify-between border-b border-[#047857]">
                 <div class="flex items-center gap-3.5">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-800/80 border border-emerald-400/40 flex items-center justify-center text-2xl shadow-inner shrink-0">
-                        📖
+                        <i class="fa-solid fa-book-open"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2 flex-wrap mb-1">
@@ -335,7 +323,6 @@
                 
                 <!-- Intro Card -->
                 <div class="bg-emerald-50/80 border border-emerald-200 p-4 rounded-2xl flex items-start gap-3">
-                    <span class="text-xl shrink-0">💡</span>
                     <div>
                         <h4 class="font-black text-emerald-950 text-xs mb-1">Alur Kerja Cepat & Aman</h4>
                         <p class="text-emerald-900 text-[11px]">
@@ -425,11 +412,10 @@
                     <!-- Langkah 7: Asisten Cerdas Robbani AI -->
                     <div class="p-4 rounded-2xl border border-emerald-300 bg-emerald-50/50 space-y-2">
                         <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-emerald-700 text-white font-black text-[11px] flex items-center justify-center shrink-0">✨</span>
                             <h4 class="font-black text-emerald-900 text-xs">Asisten Cerdas Robbani AI Terintegrasi</h4>
                         </div>
                         <ul class="text-[11px] text-emerald-800 space-y-1 list-disc list-inside">
-                            <li><strong>AI Narasi Capaian Pembelajaran:</strong> Klik tombol ✨ di samping form nilai mapel untuk membuat deskripsi CP Kurikulum Merdeka otomatis.</li>
+                            <li><strong>AI Narasi Capaian Pembelajaran:</strong>Klik tombol  di samping form nilai mapel untuk membuat deskripsi CP Kurikulum Merdeka otomatis.</li>
                             <li><strong>AI Catatan Motivasi Wali Kelas:</strong> Menuliskan catatan motivasi hangat, Islami, dan bernada positif secara instan berdasarkan nilai & karakter.</li>
                             <li><strong>AI Evaluasi Wafa & Tahfidz:</strong> Evaluasi perkembangan makhraj, tajwid lagu Hijaz, dan target hafalan otomatis.</li>
                             <li><strong>AI Analisis Rapor Kelas:</strong> Membantu Kepala Sekolah & Wali Kelas meninjau tren nilai dan rekomendasi taktis rombel.</li>
@@ -439,7 +425,6 @@
                     <!-- Langkah 8: Hak Akses Kepala Sekolah & Pengguna Unit -->
                     <div class="p-4 rounded-2xl border border-blue-200 bg-blue-50/50 space-y-2">
                         <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-blue-700 text-white font-black text-[11px] flex items-center justify-center shrink-0">👥</span>
                             <h4 class="font-black text-blue-900 text-xs">Manajemen Akun Pengguna oleh Kepala Sekolah</h4>
                         </div>
                         <ul class="text-[11px] text-blue-800 space-y-1 list-disc list-inside">
@@ -453,10 +438,10 @@
                 <!-- Hak Akses & Isolasi Unit -->
                 <div class="pt-4">
                     <h4 class="font-black text-slate-900 text-xs mb-2 flex items-center gap-1.5">
-                        <span>🔒</span> <span>Keamanan & Isolasi Data Antar Unit</span>
+                        <span>Keamanan & Isolasi Data Antar Unit</span>
                     </h4>
                     <p class="text-[11px] text-slate-600">
-                        Setiap akun Guru, Wali Kelas, Operator TU, dan Kepala Sekolah terkunci secara otomatis pada unit kerjanya masing-masing (TKIT, SDIT, SMPIT, atau SMAIT). Data siswa, nilai, dan rapor terisolasi penuh sehingga setiap unit hanya dapat mengelola data sekolahnya sendiri. Hanya akun Super Admin Yayasan yang memiliki hak lintas unit.
+                        Setiap akun Guru, Wali Kelas, Operator TU, dan Kepala Sekolah terkunci secara otomatis pada unit kerjanya masing-masing (TKIT, SD IT, SMP IT, atau SMA IT Plus). Data siswa, nilai, dan rapor terisolasi penuh sehingga setiap unit hanya dapat mengelola data sekolahnya sendiri. Hanya akun Super Admin Yayasan yang memiliki hak lintas unit.
                     </p>
                 </div>
 
@@ -514,11 +499,12 @@
             // SweetAlert2 Flash Notifications
             @if(session('success'))
                 Swal.fire({
+                    toast: true,
+                    position: 'top-end',
                     icon: 'success',
-                    title: 'Berhasil!',
-                    text: {!! json_encode(session('success')) !!},
-                    confirmButtonColor: '#064e3b',
-                    timer: 3500,
+                    title: {!! json_encode(session('success')) !!},
+                    showConfirmButton: false,
+                    timer: 1500,
                     timerProgressBar: true
                 });
             @endif

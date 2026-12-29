@@ -14,7 +14,7 @@
       :class="darkMode ? 'dark' : ''">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <script>
         if (localStorage.getItem('theme_mode') === 'dark') {
             document.documentElement.classList.add('dark');
@@ -225,17 +225,17 @@
                         <button type="button" @click="activeTab = 'kunjungan'"
                                 :class="activeTab === 'kunjungan' ? 'bg-emerald-700 text-white shadow-md' : 'bg-white dark:bg-[#0d1e0f] text-slate-700 dark:text-slate-300 hover:text-emerald-700'"
                                 class="px-4 py-2.5 rounded-xl font-extrabold text-xs transition cursor-pointer text-center">
-                            📌 1. Kunjungan
+                            1. Kunjungan
                         </button>
                         <button type="button" @click="activeTab = 'kerjasama'"
                                 :class="activeTab === 'kerjasama' ? 'bg-emerald-700 text-white shadow-md' : 'bg-white dark:bg-[#0d1e0f] text-slate-700 dark:text-slate-300 hover:text-emerald-700'"
                                 class="px-4 py-2.5 rounded-xl font-extrabold text-xs transition cursor-pointer text-center">
-                            🤝 2. Kerjasama
+                            2. Kerjasama
                         </button>
                         <button type="button" @click="activeTab = 'sewa'"
                                 :class="activeTab === 'sewa' ? 'bg-emerald-700 text-white shadow-md' : 'bg-white dark:bg-[#0d1e0f] text-slate-700 dark:text-slate-300 hover:text-emerald-700'"
                                 class="px-4 py-2.5 rounded-xl font-extrabold text-xs transition cursor-pointer text-center">
-                            🏢 3. Sewa Sarana
+                            3. Sewa Sarana
                         </button>
                     </div>
                 </div>
@@ -244,7 +244,7 @@
                 <div x-show="activeTab === 'kunjungan' || activeTab === 'portal'" x-cloak class="bg-white dark:bg-[#07170a] rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-[#1a381c] shadow-xl space-y-6">
                     <div class="border-b border-slate-200 dark:border-[#1a381c] pb-4">
                         <h3 class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-                            <span>📌</span> <span>Formulir Pengajuan Izin Kunjungan Sekolah</span>
+                            <span>Formulir Pengajuan Izin Kunjungan Sekolah</span>
                         </h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Harap isi data dengan lengkap. Tim Humas akan memverifikasi dan mengirimkan surat konfirmasi resmi.</p>
                     </div>
@@ -254,7 +254,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Lembaga / Sekolah Pemohon *</label>
-                                <input type="text" name="instansi" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040d06] border border-slate-300 dark:border-[#1a381c] text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500" placeholder="Contoh: SMAIT Insan Mandiri / Kampus UNSRI">
+                                <input type="text" name="instansi" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#040d06] border border-slate-300 dark:border-[#1a381c] text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500" placeholder="Contoh: SMA IT Plus Insan Mandiri / Kampus UNSRI">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Penanggung Jawab / Kontak Person *</label>
@@ -307,7 +307,7 @@
                 <div x-show="activeTab === 'kerjasama'" x-cloak class="bg-white dark:bg-[#07170a] rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-[#1a381c] shadow-xl space-y-6">
                     <div class="border-b border-slate-200 dark:border-[#1a381c] pb-4">
                         <h3 class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-                            <span>🤝</span> <span>Formulir Pengajuan Kemitraan &amp; Kerja Sama (MoU)</span>
+                            <span>Formulir Pengajuan Kemitraan &amp; Kerja Sama (MoU)</span>
                         </h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Kami membuka ruang kolaborasi seluas-luasnya untuk memajukan pendidikan generasi Islam Robbani.</p>
                     </div>
@@ -372,7 +372,7 @@
                 <div x-show="activeTab === 'sewa'" x-cloak class="bg-white dark:bg-[#07170a] rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-[#1a381c] shadow-xl space-y-6">
                     <div class="border-b border-slate-200 dark:border-[#1a381c] pb-4">
                         <h3 class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-                            <span>🏢</span> <span>Formulir Peminjaman &amp; Sewa Sarana Prasarana</span>
+                            <span>Formulir Peminjaman &amp; Sewa Sarana Prasarana</span>
                         </h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pemanfaatan sarana prasarana sekolah untuk kegiatan yang edukatif, bernilai positif, dan islami.</p>
                     </div>

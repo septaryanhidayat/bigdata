@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Profil & Berkas Pegawai: ' . $employee->full_name)
+@section('title', 'Profil Pegawai')
 
 @section('content')
 <div class="max-w-6xl mx-auto space-y-6">
@@ -12,7 +12,7 @@
             </a>
             <div>
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-black uppercase tracking-wider border border-emerald-200 mb-1">
-                    <span>📁</span> Profil &amp; Berkas Pegawai SDM
+                    Profil &amp; Berkas Pegawai SDM
                 </div>
                 <h1 class="text-2xl font-black text-slate-900 tracking-tight">{{ $employee->full_name }}</h1>
             </div>
@@ -20,7 +20,7 @@
 
         <div class="flex items-center gap-2">
             <a href="{{ route('admin.employees.edit', $employee->id) }}" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-md hover:shadow-emerald-500/25 flex items-center gap-1.5">
-                <span>✏️</span> Edit Data &amp; Berkas
+                <span>✏</span> Edit Data &amp; Berkas
             </a>
             <a href="{{ route('admin.employees.index') }}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-300 transition-colors">
                 ← Kembali
@@ -77,11 +77,11 @@
                         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
                             @if($employee->school)
                                 <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-black border border-blue-200">
-                                    🏫 {{ $employee->school->name }} ({{ $employee->school->code }})
+                                    {{ $employee->school->name }} ({{ $employee->school->code }})
                                 </span>
                             @else
                                 <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black border border-emerald-200">
-                                    🏛️ Yayasan Generasi Robbani (Pusat)
+                                    Yayasan Generasi Robbani (Pusat)
                                 </span>
                             @endif
 
@@ -101,13 +101,13 @@
 
                         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 mt-3.5 text-xs text-slate-600 font-semibold">
                             <span class="flex items-center gap-1.5">
-                                <span>📞</span> {{ $employee->phone ?? '-' }}
+                                {{ $employee->phone ?? '-' }}
                             </span>
                             <span class="flex items-center gap-1.5">
-                                <span>✉️</span> {{ $employee->email ?? '-' }}
+                                <span>✉</span> {{ $employee->email ?? '-' }}
                             </span>
                             <span class="flex items-center gap-1.5">
-                                <span>📍</span> {{ $employee->address ?? 'Ogan Ilir, Sumatera Selatan' }}
+                                {{ $employee->address ?? 'Ogan Ilir, Sumatera Selatan' }}
                             </span>
                         </div>
                     </div>
@@ -150,7 +150,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 sm:col-span-2">
                             <span class="text-slate-500 font-bold block mb-1 uppercase text-[10px]">Pendidikan Terakhir &amp; Almamater</span>
-                            <span class="font-black text-slate-900 text-sm">{{ $employee->last_education ?? 'S1' }} {{ $employee->major ? '— ' . $employee->major : '' }}</span>
+                            <span class="font-black text-slate-900 text-sm">{{ $employee->last_education ?? 'S1' }} {{ $employee->major ? ' -  ' . $employee->major : '' }}</span>
                             <span class="text-xs text-slate-600 block mt-0.5 font-medium">{{ $employee->university ?? 'Universitas Terdaftar' }} (Tahun Kelulusan: {{ $employee->graduation_year ?? '-' }})</span>
                         </div>
 
@@ -174,7 +174,7 @@
             <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                        <span>📍</span> Log Presensi Kehadiran Mobile Terkini
+                        Log Presensi Kehadiran Mobile Terkini
                     </h3>
                     <a href="{{ route('admin.mobile.index') }}" class="text-xs font-bold text-emerald-600 hover:text-emerald-700">
                         Monitoring Lengkap →
@@ -224,7 +224,7 @@
                 <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                     <div>
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                            <span>📁</span> 9 Dokumen &amp; Berkas SDM
+                            9 Dokumen &amp; Berkas SDM
                         </h3>
                         <p class="text-[11px] text-slate-500 mt-0.5">Status: {{ $uploadedCount ?? 0 }} dari 9 Berkas Terunggah</p>
                     </div>
@@ -263,7 +263,7 @@
             <!-- Face ID Biometric Card -->
             <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-                    <span>📸</span> Biometrik Face ID Mobile
+                    Biometrik Face ID Mobile
                 </h3>
                 <div class="text-xs space-y-2.5">
                     <div class="flex items-center justify-between">

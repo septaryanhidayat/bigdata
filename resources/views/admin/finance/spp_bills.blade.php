@@ -49,7 +49,7 @@
                                 <form action="{{ route('admin.finance.spp-bills.pay', $bl->id) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-black text-[10px] hover:bg-emerald-700 transition-colors shadow">
-                                        💳 Bayar Kasir (Terima SPP)
+                                        Bayar Kasir (Terima SPP)
                                     </button>
                                 </form>
                             @else
@@ -58,7 +58,7 @@
                                 @endphp
                                 @if($paymentRecord)
                                 <a href="{{ route('admin.finance.receipt', $paymentRecord->id) }}" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-[10px] shadow transition-colors inline-flex items-center gap-1">
-                                    🖨️ Cetak Kwitansi
+                                    Cetak Kwitansi
                                 </a>
                                 @else
                                 <span class="text-xs text-slate-400 font-semibold">Tercatat Lunas</span>

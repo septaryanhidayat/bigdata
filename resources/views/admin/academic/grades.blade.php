@@ -39,7 +39,7 @@
             <!-- Left Banner: Selamat Datang (8 Cols) -->
             <div class="lg:col-span-8 bg-[#064e3b] text-white p-6 rounded-2xl border border-emerald-800 shadow-sm flex items-center gap-5">
                 <div class="w-14 h-14 rounded-2xl bg-emerald-800/80 border border-emerald-700 flex items-center justify-center text-3xl shadow-inner shrink-0">
-                    🛡️
+                    <i class="fa-solid fa-shield-halved"></i>
                 </div>
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap mb-1">
@@ -90,7 +90,7 @@
             <!-- KPI 1: Rata-Rata Nilai Unit -->
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5 hover:border-emerald-500 transition">
                 <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl shrink-0 font-black">
-                    📈
+                    <i class="fa-solid fa-chart-line"></i>
                 </div>
                 <div class="min-w-0">
                     <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">Rata-Rata Unit</p>
@@ -109,7 +109,7 @@
             <!-- KPI 2: Kinerja Wali Kelas Unit -->
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5 hover:border-purple-500 transition">
                 <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-xl shrink-0 font-black">
-                    🧑‍🏫
+                    <i class="fa-solid fa-school"></i>
                 </div>
                 <div class="min-w-0">
                     <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">Kinerja Wali Kelas</p>
@@ -121,7 +121,7 @@
             <!-- KPI 3: Capaian Tahfidz Target -->
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5 hover:border-teal-500 transition">
                 <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl shrink-0 font-black">
-                    📖
+                    <i class="fa-solid fa-book-open"></i>
                 </div>
                 <div class="min-w-0">
                     <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">Tuntas Tahfidz</p>
@@ -133,7 +133,7 @@
             <!-- KPI 4: Tujuan Pembelajaran (TP) -->
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5 hover:border-blue-500 transition">
                 <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl shrink-0 font-black">
-                    🎯
+                    <i class="fa-solid fa-bullseye"></i>
                 </div>
                 <div class="min-w-0">
                     <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">Tujuan Belajar (TP)</p>
@@ -145,7 +145,7 @@
             <!-- KPI 5: Kesiapan Dokumen Cetak -->
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5 hover:border-amber-500 transition">
                 <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl shrink-0 font-black">
-                    🖨️
+                    <i class="fa-solid fa-print"></i>
                 </div>
                 <div class="min-w-0">
                     <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">Rapor Siap Cetak</p>
@@ -161,7 +161,7 @@
             <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-inner"
                      style="background: rgba(16, 185, 129, 0.25); border: 1px solid rgba(52, 211, 153, 0.5);">
-                    ✨
+                    
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
@@ -180,7 +180,6 @@
                 <button type="button" onclick="openAiClassAnalysisModal('all', 'Seluruh Rombel Unit {{ addslashes($activeSchool->name ?? 'SIT Robbani') }}')" 
                         class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs transition cursor-pointer shadow-md active:scale-95 hover:opacity-90"
                         style="background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%) !important; color: #022c22 !important; border: 1px solid #34d399;">
-                    <span>✨</span>
                     <span>Analisis AI Kesiapan Rapor (Semua Kelas)</span>
                 </button>
         </div>
@@ -190,7 +189,7 @@
             <!-- Header Bar -->
             <div class="bg-[#0f172a] text-white px-6 py-3.5 rounded-t-2xl text-xs font-black tracking-wider uppercase flex items-center justify-between border-b border-slate-800">
                 <span class="flex items-center gap-2">
-                    <span>📊</span> <span>REKAPITULASI DATA e-RAPOR (UNIT {{ strtoupper($activeSchool->code ?? 'UNIT') }})</span>
+                    <span>REKAPITULASI DATA e-RAPOR (UNIT {{ strtoupper($activeSchool->code ?? 'UNIT') }})</span>
                 </span>
                 <span class="text-[11px] text-emerald-300 font-bold bg-emerald-950 px-3 py-1 rounded-lg border border-emerald-700">
                     Total: {{ $totalSchoolStudents }} Siswa Aktif
@@ -207,8 +206,7 @@
                     <div class="bg-white border border-slate-200 hover:border-blue-400 p-3.5 rounded-xl shadow-xs transition space-y-1.5">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Siswa Aktif</span>
-                            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center text-sm font-bold">🎓</span>
-                        </div>
+                            </div>
                         <div>
                             <div class="text-xl font-black text-slate-900">{{ $totalSchoolStudents }}</div>
                             <p class="text-[10px] text-slate-500 font-medium truncate">Terdaftar di unit</p>
@@ -219,8 +217,7 @@
                     <div class="bg-white border border-slate-200 hover:border-emerald-400 p-3.5 rounded-xl shadow-xs transition space-y-1.5">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Rombel Kelas</span>
-                            <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-sm font-bold">🏫</span>
-                        </div>
+                            </div>
                         <div>
                             <div class="text-xl font-black text-slate-900">{{ $totalClassrooms }}</div>
                             <p class="text-[10px] text-slate-500 font-medium truncate">Rombel aktif</p>
@@ -231,8 +228,7 @@
                     <div class="bg-white border border-slate-200 hover:border-purple-400 p-3.5 rounded-xl shadow-xs transition space-y-1.5">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Guru & KS</span>
-                            <span class="w-7 h-7 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center text-sm font-bold">🧑‍🏫</span>
-                        </div>
+                            </div>
                         <div>
                             <div class="text-xl font-black text-slate-900">{{ $rekapGuru }}</div>
                             <p class="text-[10px] text-slate-500 font-medium truncate">Pendidik unit</p>
@@ -243,8 +239,7 @@
                     <div class="bg-white border border-slate-200 hover:border-amber-400 p-3.5 rounded-xl shadow-xs transition space-y-1.5">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Mata Pelajaran</span>
-                            <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center text-sm font-bold">📖</span>
-                        </div>
+                            </div>
                         <div>
                             <div class="text-xl font-black text-slate-900">{{ $totalSubjects }}</div>
                             <p class="text-[10px] text-slate-500 font-medium truncate">Merdeka & JSIT</p>
@@ -256,8 +251,7 @@
                        class="bg-white border border-slate-200 hover:border-emerald-500 p-3.5 rounded-xl shadow-xs transition space-y-1.5 group block">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider group-hover:text-emerald-700 transition">Tujuan Belajar (TP)</span>
-                            <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-sm font-bold group-hover:scale-110 transition-transform">🎯</span>
-                        </div>
+                            </div>
                         <div>
                             <div class="text-xl font-black text-emerald-800">{{ $totalTpCount ?? 0 }}</div>
                             <p class="text-[10px] text-slate-500 font-medium truncate">TP aktif semester ini</p>
@@ -268,8 +262,7 @@
                     <div class="bg-white border border-slate-200 hover:border-teal-400 p-3.5 rounded-xl shadow-xs transition space-y-1.5">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Al-Qur'an Wafa</span>
-                            <span class="w-7 h-7 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center text-sm font-bold">✨</span>
-                        </div>
+                            </div>
                         <div>
                             <div class="text-xl font-black text-teal-800">{{ $rekapWafa }} / {{ $totalSchoolStudents }}</div>
                             <p class="text-[10px] text-slate-500 font-medium truncate">Siswa terinput Wafa</p>
@@ -280,8 +273,7 @@
                     <div class="bg-white border border-slate-200 hover:border-indigo-400 p-3.5 rounded-xl shadow-xs transition space-y-1.5">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Karakter 7 SKL</span>
-                            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center text-sm font-bold">🌙</span>
-                        </div>
+                            </div>
                         <div>
                             <div class="text-xl font-black text-indigo-800">{{ $rekapKarakter }} / {{ $totalSchoolStudents }}</div>
                             <p class="text-[10px] text-slate-500 font-medium truncate">Standar mutu JSIT</p>
@@ -293,8 +285,7 @@
                        class="bg-white border border-slate-200 hover:border-violet-400 p-3.5 rounded-xl shadow-xs transition space-y-1.5 group block">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider group-hover:text-violet-700 transition">P5 & Ekskul</span>
-                            <span class="w-7 h-7 rounded-lg bg-violet-50 text-violet-700 flex items-center justify-center text-sm font-bold group-hover:scale-110 transition-transform">🌟</span>
-                        </div>
+                            </div>
                         <div>
                             <div class="text-xl font-black text-violet-900">{{ $totalP5Count ?? 0 }} <span class="text-xs text-slate-500 font-bold">P5</span> • {{ $totalEkskulCount ?? 0 }} <span class="text-xs text-slate-500 font-bold">Ekskul</span></div>
                             <p class="text-[10px] text-slate-500 font-medium truncate">Ko-kurikuler & bakat</p>
@@ -312,8 +303,7 @@
                             <p class="text-xs font-black uppercase tracking-tight text-white truncate">Atur Rombel & Wali Kelas</p>
                             <p class="text-[10px] text-emerald-200 mt-0.5 truncate">Penetapan rombongan belajar & guru wali</p>
                         </div>
-                        <span class="w-7 h-7 rounded-lg bg-emerald-800 flex items-center justify-center text-xs font-black group-hover:scale-110 transition-transform text-white shrink-0 ml-2">🏫</span>
-                    </a>
+                        </a>
 
                     <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'students']) }}" 
                        class="bg-[#0f172a] hover:bg-slate-800 text-white p-3 rounded-xl shadow-xs flex items-center justify-between transition group">
@@ -321,8 +311,7 @@
                             <p class="text-xs font-black uppercase tracking-tight text-white truncate">Kelola Master Data Siswa</p>
                             <p class="text-[10px] text-slate-300 mt-0.5 truncate">Tambah & perbarui data siswa unit ini</p>
                         </div>
-                        <span class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-black group-hover:scale-110 transition-transform text-white shrink-0 ml-2">👥</span>
-                    </a>
+                        </a>
 
                     <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'tp']) }}" 
                        class="bg-emerald-800 hover:bg-emerald-900 text-white p-3 rounded-xl shadow-xs flex items-center justify-between transition group">
@@ -330,8 +319,7 @@
                             <p class="text-xs font-black uppercase tracking-tight text-white truncate">Tujuan Pembelajaran (TP)</p>
                             <p class="text-[10px] text-emerald-200 mt-0.5 truncate">Kelola rumusan capaian rapor kurikulum</p>
                         </div>
-                        <span class="w-7 h-7 rounded-lg bg-emerald-950 flex items-center justify-center text-xs font-black group-hover:scale-110 transition-transform text-white shrink-0 ml-2">🎯</span>
-                    </a>
+                        </a>
 
                     <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'settings']) }}" 
                        class="bg-amber-600 hover:bg-amber-700 text-white p-3 rounded-xl shadow-xs flex items-center justify-between transition group">
@@ -339,8 +327,7 @@
                             <p class="text-xs font-black uppercase tracking-tight text-white truncate">Upload Kop Surat & TTD</p>
                             <p class="text-[10px] text-amber-100 mt-0.5 truncate">Upload gambar kop cetak resmi rapor</p>
                         </div>
-                        <span class="w-7 h-7 rounded-lg bg-amber-700 flex items-center justify-center text-xs font-black group-hover:scale-110 transition-transform text-white shrink-0 ml-2">🖼️</span>
-                    </a>
+                        </a>
 
                 </div>
 
@@ -357,7 +344,7 @@
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
                         <h4 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                            <span>📊</span> <span>Progres Kelengkapan Nilai per Rombel Kelas</span>
+                            <span>Progres Kelengkapan Nilai per Rombel Kelas</span>
                         </h4>
                         <p class="text-[11px] text-slate-500 font-medium">Persentase capaian pengisian rapor terpadu (Mapel, Wafa, Karakter & Walas)</p>
                     </div>
@@ -375,7 +362,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
                     <div>
                         <h4 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                            <span>🎯</span> <span>Radar Capaian 7 SKL JSIT</span>
+                            <span>Radar Capaian 7 SKL JSIT</span>
                         </h4>
                         <p class="text-[11px] text-slate-500 font-medium">Distribusi standar mutu kepribadian Islam terpadu</p>
                     </div>
@@ -400,7 +387,7 @@
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <h4 class="font-black text-xs text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                                <span>🍩</span> <span>Sebaran Predikat Capaian Akademik & Tilawah Al-Qur'an</span>
+                                <span>Sebaran Predikat Capaian Akademik & Tilawah Al-Qur'an</span>
                             </h4>
                             <span id="predikatBadgeActive" class="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800">
                                 Semua Kelas
@@ -562,7 +549,7 @@
                                     </span>
                                 @else
                                     <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black inline-flex items-center gap-1 shadow-2xs">
-                                        <span>⏳</span> <span>{{ $assignedWaliCount }}/{{ $totalClassrooms }} Ditetapkan</span>
+                                        <span>{{ $assignedWaliCount }}/{{ $totalClassrooms }} Ditetapkan</span>
                                     </span>
                                 @endif
                             </td>
@@ -621,7 +608,7 @@
                                     </span>
                                 @else
                                     <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black inline-flex items-center gap-1 shadow-2xs">
-                                        <span>⏳</span> <span>Belum Ada TP</span>
+                                        <span>Belum Ada TP</span>
                                     </span>
                                 @endif
                             </td>
@@ -650,7 +637,7 @@
                                     </span>
                                 @else
                                     <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black inline-flex items-center gap-1">
-                                        <span>⏳</span> <span>{{ $rekapMapel }}/{{ $totalSchoolStudents }} Siswa</span>
+                                        <span>{{ $rekapMapel }}/{{ $totalSchoolStudents }} Siswa</span>
                                     </span>
                                 @endif
                             </td>
@@ -679,7 +666,7 @@
                                     </span>
                                 @else
                                     <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black inline-flex items-center gap-1">
-                                        <span>⏳</span> <span>{{ $rekapWafa }}/{{ $totalSchoolStudents }} Siswa</span>
+                                        <span>{{ $rekapWafa }}/{{ $totalSchoolStudents }} Siswa</span>
                                     </span>
                                 @endif
                             </td>
@@ -708,7 +695,7 @@
                                     </span>
                                 @else
                                     <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black inline-flex items-center gap-1">
-                                        <span>⏳</span> <span>{{ $rekapKarakter }}/{{ $totalSchoolStudents }} Siswa</span>
+                                        <span>{{ $rekapKarakter }}/{{ $totalSchoolStudents }} Siswa</span>
                                     </span>
                                 @endif
                             </td>
@@ -738,7 +725,7 @@
                                     </span>
                                 @else
                                     <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black inline-flex items-center gap-1">
-                                        <span>⏳</span> <span>Projek Disiapkan</span>
+                                        <span>Projek Disiapkan</span>
                                     </span>
                                 @endif
                             </td>
@@ -767,7 +754,7 @@
                                     </span>
                                 @else
                                     <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black inline-flex items-center gap-1">
-                                        <span>⏳</span> <span>{{ $rekapHomeroom }}/{{ $totalSchoolStudents }} Siswa</span>
+                                        <span>{{ $rekapHomeroom }}/{{ $totalSchoolStudents }} Siswa</span>
                                     </span>
                                 @endif
                             </td>
@@ -791,7 +778,6 @@
             <div class="px-6 py-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="p-1.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs">📊</span>
                         <h3 class="font-black text-sm text-slate-900">Matriks Kinerja Wali Kelas & Audit Kelengkapan Rapor</h3>
                         <span class="px-2 py-0.5 rounded text-[9px] font-black bg-blue-100 text-blue-800 uppercase tracking-wide">Unit {{ $activeSchool->code ?? 'SDIT' }}</span>
                     </div>
@@ -850,7 +836,6 @@
                             <!-- 2. Rombel Kelas -->
                             <td class="px-3 py-2.5">
                                 <div class="font-extrabold text-slate-900 text-xs flex items-center gap-1">
-                                    <span>🏫</span>
                                     <span class="whitespace-nowrap">{{ $data['classroom']->name }}</span>
                                 </div>
                                 <div class="flex items-center gap-1 mt-0.5">
@@ -946,7 +931,7 @@
                                     </span>
                                 @elseif($readyCount > 0)
                                     <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-black text-[10px] border border-amber-300 whitespace-nowrap">
-                                        ⏳ {{ $readyCount }}/{{ $stCount }}
+                                         {{ $readyCount }}/{{ $stCount }}
                                     </span>
                                 @else
                                     <span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-400 font-semibold text-[10px] whitespace-nowrap">
@@ -980,7 +965,7 @@
                                             onclick="openAiClassAnalysisModal({{ $data['classroom']->id }}, '{{ addslashes($data['classroom']->name) }}')" 
                                             class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-black text-[10px] transition shadow-2xs cursor-pointer active:scale-95"
                                             title="Analisis Kesiapan Rapor via Robbani AI">
-                                        <span>✨</span> <span>AI</span>
+                                        <span>AI</span>
                                     </button>
 
                                     <!-- Tombol WhatsApp Reminder -->
@@ -988,7 +973,7 @@
                                             onclick="openWaliReminderModal('{{ addslashes($walasName) }}', '{{ addslashes($data['classroom']->name) }}', '{{ $walasPhone }}', {{ $pct }}, {{ $stCount }})"
                                             class="inline-flex items-center gap-1 px-2 py-1 rounded-lg {{ $pct >= 100 ? 'bg-slate-100 text-slate-600 hover:bg-slate-200 border-slate-300' : 'bg-green-50 hover:bg-green-100 text-green-800 border-green-300' }} border font-black text-[10px] transition shadow-2xs cursor-pointer active:scale-95"
                                             title="Kirim Pesan Pengingat Resmi ke Wali Kelas">
-                                        <span>📲</span> <span>WA</span>
+                                        <span>WA</span>
                                     </button>
 
                                     <!-- Tombol Buka Kelas -->
@@ -1106,7 +1091,7 @@
                                     <button type="button" onclick="openEditUserModal({{ json_encode($u) }})" 
                                             class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 hover:border-amber-400 transition shadow-2xs cursor-pointer" 
                                             title="Edit Akun & Reset Password">
-                                        <span>✏️</span> <span>Edit</span>
+                                        <span>✏</span> <span>Edit</span>
                                     </button>
                                     @if(auth()->id() != $u->id && $u->role !== 'SUPER_ADMIN')
                                     <form action="{{ route('admin.academic.users.delete', $u->id) }}" method="POST" data-confirm="Apakah Anda yakin ingin menghapus akun {{ $u->name }} dari unit sekolah ini?" data-confirm-title="Hapus Akun Pengguna" data-confirm-icon="warning" data-confirm-color="#e11d48" data-confirm-btn="Ya, Hapus Akun" class="inline">
@@ -1114,7 +1099,7 @@
                                         <button type="submit" 
                                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:border-rose-400 transition shadow-2xs cursor-pointer" 
                                                 title="Hapus Akun">
-                                            <span>🗑️</span> <span>Hapus</span>
+                                            <span>Hapus</span>
                                         </button>
                                     </form>
                                     @endif
@@ -1215,7 +1200,7 @@
                     <button type="submit" 
                             class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs inline-flex whitespace-nowrap items-center gap-1.5 transition cursor-pointer shadow-xs active:scale-95"
                             title="Tarik data siswa dari Data Master Siswa ke e-Rapor unit ini">
-                        <span>📥</span> <span>Tarik dari Data Master</span>
+                        <span>Tarik dari Data Master</span>
                     </button>
                 </form>
 
@@ -1225,17 +1210,17 @@
                     <button type="submit" 
                             class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs inline-flex whitespace-nowrap items-center gap-1.5 transition cursor-pointer shadow-xs active:scale-95"
                             title="Tarik/sinkronkan data yang diinput di e-Rapor ke tabel data master siswa">
-                        <span>📤</span> <span>Sinkronkan ke Data Master</span>
+                        <span>Sinkronkan ke Data Master</span>
                     </button>
                 </form>
 
                 <a href="{{ route('admin.academic.students.template') }}" 
                    class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs inline-flex whitespace-nowrap items-center gap-1.5 transition border border-slate-300 shadow-2xs">
-                    <span>📄</span> <span>Template CSV</span>
+                    <span>Template CSV</span>
                 </a>
                 <button onclick="document.getElementById('modalImportSiswa').classList.remove('hidden')" 
                         class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-black text-xs inline-flex whitespace-nowrap items-center gap-1.5 transition cursor-pointer shadow-2xs">
-                    <span>📥</span> <span>Import CSV</span>
+                    <span>Import CSV</span>
                 </button>
                 <button onclick="openTambahSiswaModal()" 
                         class="px-4 py-2 rounded-xl bg-[#064e3b] hover:bg-[#047857] text-white font-black text-xs inline-flex whitespace-nowrap items-center gap-2 shadow-xs transition cursor-pointer active:scale-95">
@@ -1249,7 +1234,7 @@
             <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                     <h3 class="font-black text-sm text-slate-900 flex items-center gap-2">
-                        <span>📤</span> <span>Import Data Siswa (CSV)</span>
+                        <span>Import Data Siswa (CSV)</span>
                     </h3>
                     <button onclick="document.getElementById('modalImportSiswa').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg font-black cursor-pointer">✕</button>
                 </div>
@@ -1259,7 +1244,7 @@
                     <input type="hidden" name="school_id" value="{{ $schoolId }}">
 
                     <div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-xs">
-                        <p class="font-bold mb-1">📋 Petunjuk Import Sesuai e-Rapor:</p>
+                        <p class="font-bold mb-1">Petunjuk Import Sesuai e-Rapor:</p>
                         <p>1. Unduh <a href="{{ route('admin.academic.students.template') }}" class="underline font-black text-emerald-900">Format Template CSV Siswa</a>.</p>
                         <p>2. Kolom: NIS, NISN, Nama_Lengkap, Jenis_Kelamin_L_P, Nama_Rombel.</p>
                         <p>3. Jika rombel belum ada, sistem akan otomatis membuatnya.</p>
@@ -1296,7 +1281,7 @@
                     <option value="">-- Semua Rombel ({{ $unitStudents->count() }} Siswa) --</option>
                     @if($unitStudents->whereNull('classroom_id')->count() > 0)
                         <option value="unassigned" {{ $selectedClassroomId === 'unassigned' ? 'selected' : '' }} class="text-amber-700 font-bold">
-                            ⚠️ Belum Masuk Rombel ({{ $unitStudents->whereNull('classroom_id')->count() }} Siswa)
+                             Belum Masuk Rombel ({{ $unitStudents->whereNull('classroom_id')->count() }} Siswa)
                         </option>
                     @endif
                     @foreach($classrooms as $cls)
@@ -1316,7 +1301,6 @@
 
         @if($unitStudents->whereNull('classroom_id')->count() > 0)
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-900 flex items-start gap-3 text-xs">
-            <span class="text-lg">⚠️</span>
             <div class="flex-1">
                 <p class="font-extrabold text-amber-900">Perhatian: Ada {{ $unitStudents->whereNull('classroom_id')->count() }} siswa di unit ini yang belum dimasukkan ke Rombel / Kelas!</p>
                 <p class="text-amber-700 mt-0.5">Siswa yang belum memiliki rombel tidak akan muncul saat pengisian nilai e-Rapor kelas. Silakan klik tombol <b>Edit</b> pada baris siswa di tabel bawah untuk menentukan rombel/kelasnya.</p>
@@ -1333,7 +1317,7 @@
             <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 my-8 max-h-[90vh] flex flex-col">
                 <div class="flex items-center justify-between border-b border-slate-200 pb-3 shrink-0">
                     <h3 class="font-black text-sm text-slate-900 flex items-center gap-2">
-                        <span>🎓</span> <span id="titleModalSiswa">Tambah / Perbarui Data Siswa Lengkap</span>
+                        <span id="titleModalSiswa">Tambah / Perbarui Data Siswa Lengkap</span>
                     </h3>
                     <button onclick="document.getElementById('modalTambahSiswa').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg font-black cursor-pointer">✕</button>
                 </div>
@@ -1348,7 +1332,6 @@
                         <div class="w-24 h-32 rounded-xl border-2 border-dashed border-emerald-300 bg-white flex flex-col items-center justify-center overflow-hidden shrink-0 shadow-xs relative">
                             <img id="preview_student_photo" src="" alt="Pratinjau Foto" class="w-full h-full object-cover hidden">
                             <div id="placeholder_student_photo" class="text-center p-2 text-slate-400">
-                                <span class="text-2xl block mb-1">📷</span>
                                 <span class="text-[10px] font-bold text-slate-600 block">Pas Foto 3x4</span>
                             </div>
                         </div>
@@ -1365,7 +1348,7 @@
                     <!-- Bagian 1: Data Pokok Siswa -->
                     <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
                         <h4 class="font-black text-slate-800 uppercase text-[11px] flex items-center gap-1.5">
-                            <span>📌</span> <span>1. Data Pokok Siswa & Rombel</span>
+                            <span>1. Data Pokok Siswa & Rombel</span>
                         </h4>
                         
                         <div>
@@ -1417,7 +1400,7 @@
                     <!-- Bagian 2: Kelahiran & Pendidikan Sebelumnya -->
                     <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
                         <h4 class="font-black text-slate-800 uppercase text-[11px] flex items-center gap-1.5">
-                            <span>🎂</span> <span>2. Kelahiran, Agama & Asal Sekolah</span>
+                            <span>2. Kelahiran, Agama & Asal Sekolah</span>
                         </h4>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1448,7 +1431,7 @@
                     <!-- Bagian 3: Data Orang Tua & Wali -->
                     <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
                         <h4 class="font-black text-slate-800 uppercase text-[11px] flex items-center gap-1.5">
-                            <span>👨‍👩‍👧</span> <span>3. Data Orang Tua & Wali Siswa</span>
+                            <span>3. Data Orang Tua & Wali Siswa</span>
                         </h4>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1499,7 +1482,7 @@
                     <!-- Bagian 4: Alamat Domisili Siswa -->
                     <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
                         <h4 class="font-black text-slate-800 uppercase text-[11px] flex items-center gap-1.5">
-                            <span>🏡</span> <span>4. Alamat Tempat Tinggal Siswa</span>
+                            <span>4. Alamat Tempat Tinggal Siswa</span>
                         </h4>
 
                         <div>
@@ -1547,7 +1530,7 @@
                         </button>
                         <button type="submit" 
                                 class="px-5 py-2.5 rounded-xl bg-[#064e3b] hover:bg-[#047857] text-white font-black transition cursor-pointer shadow-xs active:scale-95">
-                            💾 Simpan Seluruh Data Siswa
+                             Simpan Seluruh Data Siswa
                         </button>
                     </div>
                 </form>
@@ -1573,7 +1556,7 @@
                     <span class="text-lg font-black text-slate-900">{{ $displayedStudents->count() }} <span class="text-xs font-semibold text-slate-400">Siswa</span></span>
                 </div>
                 <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg">
-                    🎓
+                    <i class="fa-solid fa-graduation-cap"></i>
                 </div>
             </div>
             <div class="bg-white p-3.5 rounded-xl border border-emerald-200 shadow-2xs flex items-center justify-between">
@@ -1582,7 +1565,7 @@
                     <span class="text-lg font-black text-emerald-800">{{ $withPhotoCount }} <span class="text-xs font-semibold text-emerald-600">Siswa ({{ $displayedStudents->count() > 0 ? round(($withPhotoCount / $displayedStudents->count()) * 100) : 0 }}%)</span></span>
                 </div>
                 <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg">
-                    🖼️
+                    <i class="fa-solid fa-image"></i>
                 </div>
             </div>
             <div class="bg-white p-3.5 rounded-xl border {{ $withoutPhotoCount > 0 ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200' }} shadow-2xs flex items-center justify-between">
@@ -1591,7 +1574,7 @@
                     <span class="text-lg font-black {{ $withoutPhotoCount > 0 ? 'text-rose-700' : 'text-slate-700' }}">{{ $withoutPhotoCount }} <span class="text-xs font-semibold {{ $withoutPhotoCount > 0 ? 'text-rose-500' : 'text-slate-400' }}">Siswa</span></span>
                 </div>
                 <div class="w-9 h-9 rounded-xl {{ $withoutPhotoCount > 0 ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-500' }} flex items-center justify-center text-lg">
-                    📷
+                    <i class="fa-solid fa-circle-dot"></i>
                 </div>
             </div>
         </div>
@@ -1696,7 +1679,7 @@
                                     </span>
                                 @else
                                     <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs whitespace-nowrap">
-                                        ⚠️ Belum Ada Rombel
+                                         Belum Ada Rombel
                                     </span>
                                 @endif
                             </td>
@@ -1713,19 +1696,19 @@
                                     <button onclick="editSiswaLengkap({{ json_encode($stDataArr, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) }})" 
                                             class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 hover:border-amber-400 transition shadow-2xs cursor-pointer"
                                             title="Edit Data Siswa">
-                                        <span>✏️</span> <span>Edit</span>
+                                        <span>✏</span> <span>Edit</span>
                                     </button>
                                     <a href="{{ route('admin.academic.report-card', $st->id) }}" target="_blank"
                                        class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-sky-300 bg-sky-50 text-sky-700 hover:bg-sky-100 hover:border-sky-400 transition shadow-2xs"
                                        title="Lihat Pratinjau Rapor">
-                                        <span>📄</span> <span>Rapor</span>
+                                        <span>Rapor</span>
                                     </a>
                                     <form method="POST" action="{{ route('admin.academic.students.delete', $st->id) }}" data-confirm="Apakah Anda yakin ingin menghapus siswa {{ addslashes($st->full_name) }}?" data-confirm-title="Hapus Siswa" data-confirm-icon="warning" data-confirm-color="#e11d48" data-confirm-btn="Ya, Hapus Siswa" class="inline">
                                         @csrf
                                         <button type="submit" 
                                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:border-rose-400 transition shadow-2xs cursor-pointer" 
                                                 title="Hapus Siswa">
-                                            <span>🗑️</span> <span>Hapus</span>
+                                            <span>Hapus</span>
                                         </button>
                                     </form>
                                 </div>
@@ -1914,7 +1897,7 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg font-black shrink-0">
-                    🏫
+                    <i class="fa-solid fa-school"></i>
                 </div>
                 <div>
                     <span class="text-[10px] font-black uppercase text-slate-400">Total Rombel</span>
@@ -1924,7 +1907,7 @@
 
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg font-black shrink-0">
-                    👥
+                    <i class="fa-solid fa-users"></i>
                 </div>
                 <div>
                     <span class="text-[10px] font-black uppercase text-slate-400">Siswa di Rombel</span>
@@ -1934,7 +1917,7 @@
 
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg font-black shrink-0">
-                    👨‍🏫
+                    <i class="fa-solid fa-school"></i>
                 </div>
                 <div>
                     <span class="text-[10px] font-black uppercase text-slate-400">Wali Kelas Terisi</span>
@@ -1944,7 +1927,7 @@
 
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg font-black shrink-0">
-                    📌
+                    <i class="fa-solid fa-thumbtack"></i>
                 </div>
                 <div>
                     <span class="text-[10px] font-black uppercase text-slate-400">Tingkat / Jenjang</span>
@@ -1959,7 +1942,7 @@
                 <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg font-black shadow-xs">
-                            🏫
+                            <i class="fa-solid fa-school"></i>
                         </div>
                         <div>
                             <h3 class="font-black text-sm text-slate-900" id="modalRombelTitle">Formulir Rombongan Belajar</h3>
@@ -2018,7 +2001,7 @@
                             Batal
                         </button>
                         <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#064e3b] hover:bg-[#047857] text-white font-black transition cursor-pointer shadow-md active:scale-95">
-                            💾 Simpan Data Rombel
+                             Simpan Data Rombel
                         </button>
                     </div>
                 </form>
@@ -2062,9 +2045,6 @@
                             <!-- Rombel & Tingkat -->
                             <td class="px-4 py-3.5">
                                 <div class="flex items-center gap-2.5">
-                                    <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-black shrink-0">
-                                        🏫
-                                    </span>
                                     <div>
                                         <div class="font-black text-slate-900 text-sm leading-snug">{{ $cls->name }}</div>
                                         <div class="flex items-center gap-1.5 mt-0.5">
@@ -2083,7 +2063,6 @@
                                     <div>
                                         @if($cls->homeroomTeacher)
                                             <div class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                                                <span>👨‍🏫</span>
                                                 <span>{{ $cls->homeroomTeacher->name }}</span>
                                             </div>
                                             <div class="text-[10px] text-slate-500 font-medium mt-0.5">
@@ -2091,7 +2070,7 @@
                                             </div>
                                         @else
                                             <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold inline-flex items-center gap-1">
-                                                <span>⚠️</span> Belum Ditetapkan
+                                                Belum Ditetapkan
                                             </span>
                                         @endif
                                     </div>
@@ -2107,7 +2086,7 @@
                                         <form method="POST" action="{{ route('admin.academic.classrooms.signature', $cls->id) }}" enctype="multipart/form-data" class="inline">
                                             @csrf
                                             <label class="cursor-pointer px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[10px] border border-slate-300 transition shadow-2xs inline-flex items-center gap-1" title="Upload Tanda Tangan Digital">
-                                                <span>✍️</span> <span>{{ !empty($cls->homeroom_signature_path) ? 'Ganti' : 'Upload TTD' }}</span>
+                                                <span>✍</span> <span>{{ !empty($cls->homeroom_signature_path) ? 'Ganti' : 'Upload TTD' }}</span>
                                                 <input type="file" name="homeroom_signature" accept="image/*" class="hidden" onchange="this.form.submit()">
                                             </label>
                                         </form>
@@ -2118,7 +2097,7 @@
                             <!-- Kapasitas & Siswa Terdaftar -->
                             <td class="px-4 py-3.5 text-center">
                                 <span class="px-2.5 py-1 rounded-lg {{ $stCount > 0 ? 'bg-emerald-50 text-emerald-800 border-emerald-200/60' : 'bg-slate-100 text-slate-600 border-slate-200' }} border font-black text-xs inline-flex items-center gap-1">
-                                    <span>👥</span> <span>{{ $stCount }} / {{ $cap }} Siswa</span>
+                                    <span>{{ $stCount }} / {{ $cap }} Siswa</span>
                                 </span>
                             </td>
 
@@ -2137,7 +2116,7 @@
                                             onclick="bukaModalEditRombel({{ $cls->id }}, '{{ addslashes($cls->name) }}', {{ $cls->level_id ?? 'null' }}, {{ $cls->capacity ?? 28 }}, '{{ addslashes($cls->room_number ?? '') }}', {{ $cls->homeroom_teacher_id ?? 'null' }})"
                                             class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 hover:border-amber-400 transition shadow-2xs cursor-pointer" 
                                             title="Edit Rombel">
-                                        <span>✏️</span> <span>Edit</span>
+                                        <span>✏</span> <span>Edit</span>
                                     </button>
 
                                     <!-- Tombol Hapus Rombel -->
@@ -2146,7 +2125,7 @@
                                         <button type="submit" 
                                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:border-rose-400 transition shadow-2xs cursor-pointer" 
                                                 title="Hapus Rombel">
-                                            <span>🗑️</span> <span>Hapus</span>
+                                            <span>Hapus</span>
                                         </button>
                                     </form>
                                 </div>
@@ -2229,11 +2208,11 @@
             <div class="flex items-center gap-2.5 flex-wrap sm:shrink-0">
                 <a href="{{ route('admin.academic.subjects.template') }}" 
                    class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs inline-flex whitespace-nowrap items-center gap-1.5 transition border border-slate-300 shadow-2xs">
-                    <span>📥</span> <span>Format Template CSV</span>
+                    <span>Format Template CSV</span>
                 </a>
                 <button onclick="document.getElementById('modalImportMapel').classList.remove('hidden')" 
                         class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-black text-xs inline-flex whitespace-nowrap items-center gap-1.5 transition cursor-pointer shadow-2xs">
-                    <span>📤</span> <span>Upload / Import CSV</span>
+                    <span>Upload / Import CSV</span>
                 </button>
                 <button onclick="openTambahMapelModal()" 
                         class="px-4 py-2 rounded-xl bg-[#064e3b] hover:bg-[#047857] text-white font-black text-xs inline-flex whitespace-nowrap items-center gap-2 shadow-xs transition cursor-pointer active:scale-95">
@@ -2247,7 +2226,7 @@
             <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                     <h3 class="font-black text-sm text-slate-900 flex items-center gap-2">
-                        <span>📤</span> <span>Import Mata Pelajaran (CSV)</span>
+                        <span>Import Mata Pelajaran (CSV)</span>
                     </h3>
                     <button onclick="document.getElementById('modalImportMapel').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg font-black cursor-pointer">✕</button>
                 </div>
@@ -2257,7 +2236,7 @@
                     <input type="hidden" name="school_id" value="{{ $schoolId }}">
 
                     <div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-xs">
-                        <p class="font-bold mb-1">📋 Petunjuk Import Mapel:</p>
+                        <p class="font-bold mb-1">Petunjuk Import Mapel:</p>
                         <p>1. Unduh <a href="{{ route('admin.academic.subjects.template') }}" class="underline font-black text-emerald-900">Format Template CSV Mapel</a>.</p>
                         <p>2. Kolom: Kode_Mapel, Nama_Mata_Pelajaran, Kelompok_Kurikulum, KKTP_KKM.</p>
                     </div>
@@ -2287,7 +2266,7 @@
             <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                     <h3 class="font-black text-sm text-slate-900 flex items-center gap-2">
-                        <span>📚</span> <span id="titleModalMapel">Tambah / Perbarui Mata Pelajaran</span>
+                        <span id="titleModalMapel">Tambah / Perbarui Mata Pelajaran</span>
                     </h3>
                     <button onclick="document.getElementById('modalTambahMapel').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg font-black cursor-pointer">✕</button>
                 </div>
@@ -2411,14 +2390,14 @@
                                     <button onclick="editMapel('{{ $sb->id }}', '{{ $sb->code }}', '{{ addslashes($sb->name) }}', '{{ $sb->category }}', '{{ $sb->passing_grade }}')" 
                                             class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 hover:border-amber-400 transition shadow-2xs cursor-pointer"
                                             title="Edit Mapel">
-                                        <span>✏️</span> <span>Edit</span>
+                                        <span>✏</span> <span>Edit</span>
                                     </button>
                                     <form method="POST" action="{{ route('admin.academic.subjects.delete', $sb->id) }}" data-confirm="Apakah Anda yakin ingin menghapus mapel {{ addslashes($sb->name) }}?" data-confirm-title="Hapus Mata Pelajaran" data-confirm-icon="warning" data-confirm-color="#e11d48" data-confirm-btn="Ya, Hapus Mapel" class="inline">
                                         @csrf
                                         <button type="submit" 
                                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:border-rose-400 transition shadow-2xs cursor-pointer" 
                                                 title="Hapus Mapel">
-                                            <span>🗑️</span> <span>Hapus</span>
+                                            <span>Hapus</span>
                                         </button>
                                     </form>
                                 </div>
@@ -2498,7 +2477,7 @@
                     </span>
                 </div>
                 <h2 class="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <span>🎯</span> <span>Tujuan Pembelajaran (TP) Mata Pelajaran</span>
+                    <span>Tujuan Pembelajaran (TP) Mata Pelajaran</span>
                 </h2>
                 <p class="text-xs text-slate-600 max-w-3xl leading-relaxed">
                     <strong>Fungsi TP di e-Rapor:</strong> Tujuan Pembelajaran (TP) diturunkan dari Capaian Pembelajaran (CP) sebagai acuan penilaian formatif & sumatif. Ketercapaian TP oleh siswa digunakan oleh sistem untuk <em>menyusun narasi deskripsi capaian kompetensi tertinggi & terendah</em> pada rapor secara otomatis dan seragam.
@@ -2511,7 +2490,6 @@
                     <input type="hidden" name="subject_id" value="{{ $selectedSubjectId }}">
                     <button type="submit" 
                             class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-black text-xs flex items-center gap-2 transition cursor-pointer shadow-xs active:scale-95">
-                        <span>⚡</span>
                         <span>Generate Paket TP Standar</span>
                     </button>
                 </form>
@@ -2562,7 +2540,7 @@
 
                 <div class="flex items-center gap-2">
                     <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition">
-                        🔍 Filter
+                         Filter
                     </button>
                     <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'tp']) }}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
                         Reset
@@ -2634,14 +2612,14 @@
                                     <button type="button" onclick="editTp({{ json_encode($tp) }})"
                                             class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 hover:border-amber-400 transition shadow-2xs cursor-pointer"
                                             title="Edit TP">
-                                        <span>✏️</span> <span>Edit</span>
+                                        <span>✏</span> <span>Edit</span>
                                     </button>
                                     <form method="POST" action="{{ route('admin.academic.tp.delete', $tp->id) }}" data-confirm="Hapus Tujuan Pembelajaran {{ $tp->code }}?" data-confirm-title="Hapus TP" data-confirm-icon="warning" data-confirm-color="#e11d48" data-confirm-btn="Ya, Hapus TP" class="inline">
                                         @csrf
                                         <button type="submit" 
                                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:border-rose-400 transition shadow-2xs cursor-pointer" 
                                                 title="Hapus TP">
-                                            <span>🗑️</span> <span>Hapus</span>
+                                            <span>Hapus</span>
                                         </button>
                                     </form>
                                 </div>
@@ -2651,7 +2629,7 @@
                         <tr>
                             <td colspan="8" class="px-6 py-12 text-center text-slate-500 font-medium">
                                 <div class="max-w-md mx-auto space-y-3">
-                                    <div class="text-4xl">🎯</div>
+                                    <div class="text-4xl"></div>
                                     <h4 class="font-bold text-slate-800 text-sm">Belum Ada Tujuan Pembelajaran (TP)</h4>
                                     <p class="text-xs text-slate-500">
                                         Silakan klik tombol <strong>"Generate Paket TP Standar"</strong> di atas untuk membuat TP otomatis sesuai standar Kurikulum Merdeka Kemendikbudristek untuk semua mapel unit ini.
@@ -2671,7 +2649,6 @@
         <div class="bg-white w-full max-w-xl rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="text-lg">🎯</span>
                     <h3 class="font-bold text-sm" id="modalTpTitle">Tambah Tujuan Pembelajaran (TP)</h3>
                 </div>
                 <button type="button" onclick="tutupModalTambahTp()" class="text-slate-400 hover:text-white text-lg cursor-pointer">&times;</button>
@@ -2727,7 +2704,7 @@
                     </label>
                     <input type="text" name="short_desc" id="tp_short_desc" required placeholder="Contoh: memahami konsep bilangan cacah dan nilai tempat" class="w-full text-xs font-bold text-slate-800 rounded-xl border border-slate-300 p-2.5 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600">
                     <p class="text-[11px] text-slate-500 mt-1">
-                        💡 <em>Tips Kurikulum Merdeka:</em> Gunakan kata kerja operasional bentuk pasif/aktif seperti: "memahami...", "menganalisis...", "mempraktikkan...", "menyajikan...".
+                         <em>Tips Kurikulum Merdeka:</em>Gunakan kata kerja operasional bentuk pasif/aktif seperti: "memahami...", "menganalisis...", "mempraktikkan...", "menyajikan...".
                     </p>
                 </div>
 
@@ -2820,7 +2797,7 @@
             <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                     <h3 class="font-black text-sm text-slate-900 flex items-center gap-2">
-                        <span>🥋</span> <span id="titleModalEkskul">Tambah / Edit Ekstrakurikuler</span>
+                        <span id="titleModalEkskul">Tambah / Edit Ekstrakurikuler</span>
                     </h3>
                     <button onclick="document.getElementById('modalTambahEkskul').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg font-black cursor-pointer">✕</button>
                 </div>
@@ -2903,14 +2880,14 @@
                                     <button onclick="editEkskul('{{ $ek->id }}', '{{ addslashes($ek->name) }}', '{{ addslashes($ek->coach_name ?? '') }}', '{{ addslashes($ek->description ?? '') }}')" 
                                             class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 hover:border-amber-400 transition shadow-2xs cursor-pointer"
                                             title="Edit Ekskul">
-                                        <span>✏️</span> <span>Edit</span>
+                                        <span>✏</span> <span>Edit</span>
                                     </button>
                                     <form method="POST" action="{{ route('admin.academic.extracurriculars.delete', $ek->id) }}" data-confirm="Apakah Anda yakin ingin menghapus ekskul {{ addslashes($ek->name) }}?" data-confirm-title="Hapus Ekskul" data-confirm-icon="warning" data-confirm-color="#e11d48" data-confirm-btn="Ya, Hapus Ekskul" class="inline">
                                         @csrf
                                         <button type="submit" 
                                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:border-rose-400 transition shadow-2xs cursor-pointer" 
                                                 title="Hapus Ekskul">
-                                            <span>🗑️</span> <span>Hapus</span>
+                                            <span>Hapus</span>
                                         </button>
                                     </form>
                                 </div>
@@ -2986,7 +2963,7 @@
             <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                     <h3 class="font-black text-sm text-slate-900 flex items-center gap-2">
-                        <span>🌱</span> <span id="titleModalP5">Tambah / Edit Projek P5</span>
+                        <span id="titleModalP5">Tambah / Edit Projek P5</span>
                     </h3>
                     <button onclick="document.getElementById('modalTambahP5').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-lg font-black cursor-pointer">✕</button>
                 </div>
@@ -3079,14 +3056,14 @@
                                     <button onclick="editP5('{{ $p5->id }}', '{{ addslashes($p5->theme) }}', '{{ addslashes($p5->title) }}', '{{ addslashes($p5->coordinator_name ?? '') }}', '{{ addslashes($p5->description ?? '') }}')" 
                                             class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 hover:border-amber-400 transition shadow-2xs cursor-pointer"
                                             title="Edit Projek P5">
-                                        <span>✏️</span> <span>Edit</span>
+                                        <span>✏</span> <span>Edit</span>
                                     </button>
                                     <form method="POST" action="{{ route('admin.academic.p5.delete', $p5->id) }}" data-confirm="Apakah Anda yakin ingin menghapus projek {{ addslashes($p5->title) }}?" data-confirm-title="Hapus Projek P5" data-confirm-icon="warning" data-confirm-color="#e11d48" data-confirm-btn="Ya, Hapus Projek" class="inline">
                                         @csrf
                                         <button type="submit" 
                                                 class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 hover:border-rose-400 transition shadow-2xs cursor-pointer" 
                                                 title="Hapus Projek P5">
-                                            <span>🗑️</span> <span>Hapus</span>
+                                            <span>Hapus</span>
                                         </button>
                                     </form>
                                 </div>
@@ -3204,15 +3181,15 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <button type="button" onclick="generateAllNarrativesAi()" 
                                 class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
-                            <span>✨</span> <span>Robbani AI Narasi Kelas</span>
+                            <span>Robbani AI Narasi Kelas</span>
                         </button>
                         <button type="button" onclick="autoGenerateAllDescriptions()" 
                                 class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
-                            <span>⚡</span> <span>Template Otomatis</span>
+                            <span>Template Otomatis</span>
                         </button>
                         <button type="submit" 
                                 class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs flex items-center gap-2 transition shadow-sm cursor-pointer active:scale-95">
-                            <span>💾</span> <span>SIMPAN SEMUA NILAI KELAS</span>
+                            <span>SIMPAN SEMUA NILAI KELAS</span>
                         </button>
                     </div>
                 </div>
@@ -3222,20 +3199,20 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-emerald-100">
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-800 text-white font-black text-xs shadow-xs">
-                                <span>🎯</span> <span>Tujuan Pembelajaran (TP) Aktif di Rapor:</span>
+                                <span>Tujuan Pembelajaran (TP) Aktif di Rapor:</span>
                             </span>
                             <span class="text-xs font-black text-emerald-950">
                                 {{ $selectedSubject->name ?? 'Mata Pelajaran' }}
                             </span>
                             <button type="button" onclick="bukaModalPetunjukTp()" 
                                     class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs transition cursor-pointer shadow-2xs">
-                                <span>ℹ️</span> <span>Info Petunjuk TP Rapor</span>
+                                <span>ℹ</span> <span>Info Petunjuk TP Rapor</span>
                             </button>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
                             <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'tp', 'subject_id' => $selectedSubjectId]) }}" 
                                class="px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-black transition flex items-center gap-1.5 shadow-2xs">
-                                <span>⚙️</span> <span>Kelola TP Mapel Ini</span>
+                                <span>⚙</span> <span>Kelola TP Mapel Ini</span>
                             </a>
                         </div>
                     </div>
@@ -3257,7 +3234,7 @@
                     @else
                         <div class="p-3 bg-white/80 rounded-xl border border-dashed border-emerald-300 flex items-center justify-between text-xs text-slate-600">
                             <div class="flex items-center gap-2">
-                                <span class="text-base">ℹ️</span>
+                                <span class="text-base">ℹ</span>
                                 <span>Belum ada Tujuan Pembelajaran (TP) yang diaktifkan untuk mata pelajaran ini.</span>
                             </div>
                             <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'tp', 'subject_id' => $selectedSubjectId]) }}" 
@@ -3350,12 +3327,12 @@
                                             <button type="button" onclick="bukaModalPilihTp('{{ $student->id }}', '{{ addslashes($student->full_name) }}')" 
                                                     class="px-2 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-black text-[10px] border border-emerald-300 transition cursor-pointer flex items-center gap-1"
                                                     title="Pilih Tujuan Pembelajaran yang dikuasai dan perlu bimbingan">
-                                                <span>🎯 Pilih TP</span>
+                                                <span>Pilih TP</span>
                                             </button>
                                             <button type="button" onclick="generateAiNarrativeSingle('{{ $student->id }}', '{{ addslashes($student->full_name) }}')" 
                                                     class="px-2 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-black text-[10px] border border-indigo-200 transition cursor-pointer flex items-center gap-1"
                                                     title="Generate narasi otomatis menggunakan Robbani AI">
-                                                <span>✨ AI Narasi</span>
+                                                <span>AI Narasi</span>
                                             </button>
                                         </div>
                                     </div>
@@ -3381,11 +3358,11 @@
                 @if($classStudents->isNotEmpty())
                 <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <p class="text-xs text-slate-500 font-semibold">
-                        💡 Tips Guru: Masukkan angka nilai SAS (0-100), tekan tombol "Generate Narasi Otomatis" atau "🎯 Pilih TP", lalu klik "Simpan Semua Nilai Kelas".
+                         Tips Guru: Masukkan angka nilai SAS (0-100), tekan tombol "Generate Narasi Otomatis"atau "Pilih TP", lalu klik "Simpan Semua Nilai Kelas".
                     </p>
                     <button type="submit" 
                             class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs flex items-center gap-2 transition shadow-md cursor-pointer active:scale-95">
-                        <span>💾</span> <span>SIMPAN SEMUA NILAI KELAS</span>
+                        <span>SIMPAN SEMUA NILAI KELAS</span>
                     </button>
                 </div>
                 @endif
@@ -3397,7 +3374,6 @@
             <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] flex flex-col">
                 <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
                     <div class="flex items-center gap-2.5">
-                        <span class="text-xl">🎯</span>
                         <div>
                             <h3 class="font-black text-sm" id="modalPilihTpTitle">Pilih Capaian Tujuan Pembelajaran (TP)</h3>
                             <p class="text-[11px] text-slate-300 font-semibold" id="modalPilihTpSubtitle">Mata Pelajaran: {{ $selectedSubject->name ?? 'Mata Pelajaran' }}</p>
@@ -3410,14 +3386,14 @@
                     @if(($activeLearningObjectives ?? collect())->isEmpty())
                         <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
                             <p class="font-extrabold flex items-center gap-1.5 mb-1">
-                                <span>⚠️</span> Belum Ada Tujuan Pembelajaran (TP) Terdaftar untuk Mapel Ini
+                                Belum Ada Tujuan Pembelajaran (TP) Terdaftar untuk Mapel Ini
                             </p>
                             <p class="text-amber-800 mb-3">
                                 Anda dapat mengaktifkan atau generate paket TP standar terlebih dahulu di menu Tujuan Pembelajaran.
                             </p>
                             <a href="{{ route('admin.academic.grades', ['school_id' => $schoolId, 'menu' => 'tp', 'subject_id' => $selectedSubjectId]) }}" 
                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition">
-                                <span>🎯</span> Buka Pengaturan TP Sekarang
+                                Buka Pengaturan TP Sekarang
                             </a>
                         </div>
                     @else
@@ -3470,7 +3446,7 @@
                         <div>
                             <div class="flex items-center justify-between mb-1.5">
                                 <label class="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                                    <span>📝</span> Pratinjau Kalimat Deskripsi Rapor:
+                                    Pratinjau Kalimat Deskripsi Rapor:
                                 </label>
                                 <span class="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                                     Standar Panduan e-Rapor Kemendikbud
@@ -3487,7 +3463,7 @@
                     </button>
                     @if(($activeLearningObjectives ?? collect())->isNotEmpty())
                         <button type="button" onclick="terapkanTpKeRapor()" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs transition cursor-pointer shadow-md active:scale-95 flex items-center gap-1.5">
-                            <span>✅</span> Terapkan ke Rapor Siswa
+                            Terapkan ke Rapor Siswa
                         </button>
                     @endif
                 </div>
@@ -3499,7 +3475,6 @@
             <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] flex flex-col">
                 <div class="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between shrink-0">
                     <div class="flex items-center gap-2.5">
-                        <span class="text-xl">📖</span>
                         <div>
                             <h3 class="font-black text-sm">Petunjuk Penilaian & Tujuan Pembelajaran (TP)</h3>
                             <p class="text-[11px] text-emerald-200 font-semibold">Standar Resmi Kurikulum Merdeka & Standar Mutu JSIT Indonesia</p>
@@ -3537,13 +3512,13 @@
                         </h4>
                         <ul class="list-disc pl-5 space-y-1 text-slate-700">
                             <li>Format standar resmi memuat dua aspek utama: <strong>kompetensi tertinggi (dikuasai)</strong> dan <strong>kompetensi yang perlu ditingkatkan (bimbingan)</strong>.</li>
-                            <li>Gunakan fitur <strong>"🎯 Pilih TP"</strong> pada tiap baris siswa untuk memilih otomatis, atau gunakan <strong>"✨ Robbani AI Narasi"</strong> untuk narasi pedagogis Islami otomatis.</li>
+                            <li>Gunakan fitur <strong>"Pilih TP"</strong>pada tiap baris siswa untuk memilih otomatis, atau gunakan <strong>"Robbani AI Narasi"</strong>untuk narasi pedagogis Islami otomatis.</li>
                         </ul>
                     </div>
 
                     <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200 space-y-1.5">
                         <h4 class="font-black text-amber-950 flex items-center gap-2">
-                            <span>💡</span> <span>Kekhasan Sekolah Islam Terpadu (SIT)</span>
+                            <span>Kekhasan Sekolah Islam Terpadu (SIT)</span>
                         </h4>
                         <p class="text-amber-900">
                             Selain capaian kognitif, lembar rapor SIT mencantumkan Evaluasi Al-Qur'an (Metode Wafa & Tahfidz) serta Radar Karakter 7 SKL JSIT yang terintegrasi langsung dalam modul ini.
@@ -3585,7 +3560,7 @@
             </form>
 
             <div class="flex items-center gap-2 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-200 text-xs font-bold text-teal-900">
-                <span>📖</span> <span>Metode Wafa: 5 Buku Tahsin, Irama Hijaz Wafa, & Ujian Tasmi' Sekali Duduk</span>
+                <span>Metode Wafa: 5 Buku Tahsin, Irama Hijaz Wafa, & Ujian Tasmi'Sekali Duduk</span>
             </div>
         </div>
 
@@ -3613,17 +3588,17 @@
                         <button type="button" onclick="applyAllQuranTemplates()"
                                 class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-300 text-teal-800 font-black text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs"
                                 title="Otomatis isi catatan Al-Qur'an semua siswa sesuai nilai makhraj, tajwid, dan jilid riil">
-                            <span>📋</span> <span>Template Semua Siswa</span>
+                            <span>Template Semua Siswa</span>
                         </button>
                         <button type="button" onclick="generateAllQuranAi()"
                                 class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-black text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs"
                                 title="Generate evaluasi Al-Qur'an AI untuk semua siswa secara berurutan">
-                            <span>✨</span> <span>AI Semua Siswa</span>
+                            <span>AI Semua Siswa</span>
                         </button>
                         @endif
                         <button type="submit" 
                                 class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-black text-xs flex items-center gap-2 transition shadow-sm cursor-pointer active:scale-95 whitespace-nowrap">
-                            <span>💾</span> <span>SIMPAN NILAI AL-QUR'AN</span>
+                            <span>SIMPAN NILAI AL-QUR'AN</span>
                         </button>
                     </div>
                 </div>
@@ -3642,7 +3617,7 @@
                 <div class="px-6 py-3 bg-teal-50/70 border-b border-teal-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 flex-wrap">
                         <label for="classroom_quran_teacher_name" class="font-black text-teal-950 text-xs flex items-center gap-1 shrink-0">
-                            <span>👳‍♂️</span> <span>{{ $wafaTitleGreeting }} Wafa Kelas Ini:</span>
+                            <span>♂</span> <span>{{ $wafaTitleGreeting }} Wafa Kelas Ini:</span>
                         </label>
                         <div class="flex items-center gap-2">
                             <input type="text" name="classroom_quran_teacher_name" id="classroom_quran_teacher_name" 
@@ -3653,12 +3628,12 @@
                             <button type="button" onclick="applyClassQuranTeacherToAll()"
                                     class="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-black text-xs transition cursor-pointer shadow-2xs flex items-center gap-1 active:scale-95 whitespace-nowrap"
                                     title="Terapkan nama {{ $wafaTitleGreeting }} ini ke semua kolom komentar siswa di bawah">
-                                <span>⬇️</span> <span>Terapkan ke Semua Kolom</span>
+                                <span>⬇</span> <span>Terapkan ke Semua Kolom</span>
                             </button>
                         </div>
                     </div>
                     <p class="text-[11px] text-teal-800 font-semibold flex items-center gap-1">
-                        <span>💡</span> <span>Nama pengampu dapat diedit langsung per siswa di kolom komentar bawah.</span>
+                        <span>Nama pengampu dapat diedit langsung per siswa di kolom komentar bawah.</span>
                     </p>
                 </div>
 
@@ -3766,12 +3741,12 @@
                                             <button type="button" onclick="applyQuranTemplateSingle('{{ $student->id }}', '{{ addslashes($student->full_name) }}')" 
                                                     class="px-2 py-0.5 rounded-md bg-teal-50 hover:bg-teal-100 text-teal-800 font-black text-[10px] border border-teal-200 transition cursor-pointer flex items-center gap-1"
                                                     title="Terapkan template evaluasi sesuai angka makhraj/tajwid baris ini">
-                                                <span>📋 Template</span>
+                                                <span>Template</span>
                                             </button>
                                             <button type="button" onclick="generateAiQuranSingle('{{ $student->id }}', '{{ addslashes($student->full_name) }}')" 
                                                     class="px-2 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-black text-[10px] border border-emerald-200 transition cursor-pointer flex items-center gap-1"
                                                     title="Generate evaluasi Al-Qur'an AI berbasis nilai makhraj, tajwid, dan tahfidz riil siswa">
-                                                <span>✨ AI Evaluasi</span>
+                                                <span>AI Evaluasi</span>
                                             </button>
                                         </div>
                                     </div>
@@ -3783,7 +3758,7 @@
                                     <!-- CRUD Nama Guru Wafa di Kolom Komentar -->
                                     <div class="mt-1.5 flex items-center gap-1.5 bg-teal-50/70 p-1.5 rounded-lg border border-teal-200/80">
                                         <span class="text-[10px] font-black text-teal-950 shrink-0 flex items-center gap-1">
-                                             <span>👳‍♂️</span> <span>{{ !empty($isTkSchool) ? 'Amah/Ustadz:' : 'Bunda/Ustadz:' }}</span>
+                                             <span>♂</span> <span>{{ !empty($isTkSchool) ? 'Amah/Ustadz:' : 'Bunda/Ustadz:' }}</span>
                                         </span>
                                         <input type="text" 
                                                name="quran[{{ $student->id }}][quran_teacher_name]" 
@@ -3811,7 +3786,7 @@
                     <span class="text-xs text-slate-500 font-semibold">Total {{ $classStudents->count() }} Siswa siap dievaluasi</span>
                     <button type="submit" 
                             class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-black text-xs flex items-center gap-2 transition shadow-md cursor-pointer active:scale-95">
-                        <span>💾</span> <span>SIMPAN NILAI AL-QUR'AN KELAS</span>
+                        <span>SIMPAN NILAI AL-QUR'AN KELAS</span>
                     </button>
                 </div>
                 @endif
@@ -3844,7 +3819,7 @@
             </form>
 
             <div class="flex items-center gap-2 bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-200 text-xs font-bold text-indigo-900">
-                <span>🌙</span> <span>Standar 7 SKL JSIT: SB (Sangat Baik), B (Baik), MB (Mulai Berkembang), PB (Perlu Bimbingan)</span>
+                <span>Standar 7 SKL JSIT: SB (Sangat Baik), B (Baik), MB (Mulai Berkembang), PB (Perlu Bimbingan)</span>
             </div>
         </div>
 
@@ -3871,17 +3846,17 @@
                         <button type="button" onclick="applyAllBpiTemplates()"
                                 class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-black text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs"
                                 title="Otomatis isi catatan semua siswa sesuai capaian 7 SKL masing-masing">
-                            <span>📋</span> <span>Template Semua Siswa</span>
+                            <span>Template Semua Siswa</span>
                         </button>
                         <button type="button" onclick="generateAllBpiAi()"
                                 class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-300 text-purple-800 font-black text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs"
                                 title="Generate evaluasi AI untuk semua siswa secara berurutan">
-                            <span>✨</span> <span>AI Semua Siswa</span>
+                            <span>AI Semua Siswa</span>
                         </button>
                         @endif
                         <button type="submit" 
                                 class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-xs flex items-center gap-2 transition shadow-sm cursor-pointer active:scale-95">
-                            <span>💾</span> <span>SIMPAN EVALUASI BPI</span>
+                            <span>SIMPAN EVALUASI BPI</span>
                         </button>
                     </div>
                 </div>
@@ -3959,19 +3934,19 @@
                                             <button type="button" onclick="applyBpiTemplateSingle('{{ $student->id }}', '{{ addslashes($student->full_name) }}')" 
                                                     class="px-2 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-black text-[10px] border border-indigo-200 transition cursor-pointer flex items-center gap-1"
                                                     title="Terapkan template deskripsi sesuai nilai 7 SKL baris ini">
-                                                <span>📋 Template</span>
+                                                <span>Template</span>
                                             </button>
                                             <button type="button" onclick="generateAiBpiSingle('{{ $student->id }}', '{{ addslashes($student->full_name) }}')" 
                                                     class="px-2 py-0.5 rounded-md bg-purple-50 hover:bg-purple-100 text-purple-700 font-black text-[10px] border border-purple-200 transition cursor-pointer flex items-center gap-1"
                                                     title="Generate catatan BPI menggunakan kecerdasan buatan berbasis nilai riil 7 SKL">
-                                                <span>✨ AI BPI</span>
+                                                <span>AI BPI</span>
                                             </button>
                                         </div>
                                     </div>
                                     <textarea name="character[{{ $student->id }}][bpi_mentor_notes]" 
                                               id="bpi_notes_{{ $student->id }}"
                                               rows="2"
-                                              placeholder="Klik '📋 Template' atau '✨ AI BPI' untuk mengisi deskripsi sesuai nilai siswa..."
+                                              placeholder="Klik 'Template'atau 'AI BPI'untuk mengisi deskripsi sesuai nilai siswa..."
                                               class="w-full text-xs font-medium text-slate-800 rounded-xl border border-slate-300 p-2.5 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 leading-relaxed shadow-2xs resize-y">{{ $c->bpi_mentor_notes ?? '' }}</textarea>
                                 </td>
                             </tr>
@@ -3991,7 +3966,7 @@
                     <span class="text-xs text-slate-500 font-semibold">Total {{ $classStudents->count() }} Siswa</span>
                     <button type="submit" 
                             class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-xs flex items-center gap-2 transition shadow-md cursor-pointer active:scale-95">
-                        <span>💾</span> <span>SIMPAN EVALUASI KARAKTER KELAS</span>
+                        <span>SIMPAN EVALUASI KARAKTER KELAS</span>
                     </button>
                 </div>
                 @endif
@@ -4024,7 +3999,7 @@
             </form>
 
             <div class="flex items-center gap-2 bg-blue-50 px-3 py-1.5 rounded-xl border border-blue-200 text-xs font-bold text-blue-900">
-                <span>📋</span> <span>Wali Kelas bertanggung jawab atas data Presensi (S/I/A), Fisik (TB/BB), dan Catatan Akhir Rapor</span>
+                <span>Wali Kelas bertanggung jawab atas data Presensi (S/I/A), Fisik (TB/BB), dan Catatan Akhir Rapor</span>
             </div>
         </div>
 
@@ -4049,15 +4024,15 @@
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="applyAllHomeroomTemplates()"
                                 class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-black text-xs border border-emerald-200 transition cursor-pointer flex items-center gap-1.5 active:scale-95" title="Generate narasi catatan berbasis kehadiran & karakter otomatis untuk semua siswa">
-                            <span>⚡</span> <span>Template Otomatis Semua</span>
+                            <span>Template Otomatis Semua</span>
                         </button>
                         <button type="button" onclick="generateAllHomeroomAi()"
                                 class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-black text-xs border border-purple-200 transition cursor-pointer flex items-center gap-1.5 active:scale-95" title="Generate narasi motivasi AI untuk semua siswa">
-                            <span>✨</span> <span>AI Motivasi Semua</span>
+                            <span>AI Motivasi Semua</span>
                         </button>
                         <button type="submit" 
                                 class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black text-xs flex items-center gap-2 transition shadow-sm cursor-pointer active:scale-95">
-                            <span>💾</span> <span>SIMPAN REKAP WALI KELAS</span>
+                            <span>SIMPAN REKAP WALI KELAS</span>
                         </button>
                     </div>
                 </div>
@@ -4137,11 +4112,11 @@
                                         <div class="flex items-center gap-1">
                                             <button type="button" onclick="applyHomeroomTemplateSingle('{{ $student->id }}', '{{ addslashes($student->full_name) }}')" 
                                                     class="px-2 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-black text-[10px] border border-emerald-200 transition cursor-pointer flex items-center gap-1" title="Template Narasi Presensi & Karakter Otomatis">
-                                                <span>⚡ Template</span>
+                                                <span>Template</span>
                                             </button>
                                             <button type="button" onclick="generateAiHomeroomSingle('{{ $student->id }}', '{{ addslashes($student->full_name) }}')" 
                                                     class="px-2 py-0.5 rounded-md bg-purple-50 hover:bg-purple-100 text-purple-700 font-black text-[10px] border border-purple-200 transition cursor-pointer flex items-center gap-1">
-                                                <span>✨ AI Motivasi</span>
+                                                <span>AI Motivasi</span>
                                             </button>
                                         </div>
                                     </div>
@@ -4167,7 +4142,7 @@
                     <span class="text-xs text-slate-500 font-semibold">Total {{ $classStudents->count() }} Siswa</span>
                     <button type="submit" 
                             class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black text-xs flex items-center gap-2 transition shadow-md cursor-pointer active:scale-95">
-                        <span>💾</span> <span>SIMPAN REKAP WALI KELAS</span>
+                        <span>SIMPAN REKAP WALI KELAS</span>
                     </button>
                 </div>
                 @endif
@@ -4206,16 +4181,16 @@
                 <a href="{{ route('admin.academic.report-card', [$classStudents->first()->id, 'type' => 'leger']) }}" 
                    target="_blank"
                    class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs flex items-center gap-2 transition shadow-sm cursor-pointer active:scale-95">
-                    <span>📊</span> <span>CETAK LEGER NILAI (PDF)</span>
+                    <span>CETAK LEGER NILAI (PDF)</span>
                 </a>
                 <a href="{{ route('admin.academic.leger.export', ['classroom_id' => $selectedClassroomId]) }}" 
                    class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs flex items-center gap-2 transition shadow-sm cursor-pointer active:scale-95">
-                    <span>📥</span> <span>DOWNLOAD LEGER (EXCEL)</span>
+                    <span>DOWNLOAD LEGER (EXCEL)</span>
                 </a>
                 <a href="{{ route('admin.academic.classrooms.report-card.word', $selectedClassroomId) }}" 
                    class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black text-xs flex items-center gap-2 transition shadow-sm cursor-pointer active:scale-95"
                    title="Download Seluruh Rapor Siswa Kelas Ini dalam Format Word (.doc) yang Siap Diedit Manual">
-                    <span>📝</span> <span>DOWNLOAD WORD 1 KELAS (.DOC)</span>
+                    <span>DOWNLOAD WORD 1 KELAS (.DOC)</span>
                 </a>
             </div>
             @endif
@@ -4262,7 +4237,7 @@
                                 @if($stReady['mapel'])
                                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold whitespace-nowrap">✓ Lengkap</span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold whitespace-nowrap">⏳ Belum</span>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold whitespace-nowrap">Belum</span>
                                 @endif
                             </td>
 
@@ -4270,7 +4245,7 @@
                                 @if($stReady['quran'])
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold whitespace-nowrap">✓ Terisi</span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold whitespace-nowrap">⏳ Belum</span>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold whitespace-nowrap">Belum</span>
                                 @endif
                             </td>
 
@@ -4278,7 +4253,7 @@
                                 @if($stReady['character'])
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold whitespace-nowrap">✓ Terisi</span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold whitespace-nowrap">⏳ Belum</span>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold whitespace-nowrap">Belum</span>
                                 @endif
                             </td>
 
@@ -4286,13 +4261,13 @@
                                 @if($stReady['homeroom'])
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold whitespace-nowrap">✓ Terisi</span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold whitespace-nowrap">⏳ Belum</span>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold whitespace-nowrap">Belum</span>
                                 @endif
                             </td>
 
                             <td class="px-4 py-3.5 text-center">
                                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-900 whitespace-nowrap">
-                                    🟢 Siap Cetak
+                                     Siap Cetak
                                 </span>
                             </td>
 
@@ -4304,14 +4279,14 @@
                                        target="_blank"
                                        class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs transition shadow-2xs inline-flex items-center gap-1 whitespace-nowrap active:scale-95"
                                        title="Cetak Buku Rapor Lengkap Gabungan (All-in-One PDF)">
-                                        <span>🖨️</span> <span>Gabungan</span>
+                                        <span>Gabungan</span>
                                     </a>
 
                                     <!-- 2. Download Word (.doc) -->
                                     <a href="{{ route('admin.academic.report-card.word', $student->id) }}" 
                                        title="Download e-Rapor Microsoft Word (.doc) yang dapat diedit manual"
                                        class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-black text-xs transition shadow-2xs inline-flex items-center gap-1 whitespace-nowrap active:scale-95">
-                                        <span>📝</span> <span>Word (.doc)</span>
+                                        <span>Word (.doc)</span>
                                     </a>
 
                                     <!-- 3. Cetak Parsial Segmented Group -->
@@ -4385,7 +4360,7 @@
                     <div class="flex items-start justify-between gap-3">
                         <div>
                             <label class="block text-xs font-black text-emerald-950 uppercase tracking-wide">
-                                🖼️ 1. Gambar Banner Kop Surat Resmi Sekolah / Yayasan
+                                 1. Gambar Banner Kop Surat Resmi Sekolah / Yayasan
                             </label>
                             <p class="text-[11px] text-emerald-800 font-medium mt-0.5">
                                 Cukup upload gambar kop surat resmi (PNG/JPG). Kop surat ini otomatis digunakan pada bagian atas cetakan seluruh rapor siswa.
@@ -4490,7 +4465,7 @@
                 <div class="p-4 bg-teal-50/70 rounded-2xl border border-teal-200/90 space-y-3">
                     <div class="flex items-center justify-between">
                         <label class="block text-xs font-black text-teal-950 uppercase tracking-wide">
-                            📖 4. Penandatangan Rapor Al-Qur'an (Metode Wafa & TTQ)
+                             4. Penandatangan Rapor Al-Qur'an (Metode Wafa & TTQ)
                         </label>
                         <span class="px-2 py-0.5 rounded-md bg-teal-700 text-white font-extrabold text-[10px] uppercase">
                             Default Unit
@@ -4512,7 +4487,7 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">Jabatan / Keterangan Sertifikasi:</label>
                             <input type="text" name="quran_teacher_title" id="setting_quran_teacher_title" 
-                                   value="{{ $reportSetting->quran_teacher_title ?? ($isSmpSchool ? 'Guru Tahfidz SMPIT Robbani' : 'Sertifikasi Wafa Indonesia') }}"
+                                   value="{{ $reportSetting->quran_teacher_title ?? ($isSmpSchool ? 'Guru Tahfidz SMP IT Robbani' : 'Sertifikasi Wafa Indonesia') }}"
                                    placeholder="Contoh: Sertifikasi Wafa Indonesia"
                                    oninput="updatePreview()"
                                    class="w-full text-xs font-bold rounded-xl border border-slate-300 p-2.5 focus:border-teal-600 bg-white text-slate-900">
@@ -4530,19 +4505,19 @@
                 <div class="pt-3 border-t border-slate-200 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                            <span>🖋️</span> <span>Pengaturan Stempel & Tanda Tangan Digital</span>
+                            <span>Pengaturan Stempel & Tanda Tangan Digital</span>
                         </h4>
                     </div>
 
                     <!-- Pilihan Mode Tanda Tangan & Cap (Mencegah Stempel Menimpa / Dobel) -->
                     <div class="p-3.5 bg-blue-50/70 rounded-xl border border-blue-200 space-y-2">
                         <label class="block text-xs font-black text-blue-950">
-                            ⚙️ Pilihan Mode Tanda Tangan & Cap Stempel pada Rapor:
+                            ⚙ Pilihan Mode Tanda Tangan & Cap Stempel pada Rapor:
                         </label>
                         <select name="signature_mode" id="setting_sig_mode" onchange="updatePreviewSigMode(this.value)"
                                 class="w-full text-xs font-bold text-slate-800 rounded-xl border border-blue-300 p-2.5 bg-white focus:border-blue-600 focus:ring-1 focus:ring-blue-600">
                             <option value="ttd_has_stamp" {{ $currentSigMode === 'ttd_has_stamp' ? 'selected' : '' }}>
-                                🌟 File Tanda Tangan Sudah Berisi Cap/Stempel (Sembunyikan Stempel Digital Otomatis)
+                                 File Tanda Tangan Sudah Berisi Cap/Stempel (Sembunyikan Stempel Digital Otomatis)
                             </option>
                             <option value="both" {{ $currentSigMode === 'both' ? 'selected' : '' }}>
                                 Tampilkan Stempel Digital & Tanda Tangan Digital Terpisah (Default)
@@ -4558,7 +4533,7 @@
                             </option>
                         </select>
                         <p class="text-[11px] text-blue-800 leading-relaxed">
-                            💡 <b>Gunakan opsi pertama</b> jika file scan tanda tangan Anda sudah menyatu dengan cap stempel sekolah, agar tidak terjadi stempel ganda yang saling menimpa.
+                             <b>Gunakan opsi pertama</b>jika file scan tanda tangan Anda sudah menyatu dengan cap stempel sekolah, agar tidak terjadi stempel ganda yang saling menimpa.
                         </p>
                     </div>
 
@@ -4612,7 +4587,7 @@
                     <div class="p-3.5 bg-emerald-50/60 rounded-xl border border-emerald-300 space-y-2">
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <label class="block text-xs font-black text-emerald-950 uppercase">🖼️ 2. Logo Resmi Sekolah / Yayasan untuk Cover Depan E-Rapor</label>
+                                <label class="block text-xs font-black text-emerald-950 uppercase">2. Logo Resmi Sekolah / Yayasan untuk Cover Depan E-Rapor</label>
                                 <p class="text-[10px] text-emerald-800 font-medium">Logo ini otomatis dicetak di lembar cover depan rapor siswa (bersih tanpa border luar).</p>
                             </div>
                             <span class="px-2 py-0.5 rounded bg-emerald-700 text-white font-extrabold text-[9px] uppercase">Cover Rapor</span>
@@ -4647,7 +4622,7 @@
                 <div class="pt-2">
                     <button type="submit" 
                             class="w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm flex items-center justify-center gap-2 transition shadow-md cursor-pointer active:scale-95">
-                        <span>💾</span> <span>SIMPAN GAMBAR KOP, LOGO COVER & PENGATURAN CETAK</span>
+                        <span>SIMPAN GAMBAR KOP, LOGO COVER & PENGATURAN CETAK</span>
                     </button>
                 </div>
             </form>
@@ -4672,7 +4647,6 @@
                             <img id="preview_kop_img" src="{{ asset($reportSetting->kop_image_url) }}" class="w-full max-h-28 object-contain mx-auto" alt="Kop Surat">
                         @else
                             <div id="preview_kop_placeholder" class="py-6 bg-slate-50 border border-dashed border-slate-300 rounded-lg text-center">
-                                <span class="text-2xl">🏛️</span>
                                 <p class="text-xs font-bold text-slate-700 mt-1">Kop Surat Belum Diupload</p>
                                 <p class="text-[10px] text-slate-400">Silakan pilih berkas banner kop surat resmi pada formulir di sebelah kiri.</p>
                             </div>
@@ -4698,7 +4672,7 @@
                                 {{ $reportSetting->quran_teacher_name ?? $defaultWafaTeacherName }}
                             </p>
                             <p id="preview_wafa_title" class="text-[10px] text-slate-600 font-semibold leading-tight">
-                                {{ $reportSetting->quran_teacher_title ?? ($isSmpSchool ? 'Guru Tahfidz SMPIT Robbani' : 'Sertifikasi Wafa Indonesia') }}
+                                {{ $reportSetting->quran_teacher_title ?? ($isSmpSchool ? 'Guru Tahfidz SMP IT Robbani' : 'Sertifikasi Wafa Indonesia') }}
                             </p>
                         </div>
 
@@ -4738,7 +4712,7 @@
 
                 <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-center">
                     <p class="text-[11px] text-slate-600 font-medium">
-                        💡 Gambar Kop Surat dan Logo Cover yang Anda upload di atas akan dicetak pada seluruh format rapor siswa.
+                         Gambar Kop Surat dan Logo Cover yang Anda upload di atas akan dicetak pada seluruh format rapor siswa.
                     </p>
                 </div>
             </div>
@@ -4758,7 +4732,7 @@
                         Sinkronisasi Data Master
                     </span>
                 </div>
-                <h3 class="font-black text-lg text-slate-900">🏫 Kelola Data Sekolah (Lembar Profil Rapor)</h3>
+                <h3 class="font-black text-lg text-slate-900">Kelola Data Sekolah (Lembar Profil Rapor)</h3>
                 <p class="text-xs text-slate-500 font-medium mt-1">
                     Perbarui nama sekolah, NPSN, alamat lengkap, desa, kecamatan, kontak, serta data kepala sekolah. Data ini otomatis dicetak pada Lembar 2 (Profil Sekolah) e-Rapor dan tersimpan ke Data Master Sekolah.
                 </p>
@@ -4910,7 +4884,7 @@
             <div class="pt-3 border-t border-slate-200 flex justify-end">
                 <button type="submit" 
                         class="px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black text-xs inline-flex items-center gap-2 transition shadow-md cursor-pointer active:scale-95">
-                    <span>💾</span> <span>SIMPAN DATA PROFIL SEKOLAH (MASTER & E-RAPOR)</span>
+                    <span>SIMPAN DATA PROFIL SEKOLAH (MASTER & E-RAPOR)</span>
                 </button>
             </div>
         </form>
@@ -4925,7 +4899,7 @@
         <div class="flex items-center justify-between border-b border-slate-200 pb-3">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center text-lg font-black shadow-md shadow-purple-200">
-                    ✨
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
                 </div>
                 <div>
                     <h3 class="font-black text-sm text-slate-900" id="modalAiTitle">Analisis Kesiapan Rapor oleh Robbani AI</h3>
@@ -4936,7 +4910,7 @@
         </div>
         <div class="overflow-y-auto flex-1 pr-2 space-y-3" id="modalAiContent">
             <div class="py-12 text-center text-slate-500 space-y-3">
-                <div class="inline-block animate-spin text-3xl">✨</div>
+                <div class="inline-block animate-spin text-3xl"></div>
                 <p class="text-xs font-bold text-slate-600">Robbani AI sedang menganalisis data rombel secara mendalam...</p>
                 <p class="text-[11px] text-slate-400">Mohon tunggu beberapa detik...</p>
             </div>
@@ -4948,7 +4922,7 @@
             </span>
             <div class="flex items-center gap-2">
                 <button type="button" id="btnCopyAiAnalysis" onclick="copyAiClassAnalysis()" class="hidden px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
-                    <span>📋</span> <span>Salin Analisis</span>
+                    <span>Salin Analisis</span>
                 </button>
                 <button type="button" onclick="closeAiClassAnalysisModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
                     Tutup
@@ -4965,7 +4939,7 @@
         <div class="flex items-center justify-between border-b border-slate-200 pb-3">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-600 text-white flex items-center justify-center text-lg font-black shadow-md shadow-emerald-200">
-                    📲
+                    <i class="fa-solid fa-circle-dot"></i>
                 </div>
                 <div>
                     <h3 class="font-black text-sm text-slate-900">Follow Up & Pengingat Wali Kelas</h3>
@@ -5020,21 +4994,21 @@
             </div>
             
             <div id="reminderNoPhoneNotice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-medium">
-                ⚠️ Nomor telepon belum terdaftar di data pegawai. Anda tetap dapat menyalin pesan dan mengirimkannya secara manual, atau menambahkan nomor HP di menu Pengguna & Guru.
+                 Nomor telepon belum terdaftar di data pegawai. Anda tetap dapat menyalin pesan dan mengirimkannya secara manual, atau menambahkan nomor HP di menu Pengguna & Guru.
             </div>
         </div>
 
         <!-- Footer -->
         <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
             <button type="button" onclick="copyWaliReminderText()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer flex items-center gap-1.5 active:scale-95">
-                <span>📋</span> <span>Salin Pesan</span>
+                <span>Salin Pesan</span>
             </button>
             <div class="flex items-center gap-2">
                 <button type="button" onclick="closeWaliReminderModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition cursor-pointer">
                     Batal
                 </button>
                 <button type="button" id="btnSendWa" onclick="sendWaliReminderWa()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition cursor-pointer flex items-center gap-1.5 shadow-md shadow-emerald-200 active:scale-95">
-                    <span>💬</span> <span>Kirim via WhatsApp</span>
+                    <span>Kirim via WhatsApp</span>
                 </button>
             </div>
         </div>
@@ -5281,13 +5255,13 @@
             // Headers
             if (/^####\s+/.test(line)) {
                 if (inList) { html += '</ul>'; inList = false; }
-                html += `<h5 class="font-black text-slate-900 text-xs mt-3.5 mb-1.5 flex items-center gap-1.5 text-emerald-950 bg-emerald-50/80 px-3 py-1.5 rounded-xl border border-emerald-200"><span>🏫</span><span>${formattedLine.replace(/^####\s+/, '')}</span></h5>`;
+                html += `<h5 class="font-black text-slate-900 text-xs mt-3.5 mb-1.5 flex items-center gap-1.5 text-emerald-950 bg-emerald-50/80 px-3 py-1.5 rounded-xl border border-emerald-200"><span>${formattedLine.replace(/^####\s+/, '')}</span></h5>`;
             } else if (/^###\s+/.test(line)) {
                 if (inList) { html += '</ul>'; inList = false; }
-                html += `<h4 class="font-black text-slate-900 text-xs mt-4 mb-2 border-b border-emerald-200 pb-1.5 flex items-center gap-1.5 text-emerald-950"><span>📌</span><span>${formattedLine.replace(/^###\s+/, '')}</span></h4>`;
+                html += `<h4 class="font-black text-slate-900 text-xs mt-4 mb-2 border-b border-emerald-200 pb-1.5 flex items-center gap-1.5 text-emerald-950"><span>${formattedLine.replace(/^###\s+/, '')}</span></h4>`;
             } else if (/^##\s+/.test(line)) {
                 if (inList) { html += '</ul>'; inList = false; }
-                html += `<h3 class="font-black text-slate-950 text-sm mt-5 mb-2.5 border-b-2 border-emerald-500 pb-1 flex items-center gap-2 text-emerald-950"><span>✨</span><span>${formattedLine.replace(/^##\s+/, '')}</span></h3>`;
+                html += `<h3 class="font-black text-slate-950 text-sm mt-5 mb-2.5 border-b-2 border-emerald-500 pb-1 flex items-center gap-2 text-emerald-950"><span>${formattedLine.replace(/^##\s+/, '')}</span></h3>`;
             } else if (/^#\s+/.test(line)) {
                 if (inList) { html += '</ul>'; inList = false; }
                 html += `<h2 class="font-black text-emerald-950 text-base mt-4 mb-2">${formattedLine.replace(/^#\s+/, '')}</h2>`;
@@ -5343,7 +5317,7 @@
         btnCopy.classList.add('hidden');
         content.innerHTML = `
             <div class="py-14 text-center text-slate-500 space-y-3">
-                <div class="inline-block animate-spin text-4xl">✨</div>
+                <div class="inline-block animate-spin text-4xl"></div>
                 <p class="text-sm font-black text-slate-700">Robbani AI sedang menganalisis data...</p>
                 <p class="text-xs text-slate-400">Menghubungkan data nilai, Wafa, dan karakter JSIT...</p>
             </div>
@@ -5370,7 +5344,7 @@
                         <div class="mb-4 bg-slate-50/80 border border-slate-200/80 p-3.5 rounded-2xl">
                             <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-200/80">
                                 <span class="text-[11px] font-black uppercase text-slate-800 tracking-wider flex items-center gap-1.5">
-                                    <span>🏫</span> <span>Audit Status Seluruh Rombel (${data.class_summaries.length} Kelas Terdaftar)</span>
+                                    <span>Audit Status Seluruh Rombel (${data.class_summaries.length} Kelas Terdaftar)</span>
                                 </span>
                                 <span class="text-[10px] font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
                                     ${data.classroom_name || 'Seluruh Kelas'}
@@ -5435,7 +5409,7 @@
                 icon: 'success',
                 title: 'Tersalin!',
                 text: 'Teks analisis AI berhasil disalin ke clipboard!',
-                timer: 1800,
+                timer: 1400,
                 showConfirmButton: false
             });
         });
@@ -5507,7 +5481,7 @@
     function setReminderTemplate(tpl) {
         currentReminderData.type = tpl;
         const d = currentReminderData;
-        const schoolName = '{{ $activeSchool->name ?? "SDIT Robbani" }}';
+        const schoolName = '{{ $activeSchool->name ?? "SD IT Robbani" }}';
 
         ['Standard', 'Urgent', 'Appreciation'].forEach(k => {
             const btn = document.getElementById('btnTpl' + k);
@@ -5578,7 +5552,7 @@
                 icon: 'success',
                 title: 'Pesan Disalin!',
                 text: 'Teks pesan WhatsApp siap dikirimkan ke Wali Kelas.',
-                timer: 1800,
+                timer: 1400,
                 showConfirmButton: false
             });
         });
@@ -5599,7 +5573,7 @@
         if (!textarea) return;
 
         const originalVal = textarea.value;
-        textarea.value = '✨ Sedang menyusun narasi capaian dengan Robbani AI...';
+        textarea.value = 'Sedang menyusun narasi capaian dengan Robbani AI...';
         textarea.disabled = true;
 
         fetch('{{ route("admin.academic.ai.generate.narrative") }}', {
@@ -5648,7 +5622,7 @@
         if (!textarea) return;
 
         const originalVal = textarea.value;
-        textarea.value = '✨ Sedang membuat catatan motivasi islami dengan Robbani AI...';
+        textarea.value = 'Sedang membuat catatan motivasi islami dengan Robbani AI...';
         textarea.disabled = true;
 
         const sick = parseInt(document.getElementById('sick_' + studentId)?.value) || 0;
@@ -5798,7 +5772,7 @@
             icon: 'success',
             title: 'Berhasil Diterapkan!',
             text: `Nama "${teacherName}" telah disalin ke seluruh kolom komentar (${inputs.length} siswa). Klik tombol "SIMPAN NILAI AL-QUR'AN" untuk menyimpan permanen ke sistem.`,
-            timer: 2500,
+            timer: 1600,
             showConfirmButton: false
         });
     }
@@ -5874,7 +5848,7 @@
         if (!textarea) return;
 
         const originalVal = textarea.value;
-        textarea.value = '✨ Sedang menyusun evaluasi tahsin & tahfidz Wafa dengan Robbani AI...';
+        textarea.value = 'Sedang menyusun evaluasi tahsin & tahfidz Wafa dengan Robbani AI...';
         textarea.disabled = true;
 
         const level = document.getElementById('quran_level_' + studentId)?.value || 'Buku Wafa 3-4';
@@ -6015,7 +5989,7 @@
         if (!textarea) return;
 
         const originalVal = textarea.value;
-        textarea.value = '✨ Sedang menyusun evaluasi karakter 7 SKL JSIT & BPI dengan Robbani AI...';
+        textarea.value = 'Sedang menyusun evaluasi karakter 7 SKL JSIT & BPI dengan Robbani AI...';
         textarea.disabled = true;
 
         const indicators = {};
@@ -6470,7 +6444,7 @@
                 icon: 'success',
                 title: 'Berhasil Generate Narasi',
                 text: 'Narasi capaian pembelajaran spesifik ' + subjectName + ' berhasil dibuat untuk ' + count + ' siswa!',
-                timer: 1800,
+                timer: 1500,
                 showConfirmButton: false
             });
         }
@@ -6581,7 +6555,6 @@
                         alertDiv.className = 'mb-4 p-3.5 bg-amber-50 border border-amber-300 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-amber-900 font-bold shadow-xs';
                         alertDiv.innerHTML = `
                             <div class="flex items-center gap-2">
-                                <span class="text-base">💾</span>
                                 <span><strong>Draf Pengisian Dipulihkan Otomatis:</strong> Ada data ketikan yang belum tersimpan ke server (${draftData.time || 'baru saja'}).</span>
                             </div>
                             <div class="flex items-center gap-2">
@@ -6632,7 +6605,7 @@
                     }
                 }
                 if (ind) {
-                    ind.innerHTML = `💾 Draf tersimpan lokal (${timeStr})`;
+                    ind.innerHTML = ` Draf tersimpan lokal (${timeStr})`;
                 }
             }, 500);
         });

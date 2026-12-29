@@ -15,7 +15,7 @@
                 <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
             </div>
             <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-1.5">
-                📤 Manajemen Surat Keluar, Multi-Template & Draft
+                Manajemen Surat Keluar, Multi-Template & Draft
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5 leading-relaxed">
                 Pembuatan draf surat resmi, penomoran otomatis hierarkis, pemilihan template dinamis (Undangan, Tugas, Edaran, Keterangan), edit draf, & kirim ke antrian TTE.
@@ -77,11 +77,11 @@
                                 </div>
                             @elseif($lt->status === 'WAITING_SIGNATURE')
                                 <a href="{{ route('admin.letters.tte-queue') }}" class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 font-black text-[9px] hover:bg-purple-200 transition-colors inline-block whitespace-nowrap">
-                                    ⏳ Menunggu TTE ➔
+                                    Menunggu TTE ➔
                                 </a>
                             @else
                                 <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-[9px] whitespace-nowrap">
-                                    📝 DRAFT
+                                    DRAFT
                                 </span>
                             @endif
                         </td>
@@ -89,12 +89,12 @@
                             <div class="flex items-center justify-center gap-1.5 flex-wrap">
                                 @if($lt->status !== 'SIGNED')
                                     <button type="button" onclick="openEditModal({{ json_encode($lt) }})" class="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-[10px] shadow-xs flex items-center gap-1" title="Edit Isi Surat">
-                                        <span>✏️</span> Edit
+                                        <span>✏</span> Edit
                                     </button>
                                 @endif
 
                                 <a href="{{ route('admin.letters.preview-pdf', $lt->id) }}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-[10px] shadow-xs flex items-center gap-1" title="Lihat & Cetak PDF">
-                                    <span>🖨️</span> PDF
+                                    PDF
                                 </a>
 
                                 @if($lt->status !== 'SIGNED')
@@ -102,7 +102,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="px-2 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-[10px] font-bold" title="Hapus">
-                                            🗑️
+                                            
                                         </button>
                                     </form>
                                 @endif
@@ -141,17 +141,17 @@
             
             <!-- Template Selector Preset -->
             <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 space-y-2">
-                <label class="block text-blue-950 font-black uppercase text-[11px]">📋 Pilih Format Template Surat Dinas:</label>
+                <label class="block text-blue-950 font-black uppercase text-[11px]">Pilih Format Template Surat Dinas:</label>
                 <select id="selectLetterCategory" onchange="applyTemplatePreset(this.value, 'create')" class="w-full p-3 rounded-xl bg-white border border-blue-300 text-xs font-black text-slate-900 focus:ring-2 focus:ring-blue-500">
-                    <option value="SURAT_EDARAN_LIBUR">📢 1. Surat Edaran Libur / Pemberitahuan KBM (Format Biasa)</option>
-                    <option value="SURAT_UNDANGAN_RAPAT">✉️ 2. Surat Undangan Rapat / Kajian (Hari, Tanggal, Waktu, Tempat, Pembicara)</option>
-                    <option value="SURAT_TUGAS_PELATIHAN">📜 3. Surat Tugas Dinas / Pelatihan / Lomba Guru (Nama, NIP, Kegiatan, Lokasi)</option>
-                    <option value="SURAT_KETERANGAN_SISWA">🎓 4. Surat Keterangan Siswa Aktif Belajar (Nama Siswa, NISN, Kelas)</option>
-                    <option value="SURAT_KETERANGAN_BAIK">⭐ 5. Surat Keterangan Berkelakuan Baik Siswa</option>
-                    <option value="SURAT_PANGGILAN_ORTU">👥 6. Surat Panggilan Orang Tua / Konseling BK (Hari, Pukul, Ruangan, Guru BK)</option>
-                    <option value="NOTA_DINAS_INTERNAL">📝 7. Nota Dinas Internal Antar-Unit (Kepada, Dari, Perihal)</option>
-                    <option value="SURAT_KEPUTUSAN">🏛️ 8. Surat Keputusan (SK) Kepala Sekolah / Yayasan</option>
-                    <option value="SURAT_PERMOHONAN_IZIN">🤝 9. Surat Permohonan Izin Tempat / Kerjasama Eksternal</option>
+                    <option value="SURAT_EDARAN_LIBUR">1. Surat Edaran Libur / Pemberitahuan KBM (Format Biasa)</option>
+                    <option value="SURAT_UNDANGAN_RAPAT">✉ 2. Surat Undangan Rapat / Kajian (Hari, Tanggal, Waktu, Tempat, Pembicara)</option>
+                    <option value="SURAT_TUGAS_PELATIHAN">3. Surat Tugas Dinas / Pelatihan / Lomba Guru (Nama, NIP, Kegiatan, Lokasi)</option>
+                    <option value="SURAT_KETERANGAN_SISWA">4. Surat Keterangan Siswa Aktif Belajar (Nama Siswa, NISN, Kelas)</option>
+                    <option value="SURAT_KETERANGAN_BAIK">5. Surat Keterangan Berkelakuan Baik Siswa</option>
+                    <option value="SURAT_PANGGILAN_ORTU">6. Surat Panggilan Orang Tua / Konseling BK (Hari, Pukul, Ruangan, Guru BK)</option>
+                    <option value="NOTA_DINAS_INTERNAL">7. Nota Dinas Internal Antar-Unit (Kepada, Dari, Perihal)</option>
+                    <option value="SURAT_KEPUTUSAN">8. Surat Keputusan (SK) Kepala Sekolah / Yayasan</option>
+                    <option value="SURAT_PERMOHONAN_IZIN">9. Surat Permohonan Izin Tempat / Kerjasama Eksternal</option>
                 </select>
             </div>
 
@@ -161,9 +161,9 @@
                 <div>
                     <label class="block text-slate-700 mb-1">Unit Penerbit Surat:</label>
                     <select name="school_id" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                        <option value="">🏢 Yayasan Generasi Robbani (Pusat)</option>
+                        <option value="">Yayasan Generasi Robbani (Pusat)</option>
                         @foreach($schools as $sc)
-                        <option value="{{ $sc->id }}">🏫 {{ $sc->name }} ({{ $sc->code }})</option>
+                        <option value="{{ $sc->id }}">{{ $sc->name }} ({{ $sc->code }})</option>
                         @endforeach
                     </select>
                 </div>
@@ -197,7 +197,7 @@
                     </select>
                 </div>
                 <div class="flex items-center text-[11px] text-slate-500 font-normal pt-4">
-                    💡 Isi surat di bawah dapat Anda edit dan sesuaikan dengan data sebenarnya.
+                    Isi surat di bawah dapat Anda edit dan sesuaikan dengan data sebenarnya.
                 </div>
             </div>
 
@@ -235,9 +235,9 @@
                 <div>
                     <label class="block text-slate-700 mb-1">Unit Penerbit:</label>
                     <select name="school_id" id="editSchoolId" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                        <option value="">🏢 Yayasan Generasi Robbani (Pusat)</option>
+                        <option value="">Yayasan Generasi Robbani (Pusat)</option>
                         @foreach($schools as $sc)
-                        <option value="{{ $sc->id }}">🏫 {{ $sc->name }}</option>
+                        <option value="{{ $sc->id }}">{{ $sc->name }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -328,7 +328,7 @@ const templatePresets = {
         category: 'NOTA_DINAS',
         recipient: 'Seluruh Kepala Unit & Koordinator Bidang Yayasan',
         title: 'Nota Dinas: Persiapan Rencana Kerja & Anggaran Sekolah (RKAS) 2027',
-        content: `KEPADA YTH : Seluruh Kepala Unit Sekolah & Koordinator Bidang\nDARI       : Ketua Yayasan Generasi Robbani\nPERIHAL    : Penyusunan Draf RKAS Tahun 2027\n\nSehubungan dengan evaluasi program kerja tahun berjalan, dimohon setiap unit sekolah (TKIT, SDIT, SMPIT, SMAIT) untuk segera menyusun draf RKAS dan laporan serapan anggaran paling lambat tanggal 30 Agustus 2026.\n\nDemikian nota dinas ini disampaikan untuk dikoordinasikan dengan sebaik-baiknya.`
+        content: `KEPADA YTH : Seluruh Kepala Unit Sekolah & Koordinator Bidang\nDARI       : Ketua Yayasan Generasi Robbani\nPERIHAL    : Penyusunan Draf RKAS Tahun 2027\n\nSehubungan dengan evaluasi program kerja tahun berjalan, dimohon setiap unit sekolah (TKIT, SD IT, SMP IT, SMA IT Plus) untuk segera menyusun draf RKAS dan laporan serapan anggaran paling lambat tanggal 30 Agustus 2026.\n\nDemikian nota dinas ini disampaikan untuk dikoordinasikan dengan sebaik-baiknya.`
     },
     SURAT_KEPUTUSAN: {
         category: 'SURAT_KEPUTUSAN',

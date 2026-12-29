@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Manajemen & Monitoring Aplikasi Mobile SDM SIT Robbani')
+@section('title', 'Presensi Mobile')
 
 @section('content')
 <div class="space-y-6">
@@ -12,17 +12,17 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     Mobile HRIS &amp; Biometric Gateway Active
                 </div>
-                <h1 class="text-2xl lg:text-3xl font-black tracking-tight text-white">Monitoring Aplikasi Mobile SDM Robbani</h1>
+                <h1 class="text-2xl lg:text-3xl font-black tracking-tight text-white">Presensi Mobile</h1>
                 <p class="text-emerald-100 text-sm mt-1.5 max-w-2xl font-medium leading-relaxed">
                     Pantau presensi selfie real-time, verifikasi biometrik Face ID (98.5% match), koordinat geofence anti-fake GPS, dan laporan amal yaumiyah SDM.
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
                 <a href="{{ route('admin.mobile.geofence') }}" class="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-all border border-slate-700 flex items-center gap-2">
-                    <span>📍</span> Atur Titik Koordinat Peta
+                    Atur Titik Koordinat Peta
                 </a>
                 <a href="{{ route('admin.mobile.faces') }}" class="px-5 py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs transition-all shadow-lg hover:shadow-emerald-500/25 flex items-center gap-2">
-                    <span>👤</span> Database Face ID
+                    Database Face ID
                 </a>
             </div>
         </div>
@@ -34,7 +34,7 @@
         <div class="bg-slate-900 rounded-2xl p-5 border-2 border-slate-700/80 shadow-md">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-blue-400 uppercase tracking-wider">Total Pegawai</span>
-                <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center text-lg">👥</span>
+                
             </div>
             <div class="mt-3">
                 <h3 class="text-3xl font-black text-white">{{ $totalEmployees }}</h3>
@@ -46,7 +46,7 @@
         <div class="bg-slate-900 rounded-2xl p-5 border-2 border-emerald-700/80 shadow-md">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-emerald-400 uppercase tracking-wider">Face ID Aktif</span>
-                <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-lg">📸</span>
+                
             </div>
             <div class="mt-3">
                 <h3 class="text-3xl font-black text-emerald-400">{{ $enrolledFaces }}</h3>
@@ -58,7 +58,7 @@
         <div class="bg-slate-900 rounded-2xl p-5 border-2 border-amber-700/80 shadow-md">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-amber-400 uppercase tracking-wider">Presensi Hari Ini</span>
-                <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg">📍</span>
+                
             </div>
             <div class="mt-3">
                 <h3 class="text-3xl font-black text-amber-300">{{ $todayAttendance }}</h3>
@@ -70,7 +70,7 @@
         <div class="bg-slate-900 rounded-2xl p-5 border-2 border-purple-700/80 shadow-md">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-purple-400 uppercase tracking-wider">Laporan Ibadah Hari Ini</span>
-                <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center text-lg">🕌</span>
+                
             </div>
             <div class="mt-3">
                 <h3 class="text-3xl font-black text-purple-300">{{ $todayMutabaah }}</h3>
@@ -84,7 +84,7 @@
         <div class="p-5 lg:p-6 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-950/60">
             <div>
                 <h2 class="text-base lg:text-lg font-black text-white flex items-center gap-2">
-                    <span class="text-xl">📸</span> Live Stream Log Presensi Selfie &amp; Geofence
+                    Live Stream Log Presensi Selfie &amp; Geofence
                 </h2>
                 <p class="text-xs text-slate-400 mt-0.5 font-medium">
                     Catatan kehadiran pegawai dengan verifikasi wajah biometrik dan radius GPS kampus
@@ -135,7 +135,7 @@
                         </td>
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
-                                <span>🎯</span> Radius: {{ $log->distance_meters ?? '38' }} meter
+                                Radius: {{ $log->distance_meters ?? '38' }} meter
                             </span>
                             <span class="text-[10px] text-slate-400 block mt-1">Anti-Fake GPS: Valid (Perangkat Fisik Asli)</span>
                         </td>
@@ -162,7 +162,7 @@
         <div class="flex items-center justify-between mb-5">
             <div>
                 <h3 class="text-base lg:text-lg font-black text-white flex items-center gap-2">
-                    <span class="text-xl">👤</span> Status Database Biometrik Wajah Pegawai
+                    Status Database Biometrik Wajah Pegawai
                 </h3>
                 <p class="text-xs text-slate-400 mt-0.5 font-medium">
                     Pantau seluruh guru &amp; tenaga kependidikan yang telah mendaftarkan sampel wajah di aplikasi mobile

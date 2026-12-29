@@ -110,7 +110,7 @@ class AiTrainerController extends Controller
             uploadedBy: Auth::user()?->name ?? 'Admin',
         );
 
-        return back()->with('success', "✅ Dokumen '{$title}' berhasil diupload & diproses ke dalam Knowledge Base AI.");
+        return back()->with('success', "Dokumen '{$title}' berhasil diupload & diproses ke dalam Knowledge Base AI.");
     }
 
     // ─── Manual Input ───────────────────────────────────────────────────────
@@ -131,7 +131,7 @@ class AiTrainerController extends Controller
             uploadedBy: Auth::user()?->name ?? 'Admin',
         );
 
-        return back()->with('success', "✅ Pengetahuan '{$request->title}' berhasil disimpan ke Knowledge Base AI.");
+        return back()->with('success', "Pengetahuan '{$request->title}' berhasil disimpan ke Knowledge Base AI.");
     }
 
     // ─── Delete ─────────────────────────────────────────────────────────────
@@ -150,11 +150,11 @@ class AiTrainerController extends Controller
         if ($request->expectsJson() || $request->ajax() || $request->wantsJson()) {
             return response()->json([
                 'success' => true,
-                'message' => "🗑️ Dokumen '{$title}' berhasil dihapus dari Knowledge Base."
+                'message' => "Dokumen '{$title}' berhasil dihapus dari Knowledge Base."
             ]);
         }
 
-        return back()->with('success', "🗑️ Dokumen '{$title}' berhasil dihapus dari Knowledge Base.");
+        return back()->with('success', "Dokumen '{$title}' berhasil dihapus dari Knowledge Base.");
     }
 
     // ─── Bulk Delete ────────────────────────────────────────────────────────
@@ -174,7 +174,7 @@ class AiTrainerController extends Controller
             $count++;
         }
 
-        return response()->json(['success' => true, 'message' => "✅ {$count} dokumen berhasil dihapus."]);
+        return response()->json(['success' => true, 'message' => "{$count} dokumen berhasil dihapus."]);
     }
 
     // ─── Toggle Active ───────────────────────────────────────────────────────
@@ -203,13 +203,13 @@ class AiTrainerController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => "✅ Auto-sync selesai! {$total} data berhasil disinkronisasi ke Knowledge Base AI.",
+                'message' => "Auto-sync selesai! {$total} data berhasil disinkronisasi ke Knowledge Base AI.",
                 'details' => [
-                    "🗞️ Berita: {$synced['news']} item",
-                    "📝 Artikel: {$synced['articles']} item",
+                    "Berita: {$synced['news']} item",
+                    "Artikel: {$synced['articles']} item",
                     "❓ FAQ: {$synced['faq']} item",
-                    "🏫 Profil Unit: {$synced['profiles']} unit",
-                    "⚙️ Pengaturan & Kontak: {$synced['settings']} item",
+                    "Profil Unit: {$synced['profiles']} unit",
+                    "⚙ Pengaturan & Kontak: {$synced['settings']} item",
                 ],
             ]);
         } catch (\Throwable $e) {

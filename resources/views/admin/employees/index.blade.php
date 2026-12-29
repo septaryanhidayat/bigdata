@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Database Induk & E-Berkas SDM SIT Robbani')
+@section('title', 'Data Pegawai')
 
 @section('content')
 <div class="space-y-6">
@@ -8,16 +8,16 @@
     <div class="bg-[#0f172a] rounded-3xl p-6 lg:p-7 text-white shadow-md border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div>
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 text-emerald-300 text-xs font-black tracking-wider uppercase border border-emerald-500/40 mb-2.5">
-                <span>📁</span> Pusat Data Kepegawaian &amp; E-Berkas SDM
+                Pusat Data Kepegawaian &amp; E-Berkas SDM
             </div>
-            <h1 class="text-2xl lg:text-3xl font-black tracking-tight text-white">Database Induk &amp; Berkas Pegawai SIT Robbani</h1>
+            <h1 class="text-2xl lg:text-3xl font-black tracking-tight text-white">Data Pegawai</h1>
             <p class="text-slate-200 text-xs sm:text-sm mt-1 max-w-2xl font-semibold leading-relaxed">
                 Pusat arsip digital guru &amp; staf: KTP, KK, Ijazah, SK Kontrak, Sertifikat, Prestasi, NPWP, dan BPJS terintegrasi presensi mobile.
             </p>
         </div>
         <div class="flex items-center gap-3 shrink-0">
             <a href="{{ route('admin.mobile.index') }}" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-md transition-all flex items-center gap-2 border border-emerald-500">
-                <span>📱</span> Monitoring Presensi Mobile
+                Monitoring Presensi Mobile
             </a>
         </div>
     </div>
@@ -28,7 +28,7 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 border-l-4 border-l-blue-600 shadow-xs hover:shadow-md transition-all">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-slate-500 uppercase tracking-wider">Total Pegawai SDM</span>
-                <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg font-bold border border-blue-100">👥</span>
+                
             </div>
             <div class="mt-3">
                 <h3 class="text-3xl font-black text-slate-900">{{ $totalEmployees ?? 0 }}</h3>
@@ -40,7 +40,7 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 border-l-4 border-l-emerald-600 shadow-xs hover:shadow-md transition-all">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-slate-500 uppercase tracking-wider">Tenaga Pendidik (Guru)</span>
-                <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg font-bold border border-emerald-100">👨‍🏫</span>
+                
             </div>
             <div class="mt-3">
                 <h3 class="text-3xl font-black text-emerald-700">{{ $totalTeachers ?? 0 }}</h3>
@@ -52,7 +52,7 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 border-l-4 border-l-purple-600 shadow-xs hover:shadow-md transition-all">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-slate-500 uppercase tracking-wider">Tenaga Kependidikan</span>
-                <span class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg font-bold border border-purple-100">💼</span>
+                
             </div>
             <div class="mt-3">
                 <h3 class="text-3xl font-black text-purple-700">{{ $totalStaff ?? 0 }}</h3>
@@ -64,7 +64,7 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 border-l-4 border-l-amber-500 shadow-xs hover:shadow-md transition-all">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-slate-500 uppercase tracking-wider">Face ID Terdaftar</span>
-                <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg font-bold border border-amber-100">📸</span>
+                
             </div>
             <div class="mt-3">
                 <h3 class="text-3xl font-black text-amber-700">{{ $enrolledFaces ?? $enrolledFaceCount ?? 0 }} <span class="text-sm text-slate-400 font-semibold">/ {{ $totalEmployees ?? 0 }}</span></h3>
@@ -78,7 +78,7 @@
         <form method="GET" action="{{ route('admin.employees.index') }}" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="text-base">🔍</span>
+                    
                     <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider">Filter &amp; Pencarian Data Pegawai</h3>
                 </div>
                 <div class="text-xs text-slate-500 font-semibold">
@@ -102,10 +102,10 @@
                     <label class="block text-xs font-black text-slate-700 mb-1.5">Unit Penempatan</label>
                     <select name="school_id" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold focus:border-emerald-500 focus:bg-white focus:outline-none transition-all shadow-xs">
                         <option value="">Semua Unit Sekolah</option>
-                        <option value="yayasan" {{ request('school_id') === 'yayasan' ? 'selected' : '' }}>🏛️ Yayasan Generasi Robbani</option>
+                        <option value="yayasan" {{ request('school_id') === 'yayasan' ? 'selected' : '' }}>Yayasan Generasi Robbani</option>
                         @foreach($schools as $sc)
                             <option value="{{ $sc->id }}" {{ request('school_id') == $sc->id ? 'selected' : '' }}>
-                                🏫 {{ $sc->name }} ({{ $sc->code }})
+                                {{ $sc->name }} ({{ $sc->code }})
                             </option>
                         @endforeach
                     </select>
@@ -140,10 +140,10 @@
                 <!-- 5. Tombol Aksi Filter -->
                 <div class="flex items-end gap-2">
                     <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-black shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-                        <span>🔍</span> Terapkan
+                        Terapkan
                     </button>
                     <a href="{{ route('admin.employees.index') }}" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 transition-colors" title="Reset Filter">
-                        🔄
+                        
                     </a>
                 </div>
             </div>
@@ -191,7 +191,7 @@
 
                         // Unit Badge
                         $unitBadgeStyle = 'bg-slate-100 text-slate-800 border-slate-200';
-                        $unitName = '🏛️ Yayasan Pusat';
+                        $unitName = 'Yayasan Pusat';
                         if ($emp->school) {
                             $code = strtoupper($emp->school->code);
                             $unitName = $emp->school->name;
@@ -242,7 +242,7 @@
                             <div class="flex items-center gap-2 mt-0.5 text-slate-600 font-semibold">
                                 @if(!empty($emp->phone))
                                 <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $emp->phone) }}" target="_blank" class="text-emerald-700 font-bold font-mono hover:underline flex items-center gap-1">
-                                    <span>💬</span> {{ $emp->phone }}
+                                    {{ $emp->phone }}
                                 </a>
                                 @endif
                                 <span class="text-slate-400 truncate max-w-[140px]">({{ $emp->email ?? '-' }})</span>
@@ -252,14 +252,14 @@
                         <!-- Pendidikan & Status Berkas -->
                         <td class="px-4 py-3.5 text-xs">
                             <div class="font-black text-slate-900">
-                                {{ $emp->last_education ?? 'S1' }} {{ $emp->major ? '— ' . $emp->major : '' }}
+                                {{ $emp->last_education ?? 'S1' }} {{ $emp->major ? ' -  ' . $emp->major : '' }}
                             </div>
                             <div class="flex items-center gap-2 mt-1">
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase {{ ($emp->employment_status ?? 'TETAP') === 'TETAP' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
                                     {{ $emp->employment_status ?? 'TETAP' }}
                                 </span>
                                 <span class="text-[10px] font-bold text-slate-500">
-                                    📁 {{ $docCount }}/9 Berkas
+                                    {{ $docCount }}/9 Berkas
                                 </span>
                             </div>
                         </td>

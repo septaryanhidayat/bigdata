@@ -15,7 +15,7 @@
                 <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                📌 Alur Disposisi & Penugasan Berjenjang
+                Alur Disposisi & Penugasan Berjenjang
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">
                 Pendelegasian instruksi pimpinan (Tindak lanjuti, pelajari, hadiri, arsipkan), batas waktu, & feedback respon staf.
@@ -56,19 +56,19 @@
                         </td>
                         <td class="p-4">
                             <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-[10px] block w-fit">
-                                ⚡ {{ $dp->instruction }}
+                                {{ $dp->instruction }}
                             </span>
                             @if($dp->notes)
                             <p class="text-[11px] text-slate-600 italic mt-1 bg-amber-50/60 p-2 rounded-xl border border-amber-200/50">"{{ $dp->notes }}"</p>
                             @endif
                         </td>
                         <td class="p-4 space-y-1">
-                            <div class="text-[11px]">👨‍💼 Dari: <strong>{{ $dp->fromEmployee->full_name ?? 'Pimpinan' }}</strong></div>
+                            <div class="text-[11px]">Dari: <strong>{{ $dp->fromEmployee->full_name ?? 'Pimpinan' }}</strong></div>
                             <div class="text-[11px] text-emerald-800">➔ Kepada: <strong>{{ $dp->toEmployee->full_name ?? 'Staf' }}</strong></div>
                         </td>
                         <td class="p-4 font-mono">
                             <span class="{{ $dp->due_date && $dp->due_date < now() && $dp->status !== 'COMPLETED' ? 'text-rose-600 font-black' : 'text-slate-700' }}">
-                                ⏰ {{ $dp->due_date ? $dp->due_date->format('d M Y') : '-' }}
+                                {{ $dp->due_date ? $dp->due_date->format('d M Y') : '-' }}
                             </span>
                         </td>
                         <td class="p-4">
@@ -78,11 +78,11 @@
                                 </span>
                             @elseif($dp->status === 'IN_PROGRESS')
                                 <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-black text-[10px] block w-fit">
-                                    ⏳ SEDANG DIKERJAKAN
+                                    SEDANG DIKERJAKAN
                                 </span>
                             @else
                                 <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-[10px] block w-fit">
-                                    ⏳ PENDING
+                                    PENDING
                                 </span>
                             @endif
 
@@ -92,7 +92,7 @@
                         </td>
                         <td class="p-4">
                             <button onclick="openUpdateModal('{{ $dp->id }}', '{{ $dp->status }}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[10px] shadow-xs">
-                                ✏️ Update Progres
+                                ✏ Update Progres
                             </button>
                         </td>
                     </tr>
@@ -143,12 +143,12 @@
             <div>
                 <label class="block text-slate-700 mb-1">Instruksi Pimpinan:</label>
                 <select name="instruction" required class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                    <option value="Tindak Lanjuti Segera">⚡ Tindak Lanjuti Segera</option>
-                    <option value="Pelajari & Buat Rekomendasi">🔍 Pelajari & Buat Rekomendasi</option>
-                    <option value="Hadir / Wakili Acara Dinas">👥 Hadir / Wakili Acara Dinas</option>
-                    <option value="Koordinasikan dengan Dewan Guru">🗣️ Koordinasikan dengan Dewan Guru</option>
-                    <option value="Siapkan Data & Berkas Laporan">📁 Siapkan Data & Berkas Laporan</option>
-                    <option value="Arsipkan untuk Bahan Evaluasi">🗄️ Arsipkan untuk Bahan Evaluasi</option>
+                    <option value="Tindak Lanjuti Segera">Tindak Lanjuti Segera</option>
+                    <option value="Pelajari & Buat Rekomendasi">Pelajari & Buat Rekomendasi</option>
+                    <option value="Hadir / Wakili Acara Dinas">Hadir / Wakili Acara Dinas</option>
+                    <option value="Koordinasikan dengan Dewan Guru">Koordinasikan dengan Dewan Guru</option>
+                    <option value="Siapkan Data & Berkas Laporan">Siapkan Data & Berkas Laporan</option>
+                    <option value="Arsipkan untuk Bahan Evaluasi">Arsipkan untuk Bahan Evaluasi</option>
                 </select>
             </div>
 

@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Pengaturan Titik Koordinat GPS & Geofence Unit Sekolah')
+@section('title', 'Lokasi GPS')
 
 @section('content')
 <div class="space-y-6">
@@ -9,9 +9,9 @@
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/20 text-emerald-300 text-xs font-black tracking-wider uppercase border border-emerald-400/40 mb-3">
-                    <span>📍</span> Multi-Unit Geofence Manager
+                    Multi-Unit Geofence Manager
                 </div>
-                <h1 class="text-2xl lg:text-3xl font-black tracking-tight text-white">Pengaturan Titik Koordinat GPS &amp; Radius Presensi</h1>
+                <h1 class="text-2xl lg:text-3xl font-black tracking-tight text-white">Lokasi GPS Presensi</h1>
                 <p class="text-emerald-100 text-sm mt-1.5 max-w-2xl font-medium">
                     Tentukan titik koordinat pusat kampus (Latitude &amp; Longitude dari Google Maps) serta radius toleransi presensi selfie untuk masing-masing unit sekolah SIT Robbani.
                 </p>
@@ -35,7 +35,7 @@
     <!-- Google Maps Coordinate Guide Box (Light Mode) -->
     <div class="p-5 rounded-2xl bg-amber-50 border border-amber-300 text-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
         <div class="flex items-start gap-3">
-            <span class="text-2xl">🗺️</span>
+            
             <div>
                 <h4 class="text-xs font-black text-amber-900 uppercase tracking-wider">Cara Mengambil Titik Koordinat dari Google Maps:</h4>
                 <p class="text-xs text-slate-700 mt-1 leading-relaxed font-semibold">
@@ -48,7 +48,7 @@
             </div>
         </div>
         <a href="https://maps.google.com" target="_blank" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs shrink-0 shadow-md flex items-center gap-1">
-            <span>🌐</span> Buka Google Maps ↗
+            Buka Google Maps ↗
         </a>
     </div>
 
@@ -72,7 +72,7 @@
                    target="_blank" 
                    class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs border border-emerald-500/40 flex items-center gap-1.5 transition-colors"
                    title="Lihat Titik di Google Maps">
-                    <span>📍</span> Cek Pin Peta
+                    Cek Pin Peta
                 </a>
             </div>
 

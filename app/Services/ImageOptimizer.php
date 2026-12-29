@@ -21,7 +21,10 @@ class ImageOptimizer
             return null;
         }
 
-        $extension = strtolower($file->getClientOriginalExtension());
+        $extension = strtolower($file->extension() ?: $file->getClientOriginalExtension());
+        if (!in_array($extension, ['jpeg', 'jpg', 'png', 'webp', 'gif'], true)) {
+            return null;
+        }
         $filePath = $file->getRealPath();
 
         // Create GD image resource based on extension
@@ -96,8 +99,7 @@ class ImageOptimizer
             return '/' . trim($folder, '/') . '/' . $filename;
         }
 
-        // Fallback: move original file if GD processing failed
-        $file->move($destDir, $filename);
-        return '/' . trim($folder, '/') . '/' . $filename;
+        // Reject invalid/corrupted image streams rather than writing raw bytes into public/
+        return null;
     }
 }

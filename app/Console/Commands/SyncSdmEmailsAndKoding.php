@@ -158,7 +158,7 @@ class SyncSdmEmailsAndKoding extends Command
             $this->info("✓ Tabel ai_knowledge_bases: " . count($aiKb) . " baris diperbaharui.");
         }
 
-        $this->info('🎉 SEMUA SINKRONISASI BERHASIL 100%!');
+        $this->info('SEMUA SINKRONISASI BERHASIL 100%!');
         return Command::SUCCESS;
     }
 }

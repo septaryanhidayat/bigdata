@@ -6,8 +6,8 @@
 @section('content')
 {{-- HERO HEADER (Mirrored from PPRU) --}}
 <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+        <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
             <span>Galeri</span>
@@ -15,8 +15,8 @@
             <span class="text-amber-300 font-semibold">Galeri Foto</span>
         </nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Galeri Foto SIT Robbani</h1>
-        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl">
-            Rekam jejak visual dinamika belajar, pembiasaan karakter Islami, kegiatan unit KB/TKIT, SDIT, SMPIT, dan SMAIT Robbani Ogan Ilir.
+        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl mx-auto sm:mx-0">
+            Rekam jejak visual dinamika belajar, pembiasaan karakter Islami, kegiatan unit KB/TKIT, SD IT, SMP IT, dan SMA IT Plus Robbani Ogan Ilir.
         </p>
     </div>
 </div>

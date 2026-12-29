@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <title>Formulir F-SPMB & Lampiran Dokumen - {{ $registration->registration_number }} | SIT Robbani</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -148,9 +148,7 @@
     <!-- Top Action Bar (Hidden when printing) -->
     <div class="no-print max-w-4xl mx-auto mb-6 p-4 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-black text-lg flex items-center justify-center shadow-md">
-                📄
-            </div>
+            
             <div>
                 <h4 class="font-black text-sm text-white">Formulir Pendaftaran Siswa Baru (F-SPMB) Lengkap 4 Halaman</h4>
                 <p class="text-xs text-slate-300 font-medium">Nomor Registrasi: <span class="font-mono text-amber-300 font-bold">{{ $registration->registration_number }}</span> | Siap Cetak (Formulir + 3 Halaman Lampiran)</p>
@@ -158,7 +156,7 @@
         </div>
         <div class="flex items-center gap-2.5 w-full sm:w-auto">
             <button onclick="window.print()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-xs shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
-                <span>🖨️</span> Cetak / Simpan PDF (4 Hal)
+                Cetak / Simpan PDF (4 Hal)
             </button>
             <a href="{{ route('school.spmb') }}" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs text-center">
                 Kembali
@@ -174,7 +172,7 @@
         <!-- ========================================================================= -->
         <div class="no-print flex items-center justify-between text-xs font-bold text-slate-500 mb-1 px-1">
             <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full border border-emerald-300 flex items-center gap-1.5 shadow-2xs">
-                <span>📄</span> <strong>HALAMAN 1 DARI 4:</strong> FORMULIR ISIAN PENDAFTARAN RESMI (F-SPMB)
+                <strong>HALAMAN 1 DARI 4:</strong> FORMULIR ISIAN PENDAFTARAN RESMI (F-SPMB)
             </span>
             <span class="font-mono text-emerald-900 text-xs font-black">REG: {{ $registration->registration_number }}</span>
         </div>
@@ -590,7 +588,7 @@
         <!-- ========================================================================= -->
         <div class="no-print flex items-center justify-between text-xs font-bold text-slate-500 mb-1 px-1 pt-3">
             <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full border border-emerald-300 flex items-center gap-1.5 shadow-2xs">
-                <span>📑</span> <strong>HALAMAN 2 DARI 4:</strong> LAMPIRAN I - AKTA KELAHIRAN
+                <strong>HALAMAN 2 DARI 4:</strong> LAMPIRAN I - AKTA KELAHIRAN
             </span>
             <span class="text-slate-400 text-[11px]">Lampiran Berkas Pendukung</span>
         </div>
@@ -637,7 +635,7 @@
                         @if($aktaIsPdf)
                             <div class="w-full h-full flex flex-col items-center justify-center space-y-3">
                                 <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between w-full max-w-xl">
-                                    <span class="font-bold flex items-center gap-1.5"><span>📄</span> Berkas Akta Kelahiran Format PDF</span>
+                                    <span class="font-bold flex items-center gap-1.5">Berkas Akta Kelahiran Format PDF</span>
                                     <a href="{{ $aktaUrl }}" target="_blank" class="no-print px-3 py-1 rounded-lg bg-emerald-700 text-white font-bold text-[11px] hover:bg-emerald-800 transition-colors">Buka / Unduh File Asli ↗</a>
                                 </div>
                                 <embed src="{{ $aktaUrl }}#toolbar=0" type="application/pdf" class="w-full h-[620px] rounded-xl border border-slate-300 shadow-xs bg-white">
@@ -649,7 +647,7 @@
                         @endif
                     @else
                         <div class="text-center py-16 space-y-2">
-                            <span class="text-4xl text-slate-300 block">📄</span>
+                            <span class="text-4xl text-slate-300 block"></span>
                             <h4 class="font-black text-slate-600 text-sm">Berkas Akta Kelahiran Belum Diunggah</h4>
                             <p class="text-xs text-slate-400 max-w-md mx-auto">
                                 Calon siswa belum mengunggah file Akta Kelahiran secara online. Salinan fisik diserahkan langsung ke Panitia SPMB SIT Robbani.
@@ -672,7 +670,7 @@
         <!-- ========================================================================= -->
         <div class="no-print flex items-center justify-between text-xs font-bold text-slate-500 mb-1 px-1 pt-3">
             <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full border border-emerald-300 flex items-center gap-1.5 shadow-2xs">
-                <span>📑</span> <strong>HALAMAN 3 DARI 4:</strong> LAMPIRAN II - KARTU KELUARGA (KK)
+                <strong>HALAMAN 3 DARI 4:</strong> LAMPIRAN II - KARTU KELUARGA (KK)
             </span>
             <span class="text-slate-400 text-[11px]">Lampiran Berkas Pendukung</span>
         </div>
@@ -719,7 +717,7 @@
                         @if($kkIsPdf)
                             <div class="w-full h-full flex flex-col items-center justify-center space-y-3">
                                 <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between w-full max-w-xl">
-                                    <span class="font-bold flex items-center gap-1.5"><span>📄</span> Berkas Kartu Keluarga Format PDF</span>
+                                    <span class="font-bold flex items-center gap-1.5">Berkas Kartu Keluarga Format PDF</span>
                                     <a href="{{ $kkUrl }}" target="_blank" class="no-print px-3 py-1 rounded-lg bg-emerald-700 text-white font-bold text-[11px] hover:bg-emerald-800 transition-colors">Buka / Unduh File Asli ↗</a>
                                 </div>
                                 <embed src="{{ $kkUrl }}#toolbar=0" type="application/pdf" class="w-full h-[620px] rounded-xl border border-slate-300 shadow-xs bg-white">
@@ -731,7 +729,7 @@
                         @endif
                     @else
                         <div class="text-center py-16 space-y-2">
-                            <span class="text-4xl text-slate-300 block">📄</span>
+                            <span class="text-4xl text-slate-300 block"></span>
                             <h4 class="font-black text-slate-600 text-sm">Berkas Kartu Keluarga (KK) Belum Diunggah</h4>
                             <p class="text-xs text-slate-400 max-w-md mx-auto">
                                 Calon siswa belum mengunggah file Kartu Keluarga secara online. Salinan fisik diserahkan langsung ke Panitia SPMB SIT Robbani.
@@ -754,7 +752,7 @@
         <!-- ========================================================================= -->
         <div class="no-print flex items-center justify-between text-xs font-bold text-slate-500 mb-1 px-1 pt-3">
             <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full border border-emerald-300 flex items-center gap-1.5 shadow-2xs">
-                <span>📑</span> <strong>HALAMAN 4 DARI 4:</strong> LAMPIRAN III - FOTO, KTP ORTU & BUKTI BIAYA PENDAFTARAN
+                <strong>HALAMAN 4 DARI 4:</strong> LAMPIRAN III - FOTO, KTP ORTU & BUKTI BIAYA PENDAFTARAN
             </span>
             <span class="text-slate-400 text-[11px]">Lampiran Berkas Pendukung</span>
         </div>
@@ -809,7 +807,7 @@
                                 @if(!empty($fotoUrl))
                                     @if($fotoIsPdf)
                                         <div class="text-center p-3">
-                                            <span class="text-3xl block">📄</span>
+                                            <span class="text-3xl block"></span>
                                             <a href="{{ $fotoUrl }}" target="_blank" class="text-[10px] font-bold text-emerald-700 hover:underline">Unduh File Pas Foto PDF ↗</a>
                                         </div>
                                     @else
@@ -817,7 +815,7 @@
                                     @endif
                                 @else
                                     <div class="w-32 h-44 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-center p-2 bg-white">
-                                        <span class="text-2xl text-slate-300">👤</span>
+                                        
                                         <span class="text-[9px] font-bold text-slate-400 mt-1">Pas Foto Belum Diunggah</span>
                                     </div>
                                 @endif
@@ -838,7 +836,7 @@
                                 @if(!empty($ktpUrl))
                                     @if($ktpIsPdf)
                                         <div class="w-full text-center p-4">
-                                            <span class="text-3xl block">📄</span>
+                                            <span class="text-3xl block"></span>
                                             <p class="text-xs font-bold text-slate-700 mt-1">File KTP Format PDF</p>
                                             <a href="{{ $ktpUrl }}" target="_blank" class="no-print inline-block mt-2 px-3 py-1 rounded-lg bg-emerald-700 text-white font-bold text-[10px]">Buka File KTP ↗</a>
                                         </div>
@@ -847,7 +845,7 @@
                                     @endif
                                 @else
                                     <div class="w-full h-44 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-center p-3 bg-white">
-                                        <span class="text-3xl text-slate-300">🪪</span>
+                                        <span class="text-3xl text-slate-300"></span>
                                         <span class="text-[10px] font-bold text-slate-400 mt-1">KTP Orang Tua Belum Diunggah</span>
                                     </div>
                                 @endif
@@ -878,7 +876,7 @@
                                 @if(!empty($buktiUrl))
                                     @if($buktiIsPdf)
                                         <div class="text-center p-4">
-                                            <span class="text-3xl block">📄</span>
+                                            <span class="text-3xl block"></span>
                                             <p class="text-xs font-bold text-slate-700 mt-1">Bukti Transfer Format PDF</p>
                                             <a href="{{ $buktiUrl }}" target="_blank" class="no-print inline-block mt-2 px-3 py-1 rounded-lg bg-emerald-700 text-white font-bold text-[10px]">Buka Struk Transfer ↗</a>
                                         </div>
@@ -887,7 +885,7 @@
                                     @endif
                                 @else
                                     <div class="w-full h-36 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-center p-3 bg-white">
-                                        <span class="text-3xl text-slate-300">💳</span>
+                                        <span class="text-3xl text-slate-300"></span>
                                         <span class="text-[10px] font-bold text-slate-400 mt-1">Bukti Transfer Belum Diunggah</span>
                                     </div>
                                 @endif

@@ -15,12 +15,12 @@ class AttendanceApiController extends Controller
      */
     public function tapRfid(Request $request)
     {
-        $configuredToken = config('services.rfid.token', env('RFID_TERMINAL_TOKEN'));
-        $providedToken = $request->header('X-Terminal-Token') ?: $request->input('terminal_token');
-        if (!empty($configuredToken) && !hash_equals((string) $configuredToken, (string) $providedToken)) {
+        $configuredToken = (string) (config('services.rfid.token') ?: env('RFID_TERMINAL_TOKEN', ''));
+        $providedToken = (string) ($request->header('X-Terminal-Token') ?: $request->input('terminal_token', ''));
+        if ($configuredToken === '' || $providedToken === '' || !hash_equals($configuredToken, $providedToken)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Akses ditolak: Token terminal RFID tidak valid.',
+                'message' => 'Akses ditolak: Token terminal RFID tidak valid atau belum dikonfigurasi.',
             ], 401);
         }
 

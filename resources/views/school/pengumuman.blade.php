@@ -5,8 +5,8 @@
 
 @section('content')
 <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+        <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
             <span>Informasi</span>
@@ -14,7 +14,7 @@
             <span class="text-amber-300 font-semibold">Pengumuman</span>
         </nav>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Papan Pengumuman Resmi</h1>
-        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl">
+        <p class="text-sm text-emerald-100 mt-2 font-light max-w-2xl mx-auto sm:mx-0">
             Informasi penting, surat edaran akademik, pengumuman SPMB, dan pemberitahuan resmi Yayasan Generasi Robbani Sumatera Selatan.
         </p>
     </div>
@@ -24,9 +24,9 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 content-start">
             @forelse($announcementList ?? [] as $item)
-                <div class="bg-white dark:bg-[#111a2e] p-6 rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 dark:border-slate-800 flex flex-col justify-between space-y-4 transition">
+                <div class="bg-white dark:bg-[#111a2e] p-6 rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 dark:border-slate-800 flex flex-col justify-between space-y-4 text-center sm:text-left transition">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center justify-center sm:justify-between flex-wrap gap-2 mb-2.5">
                             <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase text-[#00843d] dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full">
                                 <i class="fa-solid fa-bullhorn text-amber-500"></i>
                                 {{ $item['category'] ?? 'Pengumuman' }}

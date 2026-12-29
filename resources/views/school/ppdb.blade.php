@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <title>Formulir Pendaftaran SPMB Online T.A 2026/2027 | SIT Robbani Ogan Ilir</title>
     
     <!-- Favicon & Touch Icons -->
@@ -15,7 +15,7 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:site_name" content="Yayasan Generasi Robbani Sumatera Selatan">
     <meta property="og:title" content="Formulir SPMB Online 2026/2027 | SIT Robbani">
-    <meta property="og:description" content="Sistem Penerimaan Murid Baru (SPMB) SIT Robbani Ogan Ilir Jenjang TPA, KB, TKIT, SDIT, SMPIT, dan SMAIT T.A 2026/2027.">
+    <meta property="og:description" content="Sistem Penerimaan Murid Baru (SPMB) SIT Robbani Ogan Ilir Jenjang TPA, KB, TKIT, SD IT, SMP IT, dan SMA IT Plus T.A 2026/2027.">
     <meta property="og:image" content="{{ asset('images/logo robbani light.png') }}">
     <meta name="theme-color" content="#00843d">
 
@@ -166,7 +166,7 @@
                                 </div>
                             </div>
                             <button type="button" onclick="copyRegNumber('{{ $regNumber }}')" class="px-3.5 py-2.5 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 text-xs font-bold border border-emerald-600 transition-colors flex items-center gap-1.5 shadow-sm">
-                                <span>📋</span> <span id="copyBtnText">Salin Nomor</span>
+                                <span id="copyBtnText">Salin Nomor</span>
                             </button>
                         </div>
 
@@ -192,15 +192,15 @@
                 <!-- Primary Action Buttons Row (Single Line Concise Buttons) -->
                 <div class="pt-4 border-t border-emerald-700/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
                     <a href="{{ route(request()->routeIs('subdomain.spmb*') ? 'subdomain.spmb.download-pdf' : 'school.spmb.download-pdf', ['id' => $regId, 'token' => $spmbToken]) }}" target="_blank" class="py-3 px-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs text-center flex items-center justify-center gap-1.5 shadow-lg hover:shadow-amber-500/25 transition-all whitespace-nowrap">
-                        <span>🖨️</span>
+                        
                         <span>Unduh PDF</span>
                     </a>
                     <a href="{{ request()->routeIs('subdomain.spmb*') ? route('subdomain.spmb.form', ['edit' => $regId, 'token' => $spmbToken]) : route('school.spmb.form', ['edit' => $regId, 'token' => $spmbToken]) }}" class="py-3 px-3 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-black text-xs text-center flex items-center justify-center gap-1.5 transition-all shadow-md whitespace-nowrap">
-                        <span>✏️</span>
+                        <span>✏</span>
                         <span>Ubah Data</span>
                     </a>
                     <a href="https://wa.me/{{ $cleanWa }}?text=Assalamu'alaikum%20Panitia%20SPMB,%20saya%20sudah%20mendaftar%20dengan%20No%20Registrasi%20{{ $regNumber }}%20atas%20nama%20ananda%20{{ urlencode($studentName) }}" target="_blank" class="py-3 px-3 rounded-2xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-xs text-center flex items-center justify-center gap-1.5 transition-all shadow-md whitespace-nowrap">
-                        <span>💬</span>
+                        
                         <span>Konfirmasi WA</span>
                     </a>
                     <a href="{{ request()->routeIs('subdomain.spmb*') ? route('subdomain.spmb.form', ['new' => 1]) : route('school.spmb.form', ['new' => 1]) }}" class="py-3 px-3 rounded-2xl bg-white hover:bg-slate-100 text-emerald-950 font-black text-xs text-center flex items-center justify-center gap-1.5 transition-all shadow-md whitespace-nowrap">
@@ -222,10 +222,10 @@
                     </div>
                     <div class="flex items-center gap-2">
                         <a href="{{ request()->routeIs('subdomain.spmb*') ? route('subdomain.spmb.form', ['edit' => $regId, 'token' => $spmbToken]) : route('school.spmb.form', ['edit' => $regId, 'token' => $spmbToken]) }}" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition-colors flex items-center gap-1.5">
-                            <span>✏️ Perbaiki Data</span>
+                            <span>✏ Perbaiki Data</span>
                         </a>
                         <a href="{{ route(request()->routeIs('subdomain.spmb*') ? 'subdomain.spmb.download-pdf' : 'school.spmb.download-pdf', ['id' => $regId, 'token' => $spmbToken]) }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors flex items-center gap-1.5">
-                            <span>🖨️ Cetak PDF</span>
+                            <span>Cetak PDF</span>
                         </a>
                     </div>
                 </div>
@@ -233,7 +233,7 @@
                 <!-- 1. Identitas Calon Siswa -->
                 <div class="space-y-3">
                     <h4 class="text-xs font-black uppercase text-emerald-900 tracking-wider flex items-center gap-2">
-                        <span>🧒</span>
+                        
                         <span>1. Identitas Calon Peserta Didik</span>
                     </h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
@@ -285,7 +285,7 @@
                 <!-- 2. Unit Pilihan & Sekolah Asal -->
                 <div class="space-y-3 pt-2 border-t border-slate-100">
                     <h4 class="text-xs font-black uppercase text-emerald-900 tracking-wider flex items-center gap-2">
-                        <span>🏫</span>
+                        
                         <span>2. Unit Sekolah Tujuan & Riwayat Sekolah Asal</span>
                     </h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
@@ -309,15 +309,15 @@
                                 @endphp
                                 @if(str_contains($katOutput, 'ALUMNI'))
                                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
-                                        <span>⭐</span> Alumni SIT Robbani
+                                        Alumni SIT Robbani
                                     </span>
                                 @elseif(str_contains($katOutput, 'BELUM'))
                                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
-                                        <span>👶</span> Belum Sekolah
+                                        Belum Sekolah
                                     </span>
                                 @else
                                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
-                                        <span>🏫</span> Luar SIT Robbani
+                                        Luar SIT Robbani
                                     </span>
                                 @endif
                             </div>
@@ -332,7 +332,7 @@
                 <!-- 3. Data Orang Tua & Domisili -->
                 <div class="space-y-3 pt-2 border-t border-slate-100">
                     <h4 class="text-xs font-black uppercase text-emerald-900 tracking-wider flex items-center gap-2">
-                        <span>👨‍👩‍👦</span>
+                        
                         <span>3. Data Orang Tua & Kontak Domisili</span>
                     </h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -374,7 +374,7 @@
                 <!-- 4. Administrasi & Dokumen Berkas -->
                 <div class="space-y-3 pt-2 border-t border-slate-100">
                     <h4 class="text-xs font-black uppercase text-emerald-900 tracking-wider flex items-center gap-2">
-                        <span>📑</span>
+                        
                         <span>4. Administrasi Biaya & Berkas Unggahan</span>
                     </h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -413,13 +413,13 @@
                 <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
                     <div class="space-y-0.5 text-center sm:text-left">
                         <h5 class="text-xs font-black text-amber-950 flex items-center justify-center sm:justify-start gap-1.5">
-                            <span>✏️</span>
+                            <span>✏</span>
                             <span>Menemukan kesalahan data atau ingin melengkapi berkas?</span>
                         </h5>
                         <p class="text-[11px] text-amber-800 font-medium">Selama status pendaftaran masih menunggu verifikasi (PENDING), Anda dapat memperbarui informasi formulir kapan saja.</p>
                     </div>
                     <a href="{{ request()->routeIs('subdomain.spmb*') ? route('subdomain.spmb.form', ['edit' => $regId]) : route('school.spmb.form', ['edit' => $regId]) }}" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs transition-all shadow-md shrink-0 flex items-center gap-1.5">
-                        <span>✏️</span>
+                        <span>✏</span>
                         <span>Perbaiki Data Formulir Ini</span>
                     </a>
                 </div>
@@ -585,7 +585,7 @@
         <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/95 border-2 border-rose-300 text-rose-900 text-xs shadow-md space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rose-200 pb-2.5">
                 <div class="flex items-center gap-2 font-black text-sm text-rose-800">
-                    <span class="text-xl shrink-0">⚠️</span>
+                    
                     <span>Terdapat Kolom Yang Perlu Dilengkapi / Diperbaiki:</span>
                 </div>
                 <span class="text-[11px] font-bold text-rose-700 bg-white border border-rose-300 px-3 py-0.5 rounded-full self-start sm:self-auto shadow-2xs">
@@ -615,7 +615,7 @@
             </div>
 
             <p class="text-[11px] text-rose-800 font-medium">
-                💡 <span class="font-bold">Petunjuk:</span> Klik tombol <span class="font-bold text-emerald-900 bg-white px-1.5 py-0.5 rounded border border-rose-200">Buka Langkah Ini ➔</span> di atas untuk langsung menuju ke halaman isian yang perlu dilengkapi.
+                <span class="font-bold">Petunjuk:</span> Klik tombol <span class="font-bold text-emerald-900 bg-white px-1.5 py-0.5 rounded border border-rose-200">Buka Langkah Ini ➔</span> di atas untuk langsung menuju ke halaman isian yang perlu dilengkapi.
             </p>
         </div>
         @endif
@@ -623,7 +623,7 @@
         <!-- DRAFT RESTORATION BANNER (Muncul otomatis jika data isian dipulihkan dari sesi sebelumnya) -->
         <div id="spmbDraftBanner" class="hidden p-3.5 sm:p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-xs shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start sm:items-center gap-3">
-                <span class="text-2xl shrink-0">💾</span>
+                
                 <div>
                     <span class="font-black text-amber-900 block sm:inline text-xs sm:text-sm">Draf Isian Berhasil Dipulihkan!</span>
                     <p class="text-amber-800 text-[11px] mt-0.5 leading-relaxed" id="spmbDraftBannerTime">
@@ -633,7 +633,7 @@
             </div>
             <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
                 <button type="button" onclick="clearSpmbDraft(true)" class="text-[11px] font-bold text-rose-700 hover:text-rose-900 bg-white hover:bg-rose-50 border border-rose-300 px-3 py-1.5 rounded-xl transition-all cursor-pointer shadow-2xs">
-                    🗑️ Hapus Draf / Mulai Baru
+                    Hapus Draf / Mulai Baru
                 </button>
                 <button type="button" onclick="document.getElementById('spmbDraftBanner').classList.add('hidden')" title="Tutup pemberitahuan" class="text-slate-400 hover:text-slate-700 px-2 py-1 text-sm rounded-lg hover:bg-amber-100 transition-colors cursor-pointer">
                     ✕
@@ -648,7 +648,7 @@
                 <span id="autoSaveText" class="font-medium text-slate-600">Penyimpanan sementara otomatis aktif (tersimpan aman di browser Anda)</span>
             </div>
             <button type="button" onclick="clearSpmbDraft(true)" class="text-slate-400 hover:text-rose-600 transition-colors text-[10px] font-semibold self-start sm:self-auto cursor-pointer">
-                🔄 Reset / Kosongkan Isian
+                Reset / Kosongkan Isian
             </button>
         </div>
 
@@ -711,7 +711,7 @@
         <!-- MODE PERBAIKAN DATA BANNER -->
         <div class="p-4 sm:p-5 rounded-3xl bg-amber-50 border-2 border-amber-300 text-amber-950 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div class="flex items-start sm:items-center gap-3.5">
-                <span class="w-10 h-10 rounded-2xl bg-amber-200 text-amber-900 flex items-center justify-center text-xl shrink-0">✏️</span>
+                <span class="w-10 h-10 rounded-2xl bg-amber-200 text-amber-900 flex items-center justify-center text-xl shrink-0">✏</span>
                 <div>
                     <span class="text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-200/60 px-2 py-0.5 rounded-full inline-block">
                         Mode Perbaikan Formulir SPMB
@@ -749,7 +749,7 @@
                         Bagian 1 dari 5
                     </span>
                     <h3 class="text-base font-black text-slate-900 mt-1 flex items-center justify-center sm:justify-start gap-2">
-                        <span>🧒</span> IDENTITAS PESERTA DIDIK (WAJIB DIISI)
+                        IDENTITAS PESERTA DIDIK (WAJIB DIISI)
                     </h3>
                     <p class="text-xs text-slate-500 font-medium">Mohon diisi dengan huruf kapital sesuai Akta Kelahiran & Kartu Keluarga.</p>
                 </div>
@@ -760,7 +760,7 @@
                         <label class="block text-xs font-black text-slate-700 uppercase">
                             Unit Sekolah Tujuan <span class="text-rose-500 font-bold">*</span>
                             @if(!empty($editRegistration))
-                                <span class="text-[10px] font-bold text-amber-700 ml-1">(🔒 Terkunci Sesuai No. Registrasi)</span>
+                                <span class="text-[10px] font-bold text-amber-700 ml-1">(Terkunci Sesuai No. Registrasi)</span>
                             @endif
                         </label>
                         @if(!empty($editRegistration))
@@ -858,7 +858,7 @@
                         <label class="block text-xs font-black text-slate-700 uppercase">1. Nama Lengkap Ananda (Huruf Kapital) <span class="text-rose-500 font-bold">*</span></label>
                         <input type="text" name="nama_lengkap" id="nama_lengkap" value="{{ $val('nama_lengkap') }}" required placeholder="NAMA LENGKAP SESUAI AKTA KELAHIRAN" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z\s\.\,\'\-]/g, '')" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs font-bold uppercase @error('nama_lengkap') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                         @error('nama_lengkap')
-                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                     <div class="space-y-1">
@@ -888,14 +888,14 @@
                         <label class="block text-xs font-black text-slate-700 uppercase">5. Tempat Lahir <span class="text-rose-500 font-bold">*</span></label>
                         <input type="text" name="tempat_lahir" id="tempat_lahir" value="{{ $val('tempat_lahir') }}" required placeholder="Kota / Kabupaten Lahir" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs font-bold @error('tempat_lahir') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                         @error('tempat_lahir')
-                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                     <div class="space-y-1">
                         <label class="block text-xs font-black text-slate-700 uppercase">Tanggal Lahir <span class="text-rose-500 font-bold">*</span></label>
                         <input type="date" name="tanggal_lahir" id="tanggal_lahir" value="{{ $val('tanggal_lahir') }}" required class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs font-bold @error('tanggal_lahir') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                         @error('tanggal_lahir')
-                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
@@ -906,7 +906,7 @@
                         <label class="block text-xs font-black text-slate-700 uppercase">6. Anak ke -</label>
                         <input type="number" name="anak_ke" id="anak_ke" value="{{ $val('anak_ke') }}" min="1" max="20" placeholder="1" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs font-bold @error('anak_ke') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                         @error('anak_ke')
-                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                     <div class="space-y-1">
@@ -1005,7 +1005,7 @@
                         Bagian 2 dari 5
                     </span>
                     <h3 class="text-base font-black text-slate-900 mt-1 flex items-center justify-center sm:justify-start gap-2">
-                        <span>🏫</span> DATA SEKOLAH ASAL & PRESTASI
+                        DATA SEKOLAH ASAL & PRESTASI
                     </h3>
                     <p class="text-xs text-slate-500 font-medium">Bagi pendaftar TPA / KB baru, data sekolah asal boleh dikosongkan.</p>
                 </div>
@@ -1042,7 +1042,7 @@
                                 class="mt-0.5 w-4 h-4 text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <div class="min-w-0 flex-1">
                                 <span class="block text-xs font-black text-slate-900 group-hover:text-emerald-800 flex items-center gap-1.5">
-                                    <span>⭐</span> Alumni SIT Robbani
+                                    Alumni SIT Robbani
                                 </span>
                                 <span class="block text-[11px] text-emerald-700 font-semibold mt-0.5 leading-tight">
                                     Lulusan internal SIT Robbani Ogan Ilir
@@ -1058,7 +1058,7 @@
                                 class="mt-0.5 w-4 h-4 text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <div class="min-w-0 flex-1">
                                 <span class="block text-xs font-black text-slate-900 group-hover:text-emerald-800 flex items-center gap-1.5">
-                                    <span>🏫</span> Luar SIT Robbani
+                                    Luar SIT Robbani
                                 </span>
                                 <span class="block text-[11px] text-slate-500 font-medium mt-0.5 leading-tight">
                                     Pendaftar baru dari sekolah luar / umum
@@ -1074,7 +1074,7 @@
                                 class="mt-0.5 w-4 h-4 text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <div class="min-w-0 flex-1">
                                 <span class="block text-xs font-black text-slate-900 group-hover:text-emerald-800 flex items-center gap-1.5">
-                                    <span>👶</span> Belum Sekolah
+                                    Belum Sekolah
                                 </span>
                                 <span class="block text-[11px] text-slate-500 font-medium mt-0.5 leading-tight">
                                     Balita / belum sekolah / dari rumah
@@ -1137,7 +1137,7 @@
                             @endif
                         </p>
                         @error('nisn')
-                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
@@ -1149,7 +1149,7 @@
                     <input type="text" name="sekolah_asal" id="sekolah_asal" value="{{ $val('sekolah_asal') }}" {{ in_array($curKategori, ['ALUMNI SIT ROBBANI', 'LUAR SIT ROBBANI']) ? 'required' : '' }} placeholder="Contoh: TKIT Robbani / SDN 01 Indralaya" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs font-bold @error('sekolah_asal') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                     <p class="text-[10px] text-slate-400">*) Wajib diisi untuk pendaftar Alumni SIT dan Luar SIT. Calon siswa yang belum pernah sekolah boleh dikosongkan.</p>
                     @error('sekolah_asal')
-                        <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                        <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -1178,7 +1178,7 @@
                         Bagian 3 dari 5
                     </span>
                     <h3 class="text-base font-black text-slate-900 mt-1 flex items-center justify-center sm:justify-start gap-2">
-                        <span>🩺</span> DATA KESEHATAN & MODA TRANSPORTASI
+                        DATA KESEHATAN & MODA TRANSPORTASI
                     </h3>
                     <p class="text-xs text-slate-500 font-medium">Informasi fisik, rekam medis penunjang, dan jarak ke sekolah.</p>
                 </div>
@@ -1189,7 +1189,7 @@
                         <input type="number" name="tinggi_badan" id="tinggi_badan" value="{{ $val('tinggi_badan') }}" min="20" max="250" placeholder="Contoh: 110" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs @error('tinggi_badan') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                         <p class="text-[10px] text-slate-500">Boleh dikosongkan. Jika diisi minimal 20 cm.</p>
                         @error('tinggi_badan')
-                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                     <div class="space-y-1">
@@ -1197,7 +1197,7 @@
                         <input type="number" name="berat_badan" id="berat_badan" value="{{ $val('berat_badan') }}" min="1" max="250" placeholder="Contoh: 20" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs @error('berat_badan') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                         <p class="text-[10px] text-slate-500">Boleh dikosongkan. Jika diisi minimal 1 kg.</p>
                         @error('berat_badan')
-                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                     <div class="space-y-1">
@@ -1276,7 +1276,7 @@
                         Bagian 4 dari 5
                     </span>
                     <h3 class="text-base font-black text-slate-900 mt-1 flex items-center justify-center sm:justify-start gap-2">
-                        <span>🏡</span> ALAMAT TEMPAT TINGGAL & DATA ORANG TUA KANDUNG
+                        ALAMAT TEMPAT TINGGAL & DATA ORANG TUA KANDUNG
                     </h3>
                     <p class="text-xs text-slate-500 font-medium">Data ayah & ibu kandung wajib diisi untuk verifikasi panitia SPMB.</p>
                 </div>
@@ -1289,7 +1289,7 @@
                         <label class="block text-xs font-black text-slate-700 uppercase">Alamat Jalan / No. Rumah / Gang <span class="text-rose-500 font-bold">*</span></label>
                         <input type="text" name="alamat" id="alamat" value="{{ $val('alamat') }}" required placeholder="Contoh: Jl. Sarjana Komplek Griya Sejahtera Blok A4 No. 5" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs font-medium @error('alamat') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                         @error('alamat')
-                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
@@ -1336,7 +1336,7 @@
                             <label class="block text-xs font-black text-slate-700 uppercase">1. Nama Lengkap Ayah <span class="text-rose-500 font-bold">*</span></label>
                             <input type="text" name="nama_ayah" id="nama_ayah" value="{{ $val('nama_ayah') }}" required placeholder="Nama Lengkap Beserta Gelar" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs font-bold @error('nama_ayah') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                             @error('nama_ayah')
-                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
                         <div class="space-y-1">
@@ -1387,7 +1387,7 @@
                             <label class="block text-xs font-black text-slate-700 uppercase">9. No. HP / WhatsApp Ayah <span class="text-rose-500 font-bold">*</span></label>
                             <input type="text" name="no_hp_ayah" id="no_hp_ayah" value="{{ $val('no_hp_ayah') }}" required placeholder="08xxxxxxxxxx" oninput="this.value = this.value.replace(/[^0-9\+\-\s]/g, '')" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs font-mono font-bold @error('no_hp_ayah') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                             @error('no_hp_ayah')
-                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
                         <div class="space-y-1">
@@ -1415,7 +1415,7 @@
                             <label class="block text-xs font-black text-slate-700 uppercase">1. Nama Lengkap Ibu <span class="text-rose-500 font-bold">*</span></label>
                             <input type="text" name="nama_ibu" id="nama_ibu" value="{{ $val('nama_ibu') }}" required placeholder="Nama Lengkap Beserta Gelar" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs font-bold @error('nama_ibu') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                             @error('nama_ibu')
-                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
                         <div class="space-y-1">
@@ -1466,7 +1466,7 @@
                             <label class="block text-xs font-black text-slate-700 uppercase">9. No. HP / WhatsApp Ibu <span class="text-rose-500 font-bold">*</span></label>
                             <input type="text" name="no_hp_ibu" id="no_hp_ibu" value="{{ $val('no_hp_ibu') }}" required placeholder="08xxxxxxxxxx" oninput="this.value = this.value.replace(/[^0-9\+\-\s]/g, '')" class="w-full px-3.5 py-2.5 rounded-xl form-input text-xs font-mono font-bold @error('no_hp_ibu') border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 @enderror">
                             @error('no_hp_ibu')
-                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
                         <div class="space-y-1">
@@ -1513,7 +1513,7 @@
                         Bagian 5 dari 5 (Final)
                     </span>
                     <h3 class="text-base font-black text-slate-900 mt-1 flex items-center justify-center sm:justify-start gap-2">
-                        <span>📑</span> INFORMASI PENDAFTARAN & UPLOAD DOKUMEN
+                        INFORMASI PENDAFTARAN & UPLOAD DOKUMEN
                     </h3>
                     <p class="text-xs text-slate-500 font-medium">Unggah berkas persyaratan dan konfirmasi pembayaran pendaftaran.</p>
                 </div>
@@ -1552,7 +1552,7 @@
                         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-emerald-50 hover:border-emerald-300 transition-all has-[:checked]:bg-emerald-50/80 has-[:checked]:border-emerald-600 has-[:checked]:ring-1 has-[:checked]:ring-emerald-500">
                             <input type="checkbox" name="info_pendaftaran[]" value="Media Sosial (Instagram, Facebook, TikTok)" {{ (in_array('Media Sosial (Instagram, Facebook, TikTok)', $selectedInfo) || in_array('Media Sosial', $selectedInfo)) ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                                <span>📱</span> Media Sosial (IG, FB, TikTok)
+                                Media Sosial (IG, FB, TikTok)
                             </span>
                         </label>
 
@@ -1560,7 +1560,7 @@
                         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-emerald-50 hover:border-emerald-300 transition-all has-[:checked]:bg-emerald-50/80 has-[:checked]:border-emerald-600 has-[:checked]:ring-1 has-[:checked]:ring-emerald-500">
                             <input type="checkbox" name="info_pendaftaran[]" value="YouTube" {{ in_array('YouTube', $selectedInfo) ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                                <span>▶️</span> YouTube SIT Robbani
+                                <span>▶</span> YouTube SIT Robbani
                             </span>
                         </label>
 
@@ -1568,7 +1568,7 @@
                         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-emerald-50 hover:border-emerald-300 transition-all has-[:checked]:bg-emerald-50/80 has-[:checked]:border-emerald-600 has-[:checked]:ring-1 has-[:checked]:ring-emerald-500">
                             <input type="checkbox" name="info_pendaftaran[]" value="Website SIT Robbani" {{ in_array('Website SIT Robbani', $selectedInfo) ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                                <span>🌐</span> Website Resmi SIT Robbani
+                                Website Resmi SIT Robbani
                             </span>
                         </label>
 
@@ -1576,7 +1576,7 @@
                         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-emerald-50 hover:border-emerald-300 transition-all has-[:checked]:bg-emerald-50/80 has-[:checked]:border-emerald-600 has-[:checked]:ring-1 has-[:checked]:ring-emerald-500">
                             <input type="checkbox" name="info_pendaftaran[]" value="Brosur" {{ in_array('Brosur', $selectedInfo) ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                                <span>📄</span> Brosur / Flyer
+                                Brosur / Flyer
                             </span>
                         </label>
 
@@ -1584,7 +1584,7 @@
                         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-emerald-50 hover:border-emerald-300 transition-all has-[:checked]:bg-emerald-50/80 has-[:checked]:border-emerald-600 has-[:checked]:ring-1 has-[:checked]:ring-emerald-500">
                             <input type="checkbox" name="info_pendaftaran[]" value="Banner / Spanduk" {{ in_array('Banner / Spanduk', $selectedInfo) ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                                <span>🚩</span> Banner / Spanduk / Baliho
+                                Banner / Spanduk / Baliho
                             </span>
                         </label>
 
@@ -1592,7 +1592,7 @@
                         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-emerald-50 hover:border-emerald-300 transition-all has-[:checked]:bg-emerald-50/80 has-[:checked]:border-emerald-600 has-[:checked]:ring-1 has-[:checked]:ring-emerald-500">
                             <input type="checkbox" name="info_pendaftaran[]" value="Teman / Saudara" {{ in_array('Teman / Saudara', $selectedInfo) ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                                <span>👥</span> Teman / Saudara / Kerabat
+                                Teman / Saudara / Kerabat
                             </span>
                         </label>
 
@@ -1600,7 +1600,7 @@
                         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-emerald-50 hover:border-emerald-300 transition-all has-[:checked]:bg-emerald-50/80 has-[:checked]:border-emerald-600 has-[:checked]:ring-1 has-[:checked]:ring-emerald-500">
                             <input type="checkbox" name="info_pendaftaran[]" value="Guru / Tendik SIT Robbani" {{ in_array('Guru / Tendik SIT Robbani', $selectedInfo) ? 'checked' : '' }} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                                <span>👨‍🏫</span> Guru / Tendik SIT Robbani
+                                Guru / Tendik SIT Robbani
                             </span>
                         </label>
 
@@ -1608,7 +1608,7 @@
                         <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-emerald-50 hover:border-emerald-300 transition-all has-[:checked]:bg-emerald-50/80 has-[:checked]:border-emerald-600 has-[:checked]:ring-1 has-[:checked]:ring-emerald-500">
                             <input type="checkbox" name="info_pendaftaran[]" id="info_check_lainnya" value="Lainnya" {{ $hasLainnya ? 'checked' : '' }} onchange="toggleInfoLainnya(this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
                             <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                                <span>✏️</span> Lainnya...
+                                <span>✏</span> Lainnya...
                             </span>
                         </label>
                     </div>
@@ -1626,7 +1626,7 @@
                 <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white space-y-3 shadow-md border border-slate-700/60">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-slate-700/80 pb-2.5">
                         <div class="flex items-center gap-2">
-                            <span class="text-xl">💳</span>
+                            
                             <div>
                                 <h4 class="text-xs font-black uppercase tracking-wider text-amber-400">Rekening Resmi Pembayaran Biaya Pendaftaran:</h4>
                                 <p class="text-[11px] text-slate-300">Silakan transfer biaya formulir ke salah satu rekening yayasan berikut:</p>
@@ -1695,7 +1695,7 @@
                             @endif
                             <p class="text-[10px] text-slate-400">Format foto 3x4 atau setara.</p>
                             @error('pas_foto')
-                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -1711,7 +1711,7 @@
                             @endif
                             <p class="text-[10px] text-emerald-800 font-medium">Foto / Scan Asli Akta Kelahiran calon siswa (JPG/PNG/PDF maks 5MB).</p>
                             @error('akta_kelahiran')
-                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -1727,7 +1727,7 @@
                             @endif
                             <p class="text-[10px] text-emerald-800 font-medium">Scan / Foto Kartu Keluarga (KK) jelas (JPG/PNG/PDF maks 5MB).</p>
                             @error('kartu_keluarga')
-                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -1743,7 +1743,7 @@
                             @endif
                             <p class="text-[10px] text-emerald-800 font-medium">Foto / Scan KTP Ayah atau Ibu yang jelas (JPG/PNG/PDF maks 5MB).</p>
                             @error('ktp_ortu')
-                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                                <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                             @enderror
                         </div>
                     </div>
@@ -1762,7 +1762,7 @@
                         @endif
                         <p class="text-[11px] text-amber-800 font-medium">Unggah bukti struk ATM / mutasi / screenshot mobile banking untuk verifikasi cepat oleh panitia.</p>
                         @error('bukti_transfer')
-                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1"><span>⚠️</span> {{ $message }}</p>
+                            <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1 mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
@@ -1777,7 +1777,7 @@
                     </label>
                     <div id="pernyataan_error_msg" class="{{ $errors->has('pernyataan_keabsahan') ? '' : 'hidden' }}">
                         <p class="text-[11px] font-bold text-rose-600 flex items-center gap-1.5 mt-1">
-                            <span>⚠️</span>
+                            
                             <span>{{ $errors->first('pernyataan_keabsahan') ?: 'Anda wajib mencentang persetujuan pernyataan keabsahan sebelum mengirimkan formulir pendaftaran.' }}</span>
                         </p>
                     </div>
@@ -1790,7 +1790,7 @@
                     </button>
                     <button type="submit" id="submitBtn" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-emerald-700/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
                         @if(!empty($editRegistration))
-                            <span>💾 Simpan Perbaikan Data Formulir</span>
+                            <span>Simpan Perbaikan Data Formulir</span>
                         @else
                             <span>✓ Kirim Formulir Pendaftaran</span>
                         @endif
@@ -2003,10 +2003,10 @@
                     defaultNama = 'TKIT ROBBANI OGAN ILIR';
                     defaultJenjang = 'TK / RA';
                 } else if (unit === 'SMP' || unit === 'SMPIT') {
-                    defaultNama = 'SDIT ROBBANI OGAN ILIR';
+                    defaultNama = 'SD IT ROBBANI OGAN ILIR';
                     defaultJenjang = 'SD / MI';
                 } else if (unit === 'SMA' || unit === 'SMAIT') {
-                    defaultNama = 'SMPIT ROBBANI OGAN ILIR';
+                    defaultNama = 'SMP IT ROBBANI OGAN ILIR';
                     defaultJenjang = 'SMP / MTs';
                 } else if (unit === 'TK' || unit === 'TKIT') {
                     defaultNama = 'KB ROBBANI OGAN ILIR';
@@ -2190,7 +2190,7 @@
                         if (parent && !parent.querySelector('.spmb-field-error')) {
                             const err = document.createElement('span');
                             err.className = 'spmb-field-error text-[10px] font-bold text-rose-600 flex items-center gap-1 mt-1';
-                            err.innerHTML = '<span>⚠️</span><span>Kolom ini wajib diisi / diunggah</span>';
+                            err.innerHTML = '<span>Kolom ini wajib diisi / diunggah</span>';
                             parent.appendChild(err);
                         }
 
@@ -2229,7 +2229,7 @@
                                 err.className = 'spmb-field-error text-[10px] font-bold text-rose-600 flex items-center gap-1 mt-1';
                                 parent.appendChild(err);
                             }
-                            err.innerHTML = '<span>⚠️</span><span>NISN wajib diisi 10 digit angka untuk jenjang SD, SMP, dan SMA</span>';
+                            err.innerHTML = '<span>NISN wajib diisi 10 digit angka untuk jenjang SD, SMP, dan SMA</span>';
                         }
                         if (!firstInvalid) firstInvalid = nisnEl;
 
@@ -2255,7 +2255,7 @@
                     const alertDiv = document.createElement('div');
                     alertDiv.id = `step-alert-${step}`;
                     alertDiv.className = 'p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2.5 shadow-sm';
-                    alertDiv.innerHTML = '<span class="text-base shrink-0">⚠️</span><span class="font-bold">Mohon lengkapi kolom bertanda bintang (<span class="text-rose-600 font-black">*</span>) yang berwarna merah sebelum melanjutkan.</span>';
+                    alertDiv.innerHTML = '<span class="font-bold">Mohon lengkapi kolom bertanda bintang (<span class="text-rose-600 font-black">*</span>) yang berwarna merah sebelum melanjutkan.</span>';
                     const targetInsert = section.querySelector('div:first-child');
                     if (targetInsert && targetInsert.nextSibling) {
                         section.insertBefore(alertDiv, targetInsert.nextSibling);
@@ -2639,7 +2639,7 @@
                             const alertDiv = document.createElement('div');
                             alertDiv.id = 'step-alert-5';
                             alertDiv.className = 'p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2.5 shadow-sm';
-                            alertDiv.innerHTML = '<span class="text-base shrink-0">⚠️</span><span class="font-bold">Mohon centang pernyataan keabsahan data di bagian bawah sebelum mengirim formulir pendaftaran.</span>';
+                            alertDiv.innerHTML = '<span class="font-bold">Mohon centang pernyataan keabsahan data di bagian bawah sebelum mengirim formulir pendaftaran.</span>';
                             const section5 = document.getElementById('step-section-5');
                             const targetInsert = section5 ? section5.querySelector('div:first-child') : null;
                             if (section5 && targetInsert && targetInsert.nextSibling) {
@@ -2652,7 +2652,7 @@
                     const btn = document.getElementById('submitBtn');
                     if (btn) {
                         btn.disabled = true;
-                        btn.innerHTML = '<span>⏳ Memproses Pendaftaran...</span>';
+                        btn.innerHTML = '<span>Memproses Pendaftaran...</span>';
                     }
                 });
             }

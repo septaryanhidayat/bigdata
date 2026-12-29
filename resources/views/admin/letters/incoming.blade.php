@@ -15,7 +15,7 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                📥 Manajemen Surat Masuk & Registrasi Agenda
+                Manajemen Surat Masuk & Registrasi Agenda
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">
                 Pencatatan surat eksternal, upload scan dokumen PDF, indeks keamanan, & disposisi kilat ke pimpinan unit.
@@ -45,7 +45,7 @@
             </div>
 
             <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs">
-                🔍 Filter Data
+                Filter Data
             </button>
         </form>
     </div>
@@ -114,11 +114,11 @@
                         <td class="p-4 flex items-center gap-1.5">
                             @if($lt->file_url)
                                 <a href="{{ $lt->file_url }}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px] flex items-center gap-1 shadow-xs">
-                                    <span>📎</span> Scan
+                                    Scan
                                 </a>
                             @endif
                             <a href="{{ route('admin.letters.preview-pdf', $lt->id) }}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-[10px] flex items-center gap-1 shadow-xs">
-                                <span>🖨️</span> PDF
+                                PDF
                             </a>
                         </td>
                     </tr>
@@ -156,9 +156,9 @@
                 <div>
                     <label class="block text-slate-700 mb-1">Unit Tujuan:</label>
                     <select name="school_id" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                        <option value="">🏢 Yayasan Generasi Robbani (Semua Unit)</option>
+                        <option value="">Yayasan Generasi Robbani (Semua Unit)</option>
                         @foreach($schools as $sc)
-                        <option value="{{ $sc->id }}">🏫 {{ $sc->name }} ({{ $sc->code }})</option>
+                        <option value="{{ $sc->id }}">{{ $sc->name }} ({{ $sc->code }})</option>
                         @endforeach
                     </select>
                 </div>
@@ -227,7 +227,7 @@
 
             <!-- Optional Direct Disposition -->
             <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
-                <span class="block text-xs font-black text-amber-900 uppercase">⚡ Disposisi Langsung (Opsional)</span>
+                <span class="block text-xs font-black text-amber-900 uppercase">Disposisi Langsung (Opsional)</span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-slate-700 mb-1">Tujuan Disposisi Staf/Guru:</label>
@@ -287,12 +287,12 @@
             <div>
                 <label class="block text-slate-700 mb-1">Arahan / Instruksi Pimpinan:</label>
                 <select name="instruction" required class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                    <option value="Tindak Lanjuti Segera">⚡ Tindak Lanjuti Segera</option>
-                    <option value="Pelajari & Buat Rekomendasi">🔍 Pelajari & Buat Rekomendasi</option>
-                    <option value="Hadir / Wakili Acara Dinas">👥 Hadir / Wakili Acara Dinas</option>
-                    <option value="Koordinasikan dengan Dewan Guru">🗣️ Koordinasikan dengan Dewan Guru</option>
-                    <option value="Siapkan Dokumen & Berkas">📁 Siapkan Dokumen & Berkas</option>
-                    <option value="Arsipkan untuk Bahan Evaluasi">🗄️ Arsipkan untuk Bahan Evaluasi</option>
+                    <option value="Tindak Lanjuti Segera">Tindak Lanjuti Segera</option>
+                    <option value="Pelajari & Buat Rekomendasi">Pelajari & Buat Rekomendasi</option>
+                    <option value="Hadir / Wakili Acara Dinas">Hadir / Wakili Acara Dinas</option>
+                    <option value="Koordinasikan dengan Dewan Guru">Koordinasikan dengan Dewan Guru</option>
+                    <option value="Siapkan Dokumen & Berkas">Siapkan Dokumen & Berkas</option>
+                    <option value="Arsipkan untuk Bahan Evaluasi">Arsipkan untuk Bahan Evaluasi</option>
                 </select>
             </div>
 

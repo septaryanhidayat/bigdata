@@ -7,7 +7,7 @@
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
             <span class="px-3 py-1 rounded-full bg-theme-light text-theme-dark font-extrabold text-[10px] uppercase">Modul 2: Sub-Modul 2.2</span>
-            <h1 class="text-2xl font-black text-slate-900 mt-1">Jurnal Kegiatan Belajar Mengajar (KBM) Guru</h1>
+            <h1 class="text-2xl font-black text-slate-900 mt-1">Jurnal KBM</h1>
             <p class="text-xs text-slate-500 font-medium">Recording materi pembelajaran per sesi KBM, capaian topik bahasan, & catatan kelas.</p>
         </div>
     </div>

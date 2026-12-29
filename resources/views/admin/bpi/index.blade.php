@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Mutaba\'ah BPI & Character Building')
+@section('title', 'Mutaba\'ah BPI')
 
 @section('content')
 <div class="space-y-6">
@@ -13,7 +13,7 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                🕌 Mutaba'ah BPI & Pembinaan Karakter Islami
+                Mutaba'ah BPI & Pembinaan Karakter Islami
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">Monitoring ibadah harian, tilawah Al-Qur'an, hafalan surah, dzikir Al-Mathurat, & infaq siswa.</p>
         </div>

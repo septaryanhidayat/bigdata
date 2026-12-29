@@ -44,9 +44,9 @@
                         </td>
                         <td class="p-4">
                             @if($tx->transaction_type == 'DEPOSIT')
-                                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">🟢 SETOR TUNAI</span>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">SETOR TUNAI</span>
                             @else
-                                <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-black text-[10px]">🔴 TARIK TUNAI</span>
+                                <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-black text-[10px]">TARIK TUNAI</span>
                             @endif
                         </td>
                         <td class="p-4 font-black text-slate-900">Rp {{ number_format($tx->amount, 0, ',', '.') }}</td>
@@ -81,8 +81,8 @@
             <div>
                 <label class="block text-slate-700 mb-1">Jenis Transaksi</label>
                 <select name="transaction_type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
-                    <option value="DEPOSIT">🟢 SETOR TUNAI</option>
-                    <option value="WITHDRAWAL">🔴 TARIK TUNAI</option>
+                    <option value="DEPOSIT">SETOR TUNAI</option>
+                    <option value="WITHDRAWAL">TARIK TUNAI</option>
                 </select>
             </div>
 

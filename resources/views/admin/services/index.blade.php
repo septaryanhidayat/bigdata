@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Manajemen Permohonan Layanan Publik')
+@section('title', 'Layanan Publik')
 
 @section('content')
 <div class="space-y-6">
@@ -13,7 +13,7 @@
                 <span class="w-2 h-2 rounded-full bg-teal-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                🤝 Permohonan Layanan Mandiri Masyarakat
+                Permohonan Layanan Mandiri Masyarakat
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">Kelola pengajuan kunjungan studi banding, kemitraan sponsorship, dan penyewaan sarpras sekolah.</p>
         </div>
@@ -23,13 +23,13 @@
                 Semua ({{ $totalCount }})
             </a>
             <a href="{{ route('admin.public-services.index', ['type' => 'kunjungan']) }}" class="px-3.5 py-2 rounded-2xl text-xs font-black transition-all {{ $type === 'kunjungan' ? 'bg-teal-700 text-white shadow-md' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
-                🏫 Kunjungan
+                Kunjungan
             </a>
             <a href="{{ route('admin.public-services.index', ['type' => 'kerjasama']) }}" class="px-3.5 py-2 rounded-2xl text-xs font-black transition-all {{ $type === 'kerjasama' ? 'bg-blue-700 text-white shadow-md' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
-                💼 Kerjasama
+                Kerjasama
             </a>
             <a href="{{ route('admin.public-services.index', ['type' => 'sewa']) }}" class="px-3.5 py-2 rounded-2xl text-xs font-black transition-all {{ $type === 'sewa' ? 'bg-amber-700 text-white shadow-md' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
-                🏛️ Sewa Fasilitas
+                Sewa Fasilitas
             </a>
         </div>
     </div>
@@ -41,14 +41,14 @@
                 <p class="text-xs font-bold text-slate-500">Total Permohonan</p>
                 <h3 class="text-2xl font-black text-slate-900 mt-1">{{ $totalCount }}</h3>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl font-bold">📋</div>
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-clipboard-list"></i></div>
         </div>
         <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm flex items-center justify-between">
             <div>
                 <p class="text-xs font-bold text-slate-500">Menunggu Tindak Lanjut</p>
                 <h3 class="text-2xl font-black text-amber-600 mt-1">{{ $pendingCount }}</h3>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold">⏳</div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-hourglass-half"></i></div>
         </div>
         <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm flex items-center justify-between">
             <div>
@@ -84,11 +84,11 @@
                     <tr class="hover:bg-slate-50 transition-colors">
                         <td class="p-4">
                             @if($req->request_type === 'kunjungan')
-                                <span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 font-black text-[10px]">🏫 Kunjungan</span>
+                                <span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 font-black text-[10px]">Kunjungan</span>
                             @elseif($req->request_type === 'kerjasama')
-                                <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-black text-[10px]">💼 Kerjasama</span>
+                                <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-black text-[10px]">Kerjasama</span>
                             @else
-                                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-[10px]">🏛️ Sewa</span>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-[10px]">Sewa</span>
                             @endif
                             <div class="font-bold text-slate-900 mt-1.5">{{ $req->event_date ? $req->event_date->format('d/m/Y') : '-' }}</div>
                             <div class="text-[10px] text-slate-400 font-medium">{{ $req->created_at ? $req->created_at->diffForHumans() : '' }}</div>
@@ -97,14 +97,14 @@
                             <div class="font-black text-slate-900 text-sm">{{ $req->applicant_name }}</div>
                             <div class="text-xs font-bold text-slate-600 mt-0.5">{{ $req->institution_name ?: '-' }}</div>
                             @if($req->participants_count)
-                                <div class="text-[10px] text-teal-700 font-bold mt-1">👥 {{ $req->participants_count }} Peserta</div>
+                                <div class="text-[10px] text-teal-700 font-bold mt-1">{{ $req->participants_count }} Peserta</div>
                             @endif
                         </td>
                         <td class="p-4">
                             <div class="font-bold text-slate-900">{{ $req->phone_number }}</div>
                             <div class="text-slate-500 font-medium">{{ $req->email ?: '-' }}</div>
                             <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $req->phone_number) }}" target="_blank" class="inline-flex items-center gap-1 text-[10px] font-black text-emerald-600 hover:text-emerald-700 mt-1">
-                                <span>💬 Chat WhatsApp</span>
+                                <span>Chat WhatsApp</span>
                             </a>
                         </td>
                         <td class="p-4 max-w-xs">
@@ -121,7 +121,7 @@
                         <td class="p-4">
                             @if($req->document_path)
                                 <a href="{{ asset('storage/' . $req->document_path) }}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[10px] inline-flex items-center gap-1 border border-slate-200">
-                                    📄 Unduh File
+                                    Unduh File
                                 </a>
                             @else
                                 <span class="text-slate-400 italic text-[11px]">-</span>
@@ -135,7 +135,7 @@
                             @elseif($req->status === 'COMPLETED')
                                 <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 font-black text-[10px]">✓ Selesai</span>
                             @else
-                                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-[10px]">⏳ Pending</span>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-[10px]">Pending</span>
                             @endif
                         </td>
                         <td class="p-4 text-center">
@@ -156,7 +156,7 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-black text-[10px] transition-colors" title="Hapus Permohonan">
-                                        🗑️
+                                        
                                     </button>
                                 </form>
                             </div>

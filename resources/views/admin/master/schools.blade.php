@@ -22,7 +22,7 @@
             <select name="school_id" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs focus:ring-2 focus:ring-emerald-400">
                 @foreach($schools as $sc)
                 <option value="{{ $sc->id }}" {{ session('active_school_id') == $sc->id ? 'selected' : '' }}>
-                    🏛️ {{ $sc->name }} (NPSN: {{ $sc->npsn }})
+                    {{ $sc->name }} (NPSN: {{ $sc->npsn }})
                 </option>
                 @endforeach
             </select>
@@ -48,9 +48,9 @@
                 <div class="flex items-center gap-2">
                     <span class="text-xs text-slate-400 font-bold">ID: #{{ $sc->id }}</span>
                     @if($sc->is_active)
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-[10px]">🟢 Aktif</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-[10px]">Aktif</span>
                     @else
-                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-[10px]">🔒 Coming Soon</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-[10px]">Coming Soon</span>
                     @endif
                 </div>
             </div>
@@ -58,8 +58,8 @@
             <div>
                 <h3 class="text-lg font-black text-slate-900">{{ $sc->name }}</h3>
                 <p class="text-xs text-slate-500 font-medium mt-0.5">NPSN: {{ $sc->npsn ?? '-' }} • Kepsek: {{ $sc->principal_name ?? '-' }}</p>
-                <p class="text-xs text-slate-600 mt-2">📍 {{ $sc->address ?? 'Alamat belum diatur' }}</p>
-                <p class="text-xs text-slate-500">📞 {{ $sc->phone ?? '-' }} • ✉️ {{ $sc->email ?? '-' }}</p>
+                <p class="text-xs text-slate-600 mt-2">{{ $sc->address ?? 'Alamat belum diatur' }}</p>
+                <p class="text-xs text-slate-500">{{ $sc->phone ?? '-' }} • ✉ {{ $sc->email ?? '-' }}</p>
             </div>
 
             <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-center text-xs">
@@ -80,7 +80,7 @@
             <!-- Form Edit Profil Sekolah -->
             <details class="group pt-2 border-t border-slate-100">
                 <summary class="cursor-pointer font-extrabold text-xs text-emerald-700 hover:text-emerald-800 flex items-center justify-between">
-                    <span>✏️ Edit Profil & Logo Unit Sekolah</span>
+                    <span>✏ Edit Profil & Logo Unit Sekolah</span>
                     <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
                 </summary>
 
@@ -107,8 +107,8 @@
                     <div>
                         <label class="block text-slate-700 mb-1">Status Operasional Unit</label>
                         <select name="is_active" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-extrabold">
-                            <option value="1" {{ $sc->is_active ? 'selected' : '' }}>🟢 Aktif (Beroperasi & Buka SPMB)</option>
-                            <option value="0" {{ !$sc->is_active ? 'selected' : '' }}>🔒 Coming Soon / Tutup Akses (Sedang Persiapan)</option>
+                            <option value="1" {{ $sc->is_active ? 'selected' : '' }}>Aktif (Beroperasi & Buka SPMB)</option>
+                            <option value="0" {{ !$sc->is_active ? 'selected' : '' }}>Coming Soon / Tutup Akses (Sedang Persiapan)</option>
                         </select>
                     </div>
 

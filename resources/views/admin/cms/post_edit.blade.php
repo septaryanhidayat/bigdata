@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', ($isNew ? 'Tambah Berita / Artikel Baru' : 'Edit Berita / Artikel') . ' — CMS Robbani')
+@section('title', $isNew ? 'Tulis Konten' : 'Edit Konten')
 
 @section('content')
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -67,7 +67,7 @@
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
                 <a href="{{ route('admin.cms.content', ['tab' => 'news']) }}" class="text-xs font-bold text-slate-500 hover:text-emerald-700 transition-colors inline-flex items-center gap-1.5">
                     <i class="fa-solid fa-arrow-left text-[11px]"></i>
-                    <span>Kembali ke Daftar Berita &amp; Artikel</span>
+                    <span>Kembali</span>
                 </a>
                 <span class="text-slate-300">•</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[11px] uppercase tracking-wider">
@@ -175,7 +175,7 @@
                     </div>
 
                     <!-- Rich Textarea Target for SunEditor -->
-                    <textarea id="sunEditorTarget" class="w-full min-h-[460px]">{!! old('content', $post['content'] ?? '') !!}</textarea>
+                    <textarea id="sunEditorTarget" class="w-full min-h-[460px]">{{ old('content', $post['content'] ?? '') }}</textarea>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-500 pt-1">
                         <div>• Mendukung perataan paragraf (Rata Kiri, Tengah, Kanan, Penuh/Justify), indentasi, spasi baris, kutipan, tabel, &amp; garis pemisah.</div>
@@ -206,9 +206,9 @@
                             @php
                                 $currentCategory = old('category', $post['category'] ?? '');
                                 $categories = [
-                                    'Berita SDIT', 'Artikel SDIT', 'Prestasi SDIT',
-                                    'Berita SMPIT', 'Artikel SMPIT', 'Prestasi SMPIT',
-                                    'Berita SMAIT', 'Artikel SMAIT', 'Prestasi SMAIT',
+                                    'Berita SD IT', 'Artikel SD IT', 'Prestasi SD IT',
+                                    'Berita SMP IT', 'Artikel SMP IT', 'Prestasi SMP IT',
+                                    'Berita SMA IT Plus', 'Artikel SMA IT Plus', 'Prestasi SMA IT Plus',
                                     'Berita TKIT', 'Artikel TKIT', 'Pentas Seni TKIT',
                                     'Berita Yayasan', 'Artikel Edukasi', 'Kajian & Opini', 'Pengumuman Resmi'
                                 ];
@@ -226,9 +226,9 @@
                         <select name="unit" class="w-full text-xs font-bold px-3 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-emerald-600 bg-white">
                             @php $currentUnit = old('unit', $post['unit'] ?? 'yayasan'); @endphp
                             <option value="yayasan" {{ $currentUnit === 'yayasan' ? 'selected' : '' }}>Yayasan (Umum)</option>
-                            <option value="sdit" {{ $currentUnit === 'sdit' ? 'selected' : '' }}>SDIT Robbani</option>
-                            <option value="smpit" {{ $currentUnit === 'smpit' ? 'selected' : '' }}>SMPIT Robbani</option>
-                            <option value="smait" {{ $currentUnit === 'smait' ? 'selected' : '' }}>SMAIT Robbani</option>
+                            <option value="sdit" {{ $currentUnit === 'sdit' ? 'selected' : '' }}>SD IT Robbani</option>
+                            <option value="smpit" {{ $currentUnit === 'smpit' ? 'selected' : '' }}>SMP IT Robbani</option>
+                            <option value="smait" {{ $currentUnit === 'smait' ? 'selected' : '' }}>SMA IT Plus Robbani</option>
                             <option value="tkit" {{ $currentUnit === 'tkit' ? 'selected' : '' }}>KB/TKIT Robbani</option>
                         </select>
                     </div>

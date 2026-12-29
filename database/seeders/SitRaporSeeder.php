@@ -168,7 +168,7 @@ class SitRaporSeeder extends Seeder
                         ['name' => 'Pramuka SIT (Penggalang / Siaga)', 'score' => 'A', 'notes' => 'Aktif, disiplin, berjiwa ksatria dan bertanggung jawab.'],
                         ['name' => 'Panahan Sunnah (Archery Club)', 'score' => 'A', 'notes' => 'Fokus tinggi dan menguasai teknik memanah dasar dengan baik.'],
                     ],
-                    'notes' => 'Pertahankan prestasi dan akhlak mulia yang telah dicapai. Tetap istiqomah dalam ibadah yaumiyah dan terus asah potensi diri untuk menjadi generasi Rabbani yang unggul.',
+                    'notes' => 'Pertahankan prestasi dan akhlak mulia yang telah dicapai. Tetap istiqomah dalam ibadah yaumiyah dan terus asah potensi diri untuk menjadi generasi Robbani yang unggul.',
                 ]
             );
         }

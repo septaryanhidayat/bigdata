@@ -268,7 +268,7 @@
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-moon text-amber-300" x-show="!darkMode"></i>
                     <i class="fa-solid fa-sun text-amber-400" x-show="darkMode" x-cloak></i>
-                    <span x-text="darkMode ? '☀️ Mode Terang' : '🌙 Mode Gelap'"></span>
+                    <span x-text="darkMode ? '☀ Mode Terang' : 'Mode Gelap'"></span>
                 </div>
                 <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30" x-text="darkMode ? 'DARK' : 'LIGHT'"></span>
             </button>

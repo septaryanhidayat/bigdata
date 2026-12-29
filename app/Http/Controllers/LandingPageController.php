@@ -40,7 +40,7 @@ class LandingPageController extends Controller
             
             'pkg2_title' => SiteSetting::get('pkg2_title', 'Paket Server + Reseller'),
             'pkg2_price' => SiteSetting::get('pkg2_price', 'Rp 3.000.000'),
-            'pkg2_badge' => SiteSetting::get('pkg2_badge', '🔥 BEST SELLER & RESELLER READY'),
+            'pkg2_badge' => SiteSetting::get('pkg2_badge', 'BEST SELLER & RESELLER READY'),
             'pkg2_desc' => SiteSetting::get('pkg2_desc', 'Solusi lengkap siap pakai untuk sekolah + lisensi hak jual kembali!'),
             'pkg2_features' => SiteSetting::get('pkg2_features', "Semua Fitur Paket Source Code 1,5 Juta\nFREE Setup & Deploy Server VPS/Cloud Sampai Live\nPaket Hak Jual Kembali / Reseller Affiliate (Profit 100%)\nCustom Branding Logo & Nama Sekolah Anda\nSupport Priority WhatsApp Direct 24/7\nFree Update Patch & Bug Fix 1 Tahun"),
             'pkg2_link' => SiteSetting::get('pkg2_link', "https://wa.me/{$cleanWa}?text=" . urlencode('Halo SmartEdu, saya tertarik konsultasi Paket Complete Server + Reseller 3 Juta')),

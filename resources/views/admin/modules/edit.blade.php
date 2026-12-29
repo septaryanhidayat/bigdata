@@ -32,10 +32,10 @@
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Filter:</label>
                 <select name="category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900">
-                    <option value="akademik" {{ $module->category === 'akademik' ? 'selected' : '' }}>🎓 Akademik & Kurikulum</option>
-                    <option value="keuangan" {{ $module->category === 'keuangan' ? 'selected' : '' }}>💰 Keuangan & POS</option>
-                    <option value="bpi" {{ $module->category === 'bpi' ? 'selected' : '' }}>🕌 BPI & Character</option>
-                    <option value="operasional" {{ $module->category === 'operasional' ? 'selected' : '' }}>⚙️ HRIS & Operasional</option>
+                    <option value="akademik" {{ $module->category === 'akademik' ? 'selected' : '' }}>Akademik & Kurikulum</option>
+                    <option value="keuangan" {{ $module->category === 'keuangan' ? 'selected' : '' }}>Keuangan & POS</option>
+                    <option value="bpi" {{ $module->category === 'bpi' ? 'selected' : '' }}>BPI & Character</option>
+                    <option value="operasional" {{ $module->category === 'operasional' ? 'selected' : '' }}>⚙ HRIS & Operasional</option>
                 </select>
             </div>
             <div>

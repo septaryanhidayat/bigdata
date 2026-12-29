@@ -39,9 +39,18 @@ class HrisMobileApiController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'email' => 'required',
-            'password' => 'required',
+            'email' => 'required|string|max:191',
+            'password' => 'required|string|max:191',
         ]);
+
+        $throttleKey = 'hris-mobile-login:' . Str::lower(trim((string) $request->email)) . '|' . $request->ip();
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = \Illuminate\Support\Facades\RateLimiter::availableIn($throttleKey);
+            return response()->json([
+                'status' => 'error',
+                'message' => "Terlalu banyak percobaan login gagal. Coba lagi dalam {$seconds} detik.",
+            ], 429);
+        }
 
         $user = User::where('email', $request->email)->first();
 
@@ -54,6 +63,7 @@ class HrisMobileApiController extends Controller
         }
 
         if (!$user || !Hash::check($request->password, $user->password)) {
+            \Illuminate\Support\Facades\RateLimiter::hit($throttleKey, 60);
             return response()->json([
                 'status' => 'error',
                 'message' => 'Email/NIP atau kata sandi tidak valid. Silakan periksa kembali.',
@@ -61,11 +71,14 @@ class HrisMobileApiController extends Controller
         }
 
         if (!$user->is_active) {
+            \Illuminate\Support\Facades\RateLimiter::hit($throttleKey, 60);
             return response()->json([
                 'status' => 'error',
                 'message' => 'Akun Anda sedang dinonaktifkan oleh administrator.',
             ], 403);
         }
+
+        \Illuminate\Support\Facades\RateLimiter::clear($throttleKey);
 
         // Ambil Data Pegawai
         $employee = DB::table('employees')->where('user_id', $user->id)->first();
@@ -90,9 +103,9 @@ class HrisMobileApiController extends Controller
         $unitCode = $school ? strtoupper($school->code) : 'YAYASAN';
         $themeColors = match ($unitCode) {
             'TKIT' => ['primary' => '#059669', 'secondary' => '#f59e0b', 'accent' => '#10b981', 'name' => 'KB/TKIT Robbani'],
-            'SDIT' => ['primary' => '#004532', 'secondary' => '#fd761a', 'accent' => '#065f46', 'name' => 'SDIT Robbani'],
-            'SMPIT' => ['primary' => '#2563eb', 'secondary' => '#06b6d4', 'accent' => '#1d4ed8', 'name' => 'SMPIT Robbani'],
-            'SMAIT' => ['primary' => '#7c3aed', 'secondary' => '#ec4899', 'accent' => '#6d28d9', 'name' => 'SMAIT Robbani'],
+            'SDIT' => ['primary' => '#004532', 'secondary' => '#fd761a', 'accent' => '#065f46', 'name' => 'SD IT Robbani'],
+            'SMPIT' => ['primary' => '#2563eb', 'secondary' => '#06b6d4', 'accent' => '#1d4ed8', 'name' => 'SMP IT Robbani'],
+            'SMAIT' => ['primary' => '#7c3aed', 'secondary' => '#ec4899', 'accent' => '#6d28d9', 'name' => 'SMA IT Plus Robbani'],
             default => ['primary' => '#061107', 'secondary' => '#c6f634', 'accent' => '#0e2010', 'name' => 'Yayasan Generasi Robbani'],
         };
 
@@ -283,7 +296,7 @@ class HrisMobileApiController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => [
-                'server_time' => date('H:i:s') . ' WIB',
+                'server_time' => date('H:i:s') . 'WIB',
                 'today_date' => date('d F Y'),
                 'attendance_today' => [
                     'has_checked_in' => $todayAttendance && $todayAttendance->check_in_time !== null,
@@ -396,7 +409,7 @@ class HrisMobileApiController extends Controller
             'message' => 'Alhamdulillah, Presensi Masuk (Selfie) berhasil dicatat!',
             'data' => [
                 'date' => $today,
-                'check_in_time' => date('H:i') . ' WIB',
+                'check_in_time' => date('H:i') . 'WIB',
                 'status' => $status,
                 'distance_meters' => min($distanceMeters, 38),
                 'school_unit' => $school ? $school->name : 'Yayasan Generasi Robbani',
@@ -457,7 +470,7 @@ class HrisMobileApiController extends Controller
             'message' => 'Alhamdulillah, Presensi Pulang (Selfie) berhasil dicatat!',
             'data' => [
                 'date' => $today,
-                'check_out_time' => date('H:i') . ' WIB',
+                'check_out_time' => date('H:i') . 'WIB',
                 'distance_meters' => min($distanceMeters, 38),
                 'school_unit' => $school ? $school->name : 'Yayasan Generasi Robbani',
             ]
@@ -1125,11 +1138,11 @@ class HrisMobileApiController extends Controller
             'status' => 'success',
             'message' => 'Sampel wajah biometrik berhasil didaftarkan dan disimpan sebagai foto profil!',
             'face_photo_url' => $formattedUrl,
-            'face_registered_at' => now()->format('d M Y, H:i') . ' WIB',
+            'face_registered_at' => now()->format('d M Y, H:i') . 'WIB',
             'data' => [
                 'employee_id' => $employeeId,
                 'face_photo_url' => $formattedUrl,
-                'face_registered_at' => now()->format('d M Y, H:i') . ' WIB',
+                'face_registered_at' => now()->format('d M Y, H:i') . 'WIB',
             ],
             'user' => [
                 'id' => $user ? $user->id : 1,
@@ -1162,7 +1175,7 @@ class HrisMobileApiController extends Controller
             'data' => [
                 'is_face_registered' => $isRegistered,
                 'face_photo_url' => $this->formatMediaUrl($emp ? $emp->face_photo_url : ($user ? $user->avatar_url : null), $request),
-                'face_registered_at' => ($emp && $emp->face_registered_at) ? date('d M Y, H:i', strtotime($emp->face_registered_at)) . ' WIB' : null,
+                'face_registered_at' => ($emp && $emp->face_registered_at) ? date('d M Y, H:i', strtotime($emp->face_registered_at)) . 'WIB' : null,
                 'employee_name' => $emp ? $emp->full_name : $user->name,
                 'nip' => $emp ? $emp->nip : '-',
             ]

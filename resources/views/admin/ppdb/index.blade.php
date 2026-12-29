@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Manajemen SPMB Online')
+@section('title', 'Pendaftar SPMB')
 
 @section('content')
 <div class="space-y-6" x-data="ppdbAdminManager()">
@@ -15,7 +15,7 @@
                 <span class="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                📋 Pengelolaan Pendaftaran SPMB Online
+                Pengelolaan Pendaftaran SPMB Online
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">
                 Kelola pendaftar online & offline (walk-in), verifikasi berkas (Akta, KK, KTP), bukti bayar, kelulusan, serta sinkronisasi otomatis ke Master Data Siswa & SPP SmartEdu.
@@ -27,13 +27,13 @@
                 <span>➕</span> Pendaftar Baru (Offline)
             </button>
             <a href="{{ route('admin.ppdb-admin.export', request()->query()) }}" class="px-4 py-2.5 rounded-2xl bg-blue-600 text-white font-black text-xs shadow-md hover:bg-blue-700 flex items-center gap-1.5 transition-all">
-                <span>📥</span> Export CSV / Excel
+                Export CSV / Excel
             </a>
             <a href="{{ route('admin.settings.spmb') }}" class="px-4 py-2.5 rounded-2xl bg-amber-400 text-slate-950 font-black text-xs shadow-md hover:bg-amber-300 flex items-center gap-1.5 transition-all">
-                <span>⚙️</span> CMS SPMB
+                <span>⚙</span> CMS SPMB
             </a>
             <a href="{{ route('school.spmb') }}" target="_blank" class="px-4 py-2.5 rounded-2xl bg-slate-900 text-amber-300 font-black text-xs shadow-md hover:bg-slate-800 flex items-center gap-1.5 transition-all">
-                <span>🌐</span> Landing Page ↗
+                Landing Page ↗
             </a>
         </div>
     </div>
@@ -119,10 +119,10 @@
                 <label class="block font-bold text-slate-700 mb-1">Status Kelulusan:</label>
                 <select name="status" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="all">Semua Status</option>
-                    <option value="PENDING" {{ request('status') === 'PENDING' ? 'selected' : '' }}>⏳ Verifikasi Berkas (Pending)</option>
-                    <option value="DOCUMENT_VERIFIED" {{ request('status') === 'DOCUMENT_VERIFIED' ? 'selected' : '' }}>📄 Berkas Lengkap</option>
+                    <option value="PENDING" {{ request('status') === 'PENDING' ? 'selected' : '' }}>Verifikasi Berkas (Pending)</option>
+                    <option value="DOCUMENT_VERIFIED" {{ request('status') === 'DOCUMENT_VERIFIED' ? 'selected' : '' }}>Berkas Lengkap</option>
                     <option value="PASSED" {{ request('status') === 'PASSED' ? 'selected' : '' }}>✓ DITERIMA / LULUS</option>
-                    <option value="REJECTED" {{ request('status') === 'REJECTED' ? 'selected' : '' }}>❌ DITOLAK</option>
+                    <option value="REJECTED" {{ request('status') === 'REJECTED' ? 'selected' : '' }}>DITOLAK</option>
                 </select>
             </div>
 
@@ -131,16 +131,16 @@
                 <select name="fee_paid" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="all">Semua Pembayaran</option>
                     <option value="1" {{ request('fee_paid') === '1' ? 'selected' : '' }}>✓ LUNAS</option>
-                    <option value="0" {{ request('fee_paid') === '0' ? 'selected' : '' }}>⏳ BELUM LUNAS</option>
+                    <option value="0" {{ request('fee_paid') === '0' ? 'selected' : '' }}>BELUM LUNAS</option>
                 </select>
             </div>
 
             <div class="flex items-end gap-2">
                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow-md transition-colors w-full">
-                    🔍 Filter
+                    Filter
                 </button>
                 <a href="{{ route('admin.ppdb-admin.index') }}" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors" title="Reset Filter">
-                    🔄
+                    
                 </a>
             </div>
         </form>
@@ -151,7 +151,7 @@
         <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
             <div>
                 <h3 class="font-black text-base text-slate-900">Daftar Calon Murid Baru (SPMB 2026/2027)</h3>
-                <p class="text-xs text-slate-500 font-medium">Klik tombol 👁️ Detail untuk mengecek dokumen Akta, KK, KTP, dan bukti pembayaran.</p>
+                <p class="text-xs text-slate-500 font-medium">Klik tombol Detail untuk mengecek dokumen Akta, KK, KTP, dan bukti pembayaran.</p>
             </div>
             <span class="text-xs font-black px-3 py-1 rounded-full bg-slate-100 text-slate-700">
                 Menampilkan {{ count($registrations) }} Calon Siswa
@@ -196,7 +196,7 @@
                         <td class="p-4 space-y-0.5">
                             <span class="font-bold text-slate-900 block">{{ $reg->parent_name }}</span>
                             <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $reg->phone_number) }}" target="_blank" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1">
-                                <span>💬</span> {{ $reg->phone_number }}
+                                {{ $reg->phone_number }}
                             </a>
                         </td>
                         <td class="p-4">
@@ -230,7 +230,7 @@
                                 </span>
                             @else
                                 <span class="text-[9px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full inline-block mt-0.5 border border-amber-300">
-                                    ⏳ BELUM LUNAS
+                                    BELUM LUNAS
                                 </span>
                             @endif
                         </td>
@@ -240,41 +240,41 @@
                                     ✓ DITERIMA / LULUS
                                 </span>
                                 <div class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">
-                                    <span>🎓</span>
+                                    
                                     <a href="{{ route('admin.master.students') }}" class="underline hover:text-emerald-900">
                                         Data Siswa SmartEdu
                                     </a>
                                 </div>
                             @elseif($reg->status == 'PENDING')
                                 <span class="px-2.5 py-1 rounded-full bg-amber-500 text-white font-black text-[10px] inline-block shadow-xs">
-                                    ⏳ VERIFIKASI BERKAS
+                                    VERIFIKASI BERKAS
                                 </span>
                             @elseif($reg->status == 'DOCUMENT_VERIFIED')
                                 <span class="px-2.5 py-1 rounded-full bg-blue-600 text-white font-black text-[10px] inline-block shadow-xs">
-                                    📄 BERKAS VALID
+                                    BERKAS VALID
                                 </span>
                             @else
                                 <span class="px-2.5 py-1 rounded-full bg-rose-600 text-white font-black text-[10px] inline-block shadow-xs">
-                                    ❌ DITOLAK
+                                    DITOLAK
                                 </span>
                             @endif
                         </td>
                         <td class="p-4">
                             <div class="flex items-center justify-center gap-1.5">
                                 <button type="button" @click="viewDetail({{ $reg->id }})" title="Lihat Berkas & Detail Lengkap" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors">
-                                    👁️
+                                    
                                 </button>
                                 <button type="button" @click="openEditModal({{ $reg->id }})" title="Edit Data Calon Siswa" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition-colors">
-                                    ✏️
+                                    ✏
                                 </button>
                                 <a href="{{ route('admin.ppdb-admin.download-pdf', $reg->id) }}" target="_blank" title="Cetak Formulir Bukti PDF" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs transition-colors">
-                                    🖨️
+                                    
                                 </a>
                                 <form action="{{ route('admin.ppdb-admin.destroy', $reg->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pendaftaran calon siswa {{ addslashes($reg->full_name) }}? Tindakan ini tidak dapat dibatalkan.');" class="inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" title="Hapus Data Calon Siswa" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-colors">
-                                        🗑️
+                                        
                                     </button>
                                 </form>
                             </div>
@@ -283,7 +283,7 @@
                     @empty
                     <tr>
                         <td colspan="8" class="p-12 text-center text-slate-400 italic">
-                            <span class="text-3xl block mb-2">📋</span>
+                            <span class="text-3xl block mb-2"></span>
                             Belum ada calon peserta didik baru terdaftar sesuai kriteria filter.
                         </td>
                     </tr>
@@ -360,8 +360,8 @@
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Status Kelulusan Awal:</label>
                         <select name="status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                            <option value="PENDING">⏳ Verifikasi Berkas (Pending)</option>
-                            <option value="DOCUMENT_VERIFIED">📄 Berkas Lengkap</option>
+                            <option value="PENDING">Verifikasi Berkas (Pending)</option>
+                            <option value="DOCUMENT_VERIFIED">Berkas Lengkap</option>
                             <option value="PASSED">✓ DITERIMA / LULUS (Auto-Provision SmartEdu)</option>
                         </select>
                     </div>
@@ -380,7 +380,7 @@
                 </div>
 
                 <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-[11px] leading-relaxed">
-                    <strong>💡 Integrasi Pintar SmartEdu:</strong> Jika status disetel <strong>DITERIMA / LULUS (PASSED)</strong>, calon siswa otomatis terdaftar ke Master Data Siswa SmartEdu, dialokasikan kelas, dihubungkan dengan data wali, serta dibuatkan tagihan SPP awal.
+                    <strong>Integrasi Pintar SmartEdu:</strong> Jika status disetel <strong>DITERIMA / LULUS (PASSED)</strong>, calon siswa otomatis terdaftar ke Master Data Siswa SmartEdu, dialokasikan kelas, dihubungkan dengan data wali, serta dibuatkan tagihan SPP awal.
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
@@ -420,7 +420,7 @@
                         </p>
                     </div>
                     <a :href="detailData.pdf_url" target="_blank" class="px-4 py-2 rounded-xl bg-slate-900 text-amber-300 font-black text-xs shadow-md hover:bg-slate-800 flex items-center gap-1.5 shrink-0">
-                        <span>🖨️</span> Cetak PDF F-SPMB
+                        Cetak PDF F-SPMB
                     </a>
                 </div>
 
@@ -432,16 +432,16 @@
                             ✓ Luluskan
                         </button>
                         <button type="button" @click="quickUpdateStatus(detailData.id, 'DOCUMENT_VERIFIED')" class="px-3 py-1.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white font-black text-[11px] flex items-center gap-1 shadow-xs transition-colors">
-                            📄 Berkas Valid
+                            Berkas Valid
                         </button>
                         <button type="button" @click="quickUpdateStatus(detailData.id, 'PENDING')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-[11px] flex items-center gap-1 shadow-xs transition-colors">
-                            ⏳ Pending
+                            Pending
                         </button>
                         <button type="button" @click="quickUpdateStatus(detailData.id, 'REJECTED')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-[11px] flex items-center gap-1 shadow-xs transition-colors">
-                            ❌ Tolak
+                            Tolak
                         </button>
                         <button type="button" x-show="!detailData.fee_paid" @click="quickToggleFee(detailData.id, 1)" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-black text-[11px] flex items-center gap-1 shadow-xs transition-colors">
-                            💳 Set LUNAS
+                            Set LUNAS
                         </button>
                         <button type="button" x-show="detailData.fee_paid" @click="quickToggleFee(detailData.id, 0)" class="px-3 py-1.5 rounded-xl bg-slate-600 hover:bg-slate-700 text-white font-bold text-[11px] flex items-center gap-1 shadow-xs transition-colors">
                             Set Belum Lunas
@@ -452,7 +452,7 @@
                 <!-- 1. IDENTITAS PESERTA DIDIK -->
                 <div class="space-y-3">
                     <h4 class="font-black text-xs text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-1.5">
-                        👤 Identitas Calon Siswa
+                        Identitas Calon Siswa
                     </h4>
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                         <div>
@@ -502,7 +502,7 @@
                 <!-- 2. DATA ORANG TUA / WALI -->
                 <div class="space-y-3">
                     <h4 class="font-black text-xs text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-1.5">
-                        👨‍👩‍👧 Data Orang Tua / Wali
+                        Data Orang Tua / Wali
                     </h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
@@ -526,7 +526,7 @@
                 <!-- 3. BERKAS DOKUMEN YANG DIUPLOAD -->
                 <div class="space-y-3">
                     <h4 class="font-black text-xs text-slate-900 uppercase tracking-wider border-b border-slate-100 pb-1.5">
-                        📁 Berkas Dokumen Calon Siswa (Foto, KK, KTP, Akta, Bukti Bayar)
+                        Berkas Dokumen Calon Siswa (Foto, KK, KTP, Akta, Bukti Bayar)
                     </h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         <!-- Akta Kelahiran -->
@@ -538,7 +538,7 @@
                             </div>
                             <template x-if="detailData.document_urls?.akta_kelahiran || detailData.uploaded_docs?.akta_kelahiran">
                                 <a :href="detailData.document_urls?.akta_kelahiran || detailData.uploaded_docs?.akta_kelahiran" target="_blank" class="block w-full py-2 text-center rounded-xl bg-emerald-700 text-white font-bold hover:bg-emerald-800 shadow-xs">
-                                    🔍 Buka Akta Kelahiran ↗
+                                    Buka Akta Kelahiran ↗
                                 </a>
                             </template>
                         </div>
@@ -552,7 +552,7 @@
                             </div>
                             <template x-if="detailData.document_urls?.kartu_keluarga || detailData.uploaded_docs?.kartu_keluarga">
                                 <a :href="detailData.document_urls?.kartu_keluarga || detailData.uploaded_docs?.kartu_keluarga" target="_blank" class="block w-full py-2 text-center rounded-xl bg-emerald-700 text-white font-bold hover:bg-emerald-800 shadow-xs">
-                                    🔍 Buka Kartu Keluarga ↗
+                                    Buka Kartu Keluarga ↗
                                 </a>
                             </template>
                         </div>
@@ -566,7 +566,7 @@
                             </div>
                             <template x-if="detailData.document_urls?.ktp_ortu || detailData.uploaded_docs?.ktp_ortu">
                                 <a :href="detailData.document_urls?.ktp_ortu || detailData.uploaded_docs?.ktp_ortu" target="_blank" class="block w-full py-2 text-center rounded-xl bg-emerald-700 text-white font-bold hover:bg-emerald-800 shadow-xs">
-                                    🔍 Buka KTP Ortu ↗
+                                    Buka KTP Ortu ↗
                                 </a>
                             </template>
                         </div>
@@ -580,7 +580,7 @@
                             </div>
                             <template x-if="detailData.document_urls?.pas_foto || detailData.uploaded_docs?.pas_foto">
                                 <a :href="detailData.document_urls?.pas_foto || detailData.uploaded_docs?.pas_foto" target="_blank" class="block w-full py-2 text-center rounded-xl bg-emerald-700 text-white font-bold hover:bg-emerald-800 shadow-xs">
-                                    🔍 Buka Pas Foto ↗
+                                    Buka Pas Foto ↗
                                 </a>
                             </template>
                         </div>
@@ -594,7 +594,7 @@
                             </div>
                             <template x-if="detailData.document_urls?.bukti_transfer || detailData.uploaded_docs?.bukti_transfer">
                                 <a :href="detailData.document_urls?.bukti_transfer || detailData.uploaded_docs?.bukti_transfer" target="_blank" class="block w-full py-2 text-center rounded-xl bg-cyan-700 text-white font-bold hover:bg-cyan-800 shadow-xs">
-                                    💳 Buka Bukti Pembayaran Transfer ↗
+                                    Buka Bukti Pembayaran Transfer ↗
                                 </a>
                             </template>
                         </div>
@@ -615,7 +615,7 @@
         <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-slate-200 transform transition-all" @click.away="showEditModal = false">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
-                    <h3 class="font-black text-lg text-slate-900">✏️ Edit Data & Status Calon Siswa</h3>
+                    <h3 class="font-black text-lg text-slate-900">✏ Edit Data & Status Calon Siswa</h3>
                     <p class="text-xs text-slate-500 font-medium" x-text="editForm.registration_number"></p>
                 </div>
                 <button type="button" @click="showEditModal = false" class="text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
@@ -688,10 +688,10 @@
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Status Kelulusan Siswa:</label>
                         <select name="status" x-model="editForm.status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-black focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                            <option value="PENDING">⏳ Verifikasi Berkas (Pending)</option>
-                            <option value="DOCUMENT_VERIFIED">📄 Berkas Lengkap & Valid</option>
+                            <option value="PENDING">Verifikasi Berkas (Pending)</option>
+                            <option value="DOCUMENT_VERIFIED">Berkas Lengkap & Valid</option>
                             <option value="PASSED">✓ DITERIMA / LULUS (Sinkron ke Master Data Siswa)</option>
-                            <option value="REJECTED">❌ DITOLAK / BATAL</option>
+                            <option value="REJECTED">DITOLAK / BATAL</option>
                         </select>
                     </div>
 

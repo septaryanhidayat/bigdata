@@ -131,7 +131,7 @@
             <h3 class="text-base sm:text-lg font-bold text-gray-900">Dokumentasi Galeri Belum Tersedia</h3>
             <p class="text-xs sm:text-sm text-gray-500 max-w-lg mx-auto leading-relaxed">
                 @if($codeLower === 'smait')
-                    Galeri foto kegiatan dan peresmian SMA IT Robbani akan dipublikasikan seiring dimulainya operasional kampus.
+                    Galeri foto kegiatan dan peresmian SMA IT Plus Robbani akan dipublikasikan seiring dimulainya operasional kampus.
                 @else
                     Dokumentasi kegiatan {{ $info['name'] }} sedang dalam tahap kurasi foto terbaru.
                 @endif

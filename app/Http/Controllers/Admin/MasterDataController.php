@@ -140,7 +140,7 @@ class MasterDataController extends Controller
 
         $school->update($validated);
 
-        $statusLabel = $school->is_active ? '🟢 Aktif' : '🔒 Coming Soon (Nonaktif)';
+        $statusLabel = $school->is_active ? 'Aktif' : 'Coming Soon (Nonaktif)';
         return redirect()->back()->with('success', "Data Unit Sekolah {$school->name} Berhasil Diperbarui! (Status: {$statusLabel})");
     }
 

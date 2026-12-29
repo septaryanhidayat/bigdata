@@ -353,7 +353,47 @@ class CbtPpdbController extends Controller
 
     public function serveUpload($filename)
     {
-        $filename = basename($filename);
+        $filename = basename((string) $filename);
+        if ($filename === '' || $filename === '.' || $filename === '..') {
+            abort(404);
+        }
+
+        // Enforce authorization: only authenticated SPMB/Admin staff OR the applicant's authorized session may read uploaded PII documents
+        $isAuthorized = false;
+        if (auth()->check()) {
+            $user = auth()->user();
+            $allowedRoles = ['SUPER_ADMIN', 'YAYASAN_CHAIRMAN', 'HEADMASTER', 'ADMIN_WEB_UNIT', 'STAFF_TU', 'HUMAS', 'PANITIA_PPDB'];
+            if (in_array($user->role, $allowedRoles, true)) {
+                $userSchoolId = $user->getEffectiveSchoolId();
+                if (!$userSchoolId || $user->isSuperAdmin() || $user->isYayasan()) {
+                    $isAuthorized = true;
+                } else {
+                    $matchingReg = PpdbRegistration::where('school_id', $userSchoolId)
+                        ->where('details_json', 'like', '%' . addcslashes($filename, '%_\\') . '%')
+                        ->exists();
+                    $isAuthorized = $matchingReg;
+                }
+            }
+        } else {
+            $authorizedIds = array_map('intval', (array) session('authorized_spmb_ids', []));
+            if (!empty($authorizedIds)) {
+                $regs = PpdbRegistration::whereIn('id', $authorizedIds)->get(['id', 'details_json']);
+                foreach ($regs as $reg) {
+                    $details = is_array($reg->details_json) ? $reg->details_json : (json_decode($reg->details_json, true) ?? []);
+                    foreach (($details['uploaded_docs'] ?? []) as $docPath) {
+                        if ($docPath && strcasecmp(basename((string) $docPath), $filename) === 0) {
+                            $isAuthorized = true;
+                            break 2;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!$isAuthorized) {
+            abort(403, 'Akses ditolak: Dokumen pendaftaran SPMB bersifat rahasia.');
+        }
+
         $dir = public_path('uploads/spmb');
         $resolvedPath = null;
 
@@ -404,7 +444,8 @@ class CbtPpdbController extends Controller
         return response()->file($resolvedPath, [
             'Content-Type' => $mimeType,
             'Content-Disposition' => 'inline; filename="' . basename($resolvedPath) . '"',
-            'Cache-Control' => 'public, max-age=86400',
+            'Cache-Control' => 'private, no-store, max-age=0',
+            'X-Robots-Tag' => 'noindex, nofollow',
         ]);
     }
 

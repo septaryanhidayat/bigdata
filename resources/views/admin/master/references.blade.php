@@ -14,7 +14,7 @@
         
         <!-- Tab Pelajaran -->
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 class="font-black text-base text-slate-900">📚 Referensi Mata Pelajaran (Mapel)</h3>
+            <h3 class="font-black text-base text-slate-900">Referensi Mata Pelajaran (Mapel)</h3>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
@@ -67,7 +67,7 @@
 
         <!-- Tab Ruangan -->
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 class="font-black text-base text-slate-900">🏫 Referensi Ruangan & Gedung Sekolah</h3>
+            <h3 class="font-black text-base text-slate-900">Referensi Ruangan & Gedung Sekolah</h3>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">

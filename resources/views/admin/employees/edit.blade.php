@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Edit Profil & Berkas Pegawai: ' . $employee->full_name)
+@section('title', 'Edit Pegawai')
 
 @section('content')
 <div class="max-w-6xl mx-auto space-y-6">
@@ -12,14 +12,14 @@
             </a>
             <div>
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-black uppercase tracking-wider border border-emerald-200 mb-1">
-                    <span>✏️</span> Formulir Pembaruan Data Pegawai
+                    <span>✏</span> Formulir Pembaruan Data Pegawai
                 </div>
-                <h1 class="text-2xl font-black text-slate-900 tracking-tight">Edit Biodata &amp; Berkas: {{ $employee->full_name }}</h1>
+                <h1 class="text-2xl font-black text-slate-900 tracking-tight">Edit Pegawai: {{ $employee->full_name }}</h1>
             </div>
         </div>
         <div class="flex items-center gap-2">
             <a href="{{ route('admin.employees.show', $employee->id) }}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-300 transition-colors">
-                👁️ Lihat Profil
+                Lihat Profil
             </a>
             <a href="{{ route('admin.employees.index') }}" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition-colors shadow-sm">
                 ← Kembali ke Daftar
@@ -37,7 +37,7 @@
     @if ($errors->any())
     <div class="bg-rose-50 border border-rose-300 text-rose-900 p-5 rounded-2xl text-xs space-y-1.5 shadow-xs">
         <div class="font-black flex items-center gap-2 text-rose-800">
-            <span>⚠️</span> Terdapat kesalahan input yang perlu diperbaiki:
+            Terdapat kesalahan input yang perlu diperbaiki:
         </div>
         <ul class="list-disc pl-5 font-semibold text-rose-700 space-y-0.5">
             @foreach ($errors->all() as $error)
@@ -62,7 +62,7 @@
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-4">
             <div class="border-b border-slate-100 pb-3.5 flex items-center justify-between">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-sm font-bold border border-pink-100">📷</span>
+                    
                     Foto Profil &amp; Sampel Wajah Biometrik (Face ID)
                 </h3>
                 <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
@@ -92,7 +92,7 @@
                            class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-slate-900 file:text-white hover:file:bg-slate-800 cursor-pointer">
                     <div id="compressionStatus" class="hidden">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200" id="compressionText">
-                            ⚡ Mengompresi foto...
+                            Mengompresi foto...
                         </span>
                     </div>
                     <p class="text-[11px] text-slate-500 font-medium">
@@ -109,7 +109,7 @@
                     const statusDiv = document.getElementById('compressionStatus');
                     const statusText = document.getElementById('compressionText');
                     statusDiv.classList.remove('hidden');
-                    statusText.innerHTML = '⏳ Mengompresi ukuran foto ke &lt; 50 KB...';
+                    statusText.innerHTML = 'Mengompresi ukuran foto ke &lt; 50 KB...';
 
                     const reader = new FileReader();
                     reader.onload = function(e) {
@@ -151,7 +151,7 @@
 
                             document.getElementById('avatarPreview').src = compressedData;
                             document.getElementById('avatarBase64Input').value = compressedData;
-                            statusText.innerHTML = '✅ Foto berhasil dioptimasi: <b>' + sizeKb + ' KB</b> (Optimal &lt; 50KB)';
+                            statusText.innerHTML = 'Foto berhasil dioptimasi: <b>' + sizeKb + ' KB</b> (Optimal &lt; 50KB)';
                         };
                         img.src = e.target.result;
                     };
@@ -164,7 +164,7 @@
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-5">
             <div class="border-b border-slate-100 pb-3.5 flex items-center justify-between">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm font-bold border border-blue-100">👤</span>
+                    
                     1. Identitas Kependudukan &amp; Biodata Pribadi
                 </h3>
                 <span class="text-[11px] font-bold text-slate-400">Wajib diisi sesuai KTP &amp; KK</span>
@@ -274,7 +274,7 @@
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-5">
             <div class="border-b border-slate-100 pb-3.5 flex items-center justify-between">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm font-bold border border-emerald-100">💼</span>
+                    
                     2. Penempatan Unit &amp; Status Kepegawaian
                 </h3>
             </div>
@@ -283,9 +283,9 @@
                 <div>
                     <label class="block text-xs font-black text-slate-700 mb-1.5">Unit Penempatan *</label>
                     <select name="school_id" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold focus:border-emerald-500 focus:bg-white focus:outline-none transition-all shadow-xs">
-                        <option value="yayasan" {{ empty($employee->school_id) ? 'selected' : '' }}>🏛️ Yayasan Generasi Robbani (Pusat)</option>
+                        <option value="yayasan" {{ empty($employee->school_id) ? 'selected' : '' }}>Yayasan Generasi Robbani (Pusat)</option>
                         @foreach($schools as $sc)
-                        <option value="{{ $sc->id }}" {{ (string)$employee->school_id === (string)$sc->id ? 'selected' : '' }}>🏫 {{ $sc->name }} ({{ $sc->code }})</option>
+                        <option value="{{ $sc->id }}" {{ (string)$employee->school_id === (string)$sc->id ? 'selected' : '' }}>{{ $sc->name }} ({{ $sc->code }})</option>
                         @endforeach
                     </select>
                 </div>
@@ -293,11 +293,11 @@
                 <div>
                     <label class="block text-xs font-black text-slate-700 mb-1.5">Peran / Jabatan Utama *</label>
                     <select name="role_type" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold focus:border-emerald-500 focus:bg-white focus:outline-none transition-all shadow-xs">
-                        <option value="TEACHER" {{ old('role_type', $employee->role_type) === 'TEACHER' ? 'selected' : '' }}>👨‍🏫 Tenaga Pendidik (Guru)</option>
-                        <option value="HEADMASTER" {{ old('role_type', $employee->role_type) === 'HEADMASTER' ? 'selected' : '' }}>👑 Kepala Unit / Sekolah</option>
-                        <option value="STAFF" {{ old('role_type', $employee->role_type) === 'STAFF' ? 'selected' : '' }}>💼 Tenaga Kependidikan (Staf)</option>
-                        <option value="STAFF_TU" {{ old('role_type', $employee->role_type) === 'STAFF_TU' ? 'selected' : '' }}>📋 Tata Usaha (TU)</option>
-                        <option value="STAFF_KEUANGAN" {{ old('role_type', $employee->role_type) === 'STAFF_KEUANGAN' ? 'selected' : '' }}>💳 Keuangan / Bendahara</option>
+                        <option value="TEACHER" {{ old('role_type', $employee->role_type) === 'TEACHER' ? 'selected' : '' }}>Tenaga Pendidik (Guru)</option>
+                        <option value="HEADMASTER" {{ old('role_type', $employee->role_type) === 'HEADMASTER' ? 'selected' : '' }}>Kepala Unit / Sekolah</option>
+                        <option value="STAFF" {{ old('role_type', $employee->role_type) === 'STAFF' ? 'selected' : '' }}>Tenaga Kependidikan (Staf)</option>
+                        <option value="STAFF_TU" {{ old('role_type', $employee->role_type) === 'STAFF_TU' ? 'selected' : '' }}>Tata Usaha (TU)</option>
+                        <option value="STAFF_KEUANGAN" {{ old('role_type', $employee->role_type) === 'STAFF_KEUANGAN' ? 'selected' : '' }}>Keuangan / Bendahara</option>
                     </select>
                 </div>
 
@@ -342,7 +342,7 @@
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-5">
             <div class="border-b border-slate-100 pb-3.5 flex items-center justify-between">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm font-bold border border-purple-100">🎓</span>
+                    
                     3. Riwayat Pendidikan Formal
                 </h3>
             </div>
@@ -393,7 +393,7 @@
             <div class="border-b border-slate-100 pb-3.5 flex items-center justify-between">
                 <div>
                     <h3 class="text-base font-black text-slate-900 flex items-center gap-2.5">
-                        <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm font-bold border border-amber-100">📁</span>
+                        
                         4. Unggah 9 Dokumen &amp; Berkas Digital
                     </h3>
                     <p class="text-xs text-slate-500 mt-0.5 font-medium">Format: PDF, JPG, JPEG, PNG (Maksimal 5MB per berkas)</p>
@@ -403,15 +403,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 @php
                     $uploadFields = [
-                        ['label' => 'Scan KTP Asli', 'name' => 'file_ktp', 'icon' => '🪪', 'cur' => $employee->file_ktp],
-                        ['label' => 'Scan Kartu Keluarga (KK)', 'name' => 'file_kk', 'icon' => '👨‍👩‍👧', 'cur' => $employee->file_kk],
-                        ['label' => 'Ijazah & Transkrip Nilai', 'name' => 'file_ijazah', 'icon' => '🎓', 'cur' => $employee->file_ijazah],
-                        ['label' => 'Surat Lamaran Kerja', 'name' => 'file_surat_lamaran', 'icon' => '✉️', 'cur' => $employee->file_surat_lamaran],
-                        ['label' => 'SK / Kontrak Kerja (PKWT/PTY)', 'name' => 'file_kontrak_kerja', 'icon' => '📜', 'cur' => $employee->file_kontrak_kerja],
-                        ['label' => 'Sertifikat Pendidik / Pelatihan', 'name' => 'file_sertifikat', 'icon' => '🎖️', 'cur' => $employee->file_sertifikat],
-                        ['label' => 'Piagam Prestasi / Penghargaan', 'name' => 'file_prestasi', 'icon' => '🏆', 'cur' => $employee->file_prestasi],
-                        ['label' => 'Kartu NPWP Pribadi', 'name' => 'file_npwp', 'icon' => '💼', 'cur' => $employee->file_npwp],
-                        ['label' => 'Kartu BPJS Kesehatan / Ketenagakerjaan', 'name' => 'file_bpjs', 'icon' => '🏥', 'cur' => $employee->file_bpjs],
+                        ['label' => 'Scan KTP Asli', 'name' => 'file_ktp', 'icon' => '', 'cur' => $employee->file_ktp],
+                        ['label' => 'Scan Kartu Keluarga (KK)', 'name' => 'file_kk', 'icon' => '', 'cur' => $employee->file_kk],
+                        ['label' => 'Ijazah & Transkrip Nilai', 'name' => 'file_ijazah', 'icon' => '', 'cur' => $employee->file_ijazah],
+                        ['label' => 'Surat Lamaran Kerja', 'name' => 'file_surat_lamaran', 'icon' => '✉', 'cur' => $employee->file_surat_lamaran],
+                        ['label' => 'SK / Kontrak Kerja (PKWT/PTY)', 'name' => 'file_kontrak_kerja', 'icon' => '', 'cur' => $employee->file_kontrak_kerja],
+                        ['label' => 'Sertifikat Pendidik / Pelatihan', 'name' => 'file_sertifikat', 'icon' => '', 'cur' => $employee->file_sertifikat],
+                        ['label' => 'Piagam Prestasi / Penghargaan', 'name' => 'file_prestasi', 'icon' => '', 'cur' => $employee->file_prestasi],
+                        ['label' => 'Kartu NPWP Pribadi', 'name' => 'file_npwp', 'icon' => '', 'cur' => $employee->file_npwp],
+                        ['label' => 'Kartu BPJS Kesehatan / Ketenagakerjaan', 'name' => 'file_bpjs', 'icon' => '', 'cur' => $employee->file_bpjs],
                     ];
                 @endphp
 
@@ -436,7 +436,7 @@
                     @if(!empty($uf['cur']))
                     <div class="pt-1 flex items-center gap-2">
                         <a href="{{ asset($uf['cur']) }}" target="_blank" class="text-[11px] font-bold text-emerald-700 hover:underline inline-flex items-center gap-1">
-                            👁️ Buka File Dokumen
+                            Buka File Dokumen
                         </a>
                     </div>
                     @endif
@@ -455,7 +455,7 @@
                     Batal
                 </a>
                 <button type="submit" class="px-8 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-md hover:shadow-emerald-500/25 flex items-center gap-2 cursor-pointer">
-                    <span>💾</span> Simpan Seluruh Pembaruan
+                    Simpan Seluruh Pembaruan
                 </button>
             </div>
         </div>

@@ -1,26 +1,24 @@
 @extends('admin.layout')
 
-@section('title', 'Pengaturan Web Portal Sekolah')
+@section('title', 'Logo & Tema')
 
 @section('content')
 <div class="max-w-4xl space-y-6">
     <!-- Sub-navigation Tabs -->
-    <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
-        <a href="{{ route('admin.settings.portal') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-theme-gradient text-white shadow-md">
-            🏛️ Web Portal Sekolah
+    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+        <a href="{{ route('admin.settings.portal') }}" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-palette"></i> <span>Logo &amp; Tema Portal</span>
         </a>
-        @if(Auth::user()->isSuperAdmin() || Auth::user()->isYayasan())
-        <a href="{{ route('admin.settings.sales') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-            📦 Landing Sales 25 Modul
+        <a href="{{ route('admin.cms.content') }}" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors flex items-center gap-1.5">
+            <i class="fa-solid fa-sliders"></i> <span>Konten Halaman Utama</span>
         </a>
-        @endif
-        <a href="{{ route('admin.settings.units') }}" class="px-4 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
-            🏢 Profil Unit Sekolah (SDIT/SMPIT/SMAIT)
+        <a href="{{ route('admin.settings.units') }}" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors flex items-center gap-1.5">
+            <i class="fa-solid fa-school"></i> <span>Profil Unit (KB/TKIT, SD IT, SMP IT, SMA IT Plus)</span>
         </a>
     </div>
 
     <div>
-        <h1 class="text-2xl font-black text-slate-900 tracking-tight">Pengaturan Website Utama Sekolah (`/`)</h1>
+        <h1 class="text-2xl font-black text-slate-900 tracking-tight">Logo & Tema Website</h1>
         <p class="text-xs text-slate-600 font-medium mt-1">Atur skema warna tema, identitas sekolah, hero banner, sambutan pimpinan, dan kontak resmi yayasan.</p>
     </div>
 
@@ -29,7 +27,7 @@
 
         <!-- 0. Pilihan Warna Tema Website Publik Sekolah & Admin -->
         <div class="space-y-4 border-b border-slate-100 pb-6">
-            <h3 class="font-extrabold text-sm text-slate-900 border-l-4 border-theme-accent pl-3">🎨 Opsi Pilihan Tema Warna Sistem (Website & Admin)</h3>
+            <h3 class="font-extrabold text-sm text-slate-900 border-l-4 border-theme-accent pl-3">Opsi Pilihan Tema Warna Sistem (Website & Admin)</h3>
             <p class="text-xs text-slate-500 font-medium">Klik salah satu dari 5 paket warna di bawah ini untuk mengubah tema warna sistem secara langsung:</p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
@@ -87,14 +85,14 @@
 
         <!-- 0.5 Upload Logo Light Mode & Dark Mode -->
         <div class="space-y-4 border-b border-slate-100 pb-6">
-            <h3 class="font-extrabold text-sm text-slate-900 border-l-4 border-theme-accent pl-3">🏷️ Upload Logo Resmi Website (Mode Light &amp; Mode Dark)</h3>
+            <h3 class="font-extrabold text-sm text-slate-900 border-l-4 border-theme-accent pl-3">Upload Logo Resmi Website (Mode Light &amp; Mode Dark)</h3>
             <p class="text-xs text-slate-500 font-medium">Unggah logo resmi sekolah untuk mode terang dan mode malam. Sistem otomatis mengompresi gambar tanpa merusak transparansi PNG!</p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- 1. Logo Light Mode -->
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between">
-                        <label class="block text-xs font-black text-slate-800 uppercase tracking-wider">☀️ Logo Mode Terang (Light Mode):</label>
+                        <label class="block text-xs font-black text-slate-800 uppercase tracking-wider">☀ Logo Mode Terang (Light Mode):</label>
                         <span class="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded">Default / Full Color</span>
                     </div>
 
@@ -111,7 +109,7 @@
                 <!-- 2. Logo Dark Mode -->
                 <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-white space-y-3">
                     <div class="flex items-center justify-between">
-                        <label class="block text-xs font-black text-emerald-400 uppercase tracking-wider">🌙 Logo Mode Malam (Dark Mode):</label>
+                        <label class="block text-xs font-black text-emerald-400 uppercase tracking-wider">Logo Mode Malam (Dark Mode):</label>
                         <span class="text-[10px] bg-slate-800 text-emerald-300 font-bold px-2 py-0.5 rounded">Solid White / Transparent</span>
                     </div>
 
@@ -129,14 +127,14 @@
 
         <!-- 0.6 Upload Favicon & Social Share Image -->
         <div class="space-y-4 border-b border-slate-100 pb-6">
-            <h3 class="font-extrabold text-sm text-slate-900 border-l-4 border-theme-accent pl-3">🔖 Upload Favicon Tab Browser &amp; Gambar Sharing Sosmed (OG Image)</h3>
+            <h3 class="font-extrabold text-sm text-slate-900 border-l-4 border-theme-accent pl-3">Upload Favicon Tab Browser &amp; Gambar Sharing Sosmed (OG Image)</h3>
             <p class="text-xs text-slate-500 font-medium">Unggah favicon khusus tab browser dan gambar thumbnail yang muncul saat tautan website dibagikan di WhatsApp, Facebook, Telegram, dll.</p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- 1. Favicon Upload -->
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between">
-                        <label class="block text-xs font-black text-slate-800 uppercase tracking-wider">🔖 Favicon Tab Browser:</label>
+                        <label class="block text-xs font-black text-slate-800 uppercase tracking-wider">Favicon Tab Browser:</label>
                         <span class="text-[10px] bg-teal-100 text-teal-800 font-bold px-2 py-0.5 rounded">Icon Tab Browser</span>
                     </div>
 
@@ -153,7 +151,7 @@
                 <!-- 2. Social Share Image Upload -->
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between">
-                        <label class="block text-xs font-black text-slate-800 uppercase tracking-wider">📱 Gambar Sharing Sosmed (OG Image):</label>
+                        <label class="block text-xs font-black text-slate-800 uppercase tracking-wider">Gambar Sharing Sosmed (OG Image):</label>
                         <span class="text-[10px] bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded">WhatsApp / FB Thumbnail</span>
                     </div>
 
@@ -180,13 +178,13 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Sub-tagline Header Portal:</label>
-                    <input type="text" name="tagline" value="{{ $settings['tagline'] ?? 'Membentuk Generasi Rabbani' }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900">
+                    <input type="text" name="tagline" value="{{ $settings['tagline'] ?? 'Membentuk Generasi Robbani' }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900">
                 </div>
             </div>
 
             <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Badge Top Hero Banner:</label>
-                <input type="text" name="school_hero_badge" value="{{ $settings['school_hero_badge'] ?? '✨ YAYASAN PENDIDIKAN ISLAM TERPADU ROBBANI' }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900">
+                <input type="text" name="school_hero_badge" value="{{ $settings['school_hero_badge'] ?? 'YAYASAN PENDIDIKAN ISLAM TERPADU ROBBANI' }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900">
             </div>
 
             <div>
@@ -202,7 +200,7 @@
             <!-- Hero Banner Background Image & Opacity Control -->
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
                 <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                    <span>🖼️</span> <span>Foto Background Hero Banner &amp; Kontrol Transparansi Opacity Overlay</span>
+                    <span>Foto Background Hero Banner &amp; Kontrol Transparansi Opacity Overlay</span>
                 </h4>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -301,7 +299,7 @@
 
             <!-- Upload Foto Resmi Pimpinan / Ketua Yayasan -->
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                <label class="block text-xs font-black text-slate-800 uppercase tracking-wider">👤 Foto Resmi Ketua Yayasan / Kepala Sekolah:</label>
+                <label class="block text-xs font-black text-slate-800 uppercase tracking-wider">Foto Resmi Ketua Yayasan / Kepala Sekolah:</label>
                 
                 <div class="flex flex-col sm:flex-row items-center gap-4">
                     <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-emerald-600 p-0.5 bg-white shrink-0 relative shadow">

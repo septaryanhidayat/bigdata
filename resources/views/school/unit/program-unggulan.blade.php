@@ -18,19 +18,19 @@
     if (empty($programsList)) {
         if ($codeLower === 'tkit') {
             $programsList = [
-                ['title' => 'Sentra Adab & Doa Harian', 'icon' => '🤲', 'target' => 'Adab Mulia Sejak Dini', 'desc' => 'Penanaman tauhid dan pembiasaan adab islami sehari-hari dengan metode menyenangkan bagi anak usia dini.'],
-                ['title' => 'Hafalan Al-Qur\'an Juz 30', 'icon' => '📖', 'target' => 'Hafal Surah Pendek & Hadits', 'desc' => 'Mengenalkan Al-Qur\'an dengan metode talaqqi riang gembira dan murottal harian.'],
-                ['title' => 'Kemandirian & Motorik Ceria', 'icon' => '🎨', 'target' => 'Kecakapan Hidup Mandiri', 'desc' => 'Stimulasi motorik halus dan kasar melalui sentra balok, sentra seni, dan sentra bahan alam.'],
-                ['title' => 'Outbond & Field Trip Edukatif', 'icon' => '🏕️', 'target' => 'Eksplorasi Lingkungan', 'desc' => 'Pembelajaran luar kelas mengenalkan alam ciptaan Allah dan melatih keberanian ananda.']
+                ['title' => 'Sentra Adab & Doa Harian', 'icon' => '', 'target' => 'Adab Mulia Sejak Dini', 'desc' => 'Penanaman tauhid dan pembiasaan adab islami sehari-hari dengan metode menyenangkan bagi anak usia dini.'],
+                ['title' => 'Hafalan Al-Qur\'an Juz 30', 'icon' => '', 'target' => 'Hafal Surah Pendek & Hadits', 'desc' => 'Mengenalkan Al-Qur\'an dengan metode talaqqi riang gembira dan murottal harian.'],
+                ['title' => 'Kemandirian & Motorik Ceria', 'icon' => '', 'target' => 'Kecakapan Hidup Mandiri', 'desc' => 'Stimulasi motorik halus dan kasar melalui sentra balok, sentra seni, dan sentra bahan alam.'],
+                ['title' => 'Outbond & Field Trip Edukatif', 'icon' => '', 'target' => 'Eksplorasi Lingkungan', 'desc' => 'Pembelajaran luar kelas mengenalkan alam ciptaan Allah dan melatih keberanian ananda.']
             ];
         } else {
             $programsList = [
-                ['title' => 'Tahfidz Al-Qur\'an Mutqin', 'icon' => '📖', 'target' => $info['target_hafalan'] ?? '2-3 Juz Mutqin', 'desc' => 'Program tahfidz terstruktur dengan metode talaqqi, tasmi\' akbar, dan ujian munaqosah bersertifikat.'],
-                ['title' => 'Bilingual Arabic & English', 'icon' => '🗣️', 'target' => 'Percakapan Bahasa Asing Sehari-hari', 'desc' => 'Pembiasaan kosakata harian dan muhadatsah untuk membangun rasa percaya diri berkomunikasi global.'],
-                ['title' => 'Bina Karakter Muwashofat (BPI)', 'icon' => '🌟', 'target' => '10 Karakter Siswa JSIT', 'desc' => 'Mentoring pekanan kelompok kecil, mabit qiyamul lail, dan buku mutabaah ibadah yaumiyah.'],
-                ['title' => 'Bina Prestasi Sains & Robotika', 'icon' => '🔬', 'target' => 'Juara KSN & Olimpiade', 'desc' => 'Klub sains dan riset teknologi terpadu untuk mengasah nalar kritis dan daya cipta siswa.'],
-                ['title' => 'Kepanduan Pramuka SIT', 'icon' => '🏕️', 'target' => 'Jiwa Tangguh & Mandiri', 'desc' => 'Latihan kepemimpinan, survival, jambore nasional JSIT, dan kepedulian sosial kemanusiaan.'],
-                ['title' => 'Ekosistem Digital SmartEdu', 'icon' => '💻', 'target' => 'Literasi Teknologi Modern', 'desc' => 'Pembelajaran interaktif komputer, presensi digital, CBT online, dan perpustakaan digital.']
+                ['title' => 'Tahfidz Al-Qur\'an Mutqin', 'icon' => '', 'target' => $info['target_hafalan'] ?? '2-3 Juz Mutqin', 'desc' => 'Program tahfidz terstruktur dengan metode talaqqi, tasmi\' akbar, dan ujian munaqosah bersertifikat.'],
+                ['title' => 'Bilingual Arabic & English', 'icon' => '', 'target' => 'Percakapan Bahasa Asing Sehari-hari', 'desc' => 'Pembiasaan kosakata harian dan muhadatsah untuk membangun rasa percaya diri berkomunikasi global.'],
+                ['title' => 'Bina Karakter Muwashofat (BPI)', 'icon' => '', 'target' => '10 Karakter Siswa JSIT', 'desc' => 'Mentoring pekanan kelompok kecil, mabit qiyamul lail, dan buku mutabaah ibadah yaumiyah.'],
+                ['title' => 'Bina Prestasi Sains & Robotika', 'icon' => '', 'target' => 'Juara KSN & Olimpiade', 'desc' => 'Klub sains dan riset teknologi terpadu untuk mengasah nalar kritis dan daya cipta siswa.'],
+                ['title' => 'Kepanduan Pramuka SIT', 'icon' => '', 'target' => 'Jiwa Tangguh & Mandiri', 'desc' => 'Latihan kepemimpinan, survival, jambore nasional JSIT, dan kepedulian sosial kemanusiaan.'],
+                ['title' => 'Ekosistem Digital SmartEdu', 'icon' => '', 'target' => 'Literasi Teknologi Modern', 'desc' => 'Pembelajaran interaktif komputer, presensi digital, CBT online, dan perpustakaan digital.']
             ];
         }
     }
@@ -80,7 +80,7 @@
             <h3 class="text-base sm:text-lg font-bold text-gray-900">Kurikulum &amp; Program Unggulan Dalam Tahap Finalisasi</h3>
             <p class="text-xs sm:text-sm text-gray-500 max-w-lg mx-auto leading-relaxed">
                 @if($codeLower === 'smait')
-                    Program peminatan kurikulum unggulan terpadu JSIT dan persiapan masuk PTN favorit SMA IT Robbani sedang dirampungkan untuk menyambut pembukaan resmi.
+                    Program peminatan kurikulum unggulan terpadu JSIT dan persiapan masuk PTN favorit SMA IT Plus Robbani sedang dirampungkan untuk menyambut pembukaan resmi.
                 @else
                     Program unggulan unit {{ $info['name'] }} sedang diperbarui.
                 @endif
@@ -94,11 +94,11 @@
                 {{-- TOP ACCENT GLOW --}}
                 <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-amber-400/10 to-transparent rounded-bl-full pointer-events-none"></div>
 
-                <div class="space-y-4">
+                <div class="space-y-4 text-center sm:text-left">
                     {{-- ICON & STAR RATING --}}
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
                         <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-unit-primary flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition duration-300">
-                            <span>{{ $prog['icon'] ?? '🌟' }}</span>
+                            <i class="{{ (!empty($prog['icon']) && str_contains($prog['icon'], 'fa-')) ? $prog['icon'] : 'fa-solid fa-star' }}"></i>
                         </div>
                         <div class="flex items-center space-x-1 text-amber-400 text-xs">
                             <i class="fa-solid fa-star"></i>

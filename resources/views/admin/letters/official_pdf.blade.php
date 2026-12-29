@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content=" width=device-width, initial-scale=1.0">
     <title>Surat Resmi - {{ $letter->reference_number ?? 'Draf Surat' }}</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,7 @@
 
         <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
             <button onclick="window.print()" class="w-full sm:w-auto px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-90 text-white font-black text-xs shadow-md transition-transform active:scale-95 flex items-center justify-center gap-2">
-                <span>🖨️</span> Cetak / Simpan PDF
+                Cetak / Simpan PDF
             </button>
         </div>
     </div>
@@ -208,7 +208,7 @@
         @if($letter->digitalSignature)
         <div class="pt-3 border-t border-slate-200 text-[9px] text-slate-400 font-sans flex flex-col sm:flex-row items-center justify-between gap-1">
             <div class="flex items-center gap-1.5">
-                <span>🔒</span>
+                
                 <span>Dokumen ini disahkan secara elektronik melalui Sistem TTE Digital Internal SIT Robbani.</span>
             </div>
             <span class="font-mono text-[8px]">QR Verify ID: {{ Str::limit($letter->digitalSignature->verify_token, 12) }}</span>

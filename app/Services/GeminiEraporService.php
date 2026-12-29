@@ -550,7 +550,7 @@ PEDOMAN TERMINOLOGI & SAPAAN STRICT:
 
         $summaryTable = "";
         foreach ($classSummaries as $c) {
-            $summaryTable .= "- **{$c['name']}** (Wali: {$c['walas']}): {$c['status']} ({$c['students']} siswa aktif) — Status Data: {$c['note']}\n";
+            $summaryTable .= "- **{$c['name']}** (Wali: {$c['walas']}): {$c['status']} ({$c['students']} siswa aktif) - Status Data: {$c['note']}\n";
         }
 
         $prompt = "Anda adalah Asisten Analitik Sistem e-Rapor SIT Terpadu.

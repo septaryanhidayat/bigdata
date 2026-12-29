@@ -5,7 +5,7 @@
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
             <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase">Modul 3: Sub-Modul 3.2</span>
-            <h1 class="text-2xl font-black text-slate-900 mt-1">Pengajuan Izin & Sakit Siswa</h1>
+            <h1 class="text-2xl font-black text-slate-900 mt-1">Izin Siswa</h1>
             <p class="text-xs text-slate-500 font-medium">Manajemen izin ketidakhadiran siswa (Sakit / Izin / Dispensasi) dan persetujuan wali kelas.</p>
         </div>
     </div>

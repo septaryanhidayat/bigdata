@@ -66,9 +66,9 @@
         ],
         'sdit' => [
             [
-                'title' => 'Modul Literasi Sains Tematik SDIT Robbani',
+                'title' => 'Modul Literasi Sains Tematik SD IT Robbani',
                 'author' => 'Dr. H. Ahmad Fauzi, M.Pd. & Tim',
-                'level' => 'Kelas 1 - 6 SDIT',
+                'level' => 'Kelas 1 - 6 SD IT',
                 'cover' => '/uploads/covers/cover-tematik-sdit.webp',
                 'pages' => '120 Halaman',
                 'size' => '1.2 MB',
@@ -104,7 +104,7 @@
             [
                 'title' => 'Buku Saku Kosakata Bilingual Arab & Inggris',
                 'author' => 'Language Center SIT Robbani',
-                'level' => 'Kelas 3 - 6 SDIT',
+                'level' => 'Kelas 3 - 6 SD IT',
                 'cover' => '/uploads/covers/cover-bilingual-arab-inggris.webp',
                 'pages' => '96 Halaman',
                 'size' => '1.2 MB',
@@ -130,7 +130,7 @@
             [
                 'title' => 'Petunjuk Praktikum Laboratorium IPA Terpadu',
                 'author' => 'Laboratorium IPA & STEM Robbani',
-                'level' => 'Kelas VII - IX SMPIT',
+                'level' => 'Kelas VII - IX SMP IT',
                 'cover' => '/uploads/covers/cover-praktikum-sains.webp',
                 'pages' => '110 Halaman',
                 'size' => '1.2 MB',
@@ -154,7 +154,7 @@
             [
                 'title' => 'Buku Saku Kosakata Bilingual Arab & Inggris',
                 'author' => 'Language Center SIT Robbani',
-                'level' => 'Bilingual Program SMPIT',
+                'level' => 'Bilingual Program SMP IT',
                 'cover' => '/uploads/covers/cover-bilingual-arab-inggris.webp',
                 'pages' => '96 Halaman',
                 'size' => '1.2 MB',
@@ -203,7 +203,7 @@
             ],
             [
                 'title' => 'Petunjuk Praktikum & Riset Sains Terapan',
-                'author' => 'Laboratorium Riset SMAIT',
+                'author' => 'Laboratorium Riset SMA IT Plus',
                 'level' => 'KIR & Sains Terapan',
                 'cover' => '/uploads/covers/cover-praktikum-sains.webp',
                 'pages' => '110 Halaman',

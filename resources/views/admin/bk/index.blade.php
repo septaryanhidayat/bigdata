@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Bimbingan Konseling & Poin BK')
+@section('title', 'Bimbingan Konseling')
 
 @section('content')
 <div class="space-y-6">
@@ -13,7 +13,7 @@
                 <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
             </div>
             <h1 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
-                💬 Bimbingan Konseling (BK Online) & Record Poin
+                Bimbingan Konseling (BK Online) & Record Poin
             </h1>
             <p class="text-xs text-slate-500 font-medium mt-0.5">Catatan poin pelanggaran & prestasi siswa, booking konseling online, & foto log home visit.</p>
         </div>
@@ -51,9 +51,9 @@
                         <td class="p-4 font-bold text-slate-600">{{ $rec->student->school->code ?? '-' }}</td>
                         <td class="p-4">
                             @if($rec->type == 'ACHIEVEMENT')
-                                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">🏆 PRESTASI</span>
+                                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">PRESTASI</span>
                             @else
-                                <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-black text-[10px]">⚠️ PELANGGARAN</span>
+                                <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-black text-[10px]">PELANGGARAN</span>
                             @endif
                         </td>
                         <td class="p-4 space-y-0.5">
@@ -68,7 +68,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-black text-[11px] transition-colors" title="Hapus Catatan BK">
-                                    🗑️ Hapus
+                                    Hapus
                                 </button>
                             </form>
                         </td>
@@ -108,8 +108,8 @@
                 <div>
                     <label class="block text-slate-700 mb-1">Tipe Catatan:</label>
                     <select name="type" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                        <option value="ACHIEVEMENT">🏆 Prestasi</option>
-                        <option value="VIOLATION">⚠️ Pelanggaran</option>
+                        <option value="ACHIEVEMENT">Prestasi</option>
+                        <option value="VIOLATION">Pelanggaran</option>
                     </select>
                 </div>
                 <div>

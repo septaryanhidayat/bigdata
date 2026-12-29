@@ -242,7 +242,7 @@ class AiRagEngine
         // Sync Unit Profiles
         $unitKeys  = ['unit_profile_tkit', 'unit_profile_sdit', 'unit_profile_smpit', 'unit_profile_smait'];
         $unitCodes = ['tkit', 'sdit', 'smpit', 'smait'];
-        $unitNames = ['KB/TKIT Robbani', 'SDIT Robbani', 'SMPIT Robbani', 'SMAIT Robbani'];
+        $unitNames = ['KB/TKIT Robbani', 'SD IT Robbani', 'SMP IT Robbani', 'SMA IT Plus Robbani'];
 
         // Fallback array if DB JSON is partial
         $ctrl = new \App\Http\Controllers\SchoolWebsiteController();
@@ -359,7 +359,7 @@ class AiRagEngine
         $kepsekTk  = $tkitProfile['principal_name'] ?? 'Ani Oktar Yansi, S.Pd.I';
         $kepsekSd  = $sditProfile['principal_name'] ?? 'Nur Amalia, S.Pd';
         $kepsekSmp = $smpitProfile['principal_name'] ?? 'Tia Wulandari, S.Pd., Gr.';
-        $kepsekSma = $smaitProfile['principal_name'] ?? 'Koordinator SMAIT Robbani';
+        $kepsekSma = $smaitProfile['principal_name'] ?? 'Koordinator SMA IT Plus Robbani';
 
         $contactPhone   = SiteSetting::get('contact_phone', '0811747472');
         $contactEmail   = SiteSetting::get('contact_email', 'info@sitrobbani.sch.id');
@@ -369,9 +369,9 @@ class AiRagEngine
         $systemContext .= "• Lembaga: SIT Robbani Ogan Ilir (Yayasan Generasi Robbani)\n";
         $systemContext .= "• Ketua Yayasan / Pimpinan: {$pimpinanYayasan}\n";
         $systemContext .= "• Kepala KB/TKIT: {$kepsekTk}\n";
-        $systemContext .= "• Kepala SDIT: {$kepsekSd}\n";
-        $systemContext .= "• Kepala SMPIT: {$kepsekSmp}\n";
-        $systemContext .= "• Kepala SMAIT: {$kepsekSma}\n";
+        $systemContext .= "• Kepala SD IT: {$kepsekSd}\n";
+        $systemContext .= "• Kepala SMP IT: {$kepsekSmp}\n";
+        $systemContext .= "• Kepala SMA IT Plus: {$kepsekSma}\n";
         $systemContext .= "• Alamat: {$contactAddress}\n";
         $systemContext .= "• Hotline WA: {$contactPhone} | Email: {$contactEmail}\n";
         $systemContext .= "• Tahun Ajaran: " . ($academicYear ? $academicYear->name : '2026/2027') . "\n";
@@ -379,9 +379,9 @@ class AiRagEngine
 
         $systemContext .= "=== SUMMARY RINGKASAN KEGIATAN & FASILITAS PER UNIT ===\n";
         $systemContext .= "1. KB/TKIT: Karakter Ceria, Hafalan Juz 30, Pembiasaan Wudhu Anti-Slip, Sentra Bermain, Permainan Outdoor CCTV, Loker Pribadi.\n";
-        $systemContext .= "2. SDIT: Tahfidz 3-5 Juz Mutqin, Science Club, Koding Digital, Archery Panahan, Pramuka SIT, Bina Pribadi Islam (BPI), Kolam Renang Sekolah, Kelas Ber-AC, Saung Ibadah, Aula, Lapangan Olahraga.\n";
-        $systemContext .= "3. SMPIT: Tahfidz 5-10 Juz Mutqin, Pembelajaran Digital (SIPAKAR V2), Tablet Digital Siswa, Fullday School, Bilingual Club (Arab-Inggris), Gedung Representatif, Kelas Digital AC, Toilet Higienis, Kantin Sehat, Lapangan Futsal/Basket.\n";
-        $systemContext .= "4. SMAIT: Center of Excellence Science & IT, Tahfidz 10-30 Juz Ijazah Sanad, Mentoring UTBK-SNBT Tembus PTN Favorit.\n";
+        $systemContext .= "2. SD IT: Tahfidz 3-5 Juz Mutqin, Science Club, Koding Digital, Archery Panahan, Pramuka SIT, Bina Pribadi Islam (BPI), Kolam Renang Sekolah, Kelas Ber-AC, Saung Ibadah, Aula, Lapangan Olahraga.\n";
+        $systemContext .= "3. SMP IT: Tahfidz 5-10 Juz Mutqin, Pembelajaran Digital (SIPAKAR V2), Tablet Digital Siswa, Fullday School, Bilingual Club (Arab-Inggris), Gedung Representatif, Kelas Digital AC, Toilet Higienis, Kantin Sehat, Lapangan Futsal/Basket.\n";
+        $systemContext .= "4. SMA IT Plus: Center of Excellence Science & IT, Tahfidz 10-30 Juz Ijazah Sanad, Mentoring UTBK-SNBT Tembus PTN Favorit.\n";
 
         $relevantDocs    = AiKnowledgeBase::findRelevantKnowledge($userMessage, 4);
         $documentContext = '';
@@ -419,7 +419,7 @@ class AiRagEngine
     {
         $geminiKey = config('services.gemini.key') ?: env('GEMINI_API_KEY') ?: env('GOOGLE_API_KEY');
         if (empty($geminiKey)) {
-            return "❌ Kunci API Robbani AI (GEMINI_API_KEY) belum diisi di file .env!";
+            return "Kunci API Robbani AI (GEMINI_API_KEY) belum diisi di file .env!";
         }
 
         // 1. Try dynamic model discovery via ListModels API
@@ -462,7 +462,7 @@ class AiRagEngine
 
                 if ($response->successful()) {
                     $text = trim($response->json()['candidates'][0]['content']['parts'][0]['text'] ?? 'OK');
-                    return "✅ ROBBANI AI BERHASIL TERHUBUNG! (Model: {$m} | Respon: {$text})";
+                    return "ROBBANI AI BERHASIL TERHUBUNG! (Model: {$m} | Respon: {$text})";
                 }
 
                 $lastErr = "[{$m}] Status HTTP {$response->status()}: " . ($response->json()['error']['message'] ?? $response->body());
@@ -471,7 +471,7 @@ class AiRagEngine
             }
         }
 
-        return "❌ KONEKSI GAGAL! " . $lastErr;
+        return "KONEKSI GAGAL! " . $lastErr;
     }
 
     public static function answer(string $userMessage): string
@@ -550,7 +550,7 @@ class AiRagEngine
         $kepsekTk        = $context['kepsekTk'] ?? 'Ani Oktar Yansi, S.Pd.I';
         $kepsekSd        = $context['kepsekSd'] ?? 'Nur Amalia, S.Pd';
         $kepsekSmp       = $context['kepsekSmp'] ?? 'Tia Wulandari, S.Pd., Gr.';
-        $kepsekSma       = $context['kepsekSma'] ?? 'Koordinator SMAIT Robbani';
+        $kepsekSma       = $context['kepsekSma'] ?? 'Koordinator SMA IT Plus Robbani';
 
         $defaults = [
             'tkit' => [
@@ -570,9 +570,9 @@ class AiRagEngine
                 ]
             ],
             'sdit' => [
-                'name' => 'SDIT Robbani Ogan Ilir',
+                'name' => 'SD IT Robbani Ogan Ilir',
                 'facilities' => [
-                    ['title' => 'Kolam Renang Sekolah', 'badge' => 'Fasilitas Unggulan SDIT', 'desc' => 'SD Islam Terpadu Robbani memiliki kolam renang sendiri di sekolah dan memiliki ekskul renang yang rutin dilaksanakan.'],
+                    ['title' => 'Kolam Renang Sekolah', 'badge' => 'Fasilitas Unggulan SD IT', 'desc' => 'SD Islam Terpadu Robbani memiliki kolam renang sendiri di sekolah dan memiliki ekskul renang yang rutin dilaksanakan.'],
                     ['title' => 'Ruang Kelas Ber-AC', 'badge' => 'Ruang Belajar', 'desc' => 'SD Islam Terpadu Robbani memiliki ruang kelas yang semuanya didesain senyaman mungkin melalui penyediaan fasilitas AC dan penerangan.'],
                     ['title' => 'Mushola atau Saung', 'badge' => 'Sarana Ibadah', 'desc' => 'SD Islam Terpadu Robbani memiliki mushola atau saung yang didesain unik sehingga siswa terasa nyaman ketika beribadah.'],
                     ['title' => 'Aula Sekolah', 'badge' => 'Gedung Pertemuan', 'desc' => 'SD Islam Terpadu Robbani memiliki ruangan aula yang biasanya digunakan untuk event, seminar, atau kegiatan upacara sekolah.'],
@@ -585,18 +585,18 @@ class AiRagEngine
                     ['title' => 'Pramuka SIT & Archery', 'desc' => 'Kegiatan kepanduan khas JSIT, panahan sunnah, serta ketangkasan fisik outdoor.']
                 ],
                 'teachers' => [
-                    ['name' => 'Nur Amalia, S.Pd', 'role' => 'Kepala Sekolah SDIT'],
-                    ['name' => 'Dian Kemala Astuti, S.Pd', 'role' => 'Wakil Kepala Sekolah SDIT']
+                    ['name' => 'Nur Amalia, S.Pd', 'role' => 'Kepala Sekolah SD IT'],
+                    ['name' => 'Dian Kemala Astuti, S.Pd', 'role' => 'Wakil Kepala Sekolah SD IT']
                 ]
             ],
             'smpit' => [
                 'name' => 'SMP IT ROBBANI',
                 'facilities' => [
-                    ['title' => 'Gedung Sekolah Representatif', 'badge' => 'Gedung Utama', 'desc' => 'Gedung sekolah SMPIT Robbani yang bersih, kokoh, representatif, serta dilengkapi sistem pengamanan dan lingkungan asri.'],
+                    ['title' => 'Gedung Sekolah Representatif', 'badge' => 'Gedung Utama', 'desc' => 'Gedung sekolah SMP IT Robbani yang bersih, kokoh, representatif, serta dilengkapi sistem pengamanan dan lingkungan asri.'],
                     ['title' => 'Ruang Kelas Digital Ber-AC', 'badge' => 'Ruang Kelas', 'desc' => 'SMP IT Robbani memiliki ruang kelas yang nyaman. Setiap ruang kelas di SMP IT Robbani sudah memiliki fasilitas AC, Kipas Angin, Loker dan Pojok Baca.'],
                     ['title' => 'Toilet Bersih & Higienis', 'badge' => 'Sanitasi', 'desc' => 'SMP IT Robbani memiliki toilet bersih dan nyaman yang dilengkapi dengan wastafel, Toilet duduk dan jongkok bagi siswa.'],
                     ['title' => 'Tablet Digital Siswa', 'badge' => 'Teknologi Pembelajaran', 'desc' => 'Siswa SMP IT Robbani mendapatkan fasilitas Tablet bagi siswanya untuk menunjang proses pembelajaran digital.'],
-                    ['title' => 'Kantin Sehat Sekolah', 'badge' => 'Nutrisi Siswa', 'desc' => 'Kantin sehat dan bersih menunjang gizi serta kebutuhan konsumsi harian siswa SMPIT Robbani.'],
+                    ['title' => 'Kantin Sehat Sekolah', 'badge' => 'Nutrisi Siswa', 'desc' => 'Kantin sehat dan bersih menunjang gizi serta kebutuhan konsumsi harian siswa SMP IT Robbani.'],
                     ['title' => 'Lapangan Olahraga Sekolah', 'badge' => 'Area Olahraga', 'desc' => 'Lapangan olahraga terbuka untuk aktivitas futsal, basket, memanah, volly, dan kegiatan fisik siswa.']
                 ],
                 'programs' => [
@@ -606,7 +606,7 @@ class AiRagEngine
                     ['title' => 'Bilingual Club (Arab & Inggris)', 'desc' => 'Pembiasaan percakapan harian 2 bahasa asing dan pembinaan public speaking siswa.']
                 ],
                 'teachers' => [
-                    ['name' => 'Tia Wulandari, S.Pd., Gr.', 'role' => 'Kepala Sekolah SMPIT'],
+                    ['name' => 'Tia Wulandari, S.Pd., Gr.', 'role' => 'Kepala Sekolah SMP IT'],
                     ['name' => 'Atika Junie Astuti, S.P', 'role' => 'Guru IPA, TTQ & BPI'],
                     ['name' => 'Nini Anggraini, S.Pd', 'role' => 'Guru Hadist & PAI'],
                     ['name' => 'Sulis Setya Ningsih, S.Pd', 'role' => 'Guru IPS'],
@@ -618,9 +618,9 @@ class AiRagEngine
                 ]
             ],
             'smait' => [
-                'name' => 'SMAIT Robbani Ogan Ilir',
+                'name' => 'SMA IT Plus Robbani Ogan Ilir',
                 'facilities' => [
-                    ['title' => 'Gedung Utama SMAIT', 'badge' => 'Gedung Sekolah', 'desc' => 'Gedung sekolah modern berlantai 2 dengan fasilitas penunjang riset sains dan IT.'],
+                    ['title' => 'Gedung Utama SMA IT Plus', 'badge' => 'Gedung Sekolah', 'desc' => 'Gedung sekolah modern berlantai 2 dengan fasilitas penunjang riset sains dan IT.'],
                     ['title' => 'Laboratorium Komputer & Koding', 'badge' => 'Laboratorium IT', 'desc' => 'Fasilitas perangkat komputer spesifikasi tinggi untuk pembelajaran pemrograman dan sains digital.']
                 ],
                 'programs' => [
@@ -648,9 +648,9 @@ class AiRagEngine
                 $unitName = $p['name'] ?? $defaults[$unitCode]['name'] ?? strtoupper($unitCode);
                 $listStr = "Berikut dewan guru dan tenaga pendidik (GTK) **{$unitName}**:\n\n";
                 foreach ($teachers as $t) {
-                    $listStr .= "• **" . ($t['name'] ?? '') . "** — " . ($t['role'] ?? 'Tenaga Pendidik') . "\n";
+                    $listStr .= "• **" . ($t['name'] ?? '') . "** - " . ($t['role'] ?? 'Tenaga Pendidik') . "\n";
                 }
-                $listStr .= "\n💬 Hubungi hotline **{$contactPhone}** untuk informasi pendaftaran dan pembelajaran.";
+                $listStr .= "\nHubungi hotline **{$contactPhone}** untuk informasi pendaftaran dan pembelajaran.";
                 return $listStr;
             }
         }
@@ -674,7 +674,7 @@ class AiRagEngine
                 foreach ($facs as $f) {
                     $listStr .= "• **" . ($f['title'] ?? '') . "** (" . ($f['badge'] ?? 'Fasilitas') . "): " . ($f['desc'] ?? '') . "\n";
                 }
-                $listStr .= "\n💬 Hubungi hotline **{$contactPhone}** untuk informasi pendaftaran & survey lokasi sekolah.";
+                $listStr .= "\nHubungi hotline **{$contactPhone}** untuk informasi pendaftaran & survey lokasi sekolah.";
                 return $listStr;
             }
         }
@@ -698,8 +698,8 @@ class AiRagEngine
                 foreach ($progs as $pr) {
                     $listStr .= "• **" . ($pr['title'] ?? '') . "**: " . ($pr['desc'] ?? '') . "\n";
                 }
-                $listStr .= "\n📖 Target Hafalan Al-Qur'an: **" . ($p['target_hafalan'] ?? 'Mutqin') . "**\n";
-                $listStr .= "💬 Hubungi hotline **{$contactPhone}** untuk informasi pendaftaran.";
+                $listStr .= "\nTarget Hafalan Al-Qur'an: **" . ($p['target_hafalan'] ?? 'Mutqin') . "**\n";
+                $listStr .= "Hubungi hotline **{$contactPhone}** untuk informasi pendaftaran.";
                 return $listStr;
             }
         }
@@ -722,50 +722,50 @@ class AiRagEngine
             }
             if (str_contains($lower, 'tk') || str_contains($lower, 'paud') || str_contains($lower, 'kb')) {
                 return "Kepala **KB/TKIT Robbani** saat ini adalah **{$kepsekTk}**.\n\n" .
-                       "📍 Lokasi: Jl. Sarjana Padang Guci, Indralaya Utara\n" .
-                       "📞 Kontak: **{$contactPhone}**";
+                       "Lokasi: Jl. Sarjana Padang Guci, Indralaya Utara\n" .
+                       "Kontak: **{$contactPhone}**";
             }
             if (str_contains($lower, 'sd') || str_contains($lower, 'sdit')) {
-                return "Kepala **SDIT Robbani** saat ini adalah **{$kepsekSd}**.\n\n" .
-                       "📍 Lokasi: Kompleks SIT Robbani Indralaya\n" .
-                       "📞 Kontak: **{$contactPhone}**";
+                return "Kepala **SD IT Robbani** saat ini adalah **{$kepsekSd}**.\n\n" .
+                       "Lokasi: Kompleks SIT Robbani Indralaya\n" .
+                       "Kontak: **{$contactPhone}**";
             }
             if (str_contains($lower, 'smp') || str_contains($lower, 'smpit')) {
                 return "Kepala **SMP IT Robbani** saat ini adalah **{$kepsekSmp}**.\n\n" .
-                       "📍 Lokasi: Jl. Sarjana Padang Guci, Timbangan, Indralaya Utara\n" .
-                       "📞 Kontak: **{$contactPhone}**";
+                       "Lokasi: Jl. Sarjana Padang Guci, Timbangan, Indralaya Utara\n" .
+                       "Kontak: **{$contactPhone}**";
             }
             if (str_contains($lower, 'sma') || str_contains($lower, 'smait')) {
-                return "Pimpinan Persiapan **SMAIT Robbani** adalah **{$kepsekSma}**.";
+                return "Pimpinan Persiapan **SMA IT Plus Robbani** adalah **{$kepsekSma}**.";
             }
 
             // General list of principals
             return "Berikut struktur pimpinan di lingkungan **SIT Robbani Ogan Ilir**:\n\n" .
                    "• **Ketua Yayasan / Pimpinan**: {$pimpinanYayasan}\n" .
                    "• **Kepala KB/TKIT**: {$kepsekTk}\n" .
-                   "• **Kepala SDIT**: {$kepsekSd}\n" .
-                   "• **Kepala SMPIT**: {$kepsekSmp}\n\n" .
+                   "• **Kepala SD IT**: {$kepsekSd}\n" .
+                   "• **Kepala SMP IT**: {$kepsekSmp}\n\n" .
                    "Ada informasi spesifik mengenai salah satu unit yang ingin Anda ketahui?";
         }
 
         // ── 3. Pertanyaan Alamat, Lokasi, Jam Kerja & Kontak ───────────────────────
         if (str_contains($lower, 'alamat') || str_contains($lower, 'lokasi') || str_contains($lower, 'dimana') || str_contains($lower, 'kontak') || str_contains($lower, 'nomor telepon') || str_contains($lower, 'jam kerja') || str_contains($lower, 'jam layanan') || str_contains($lower, 'hubungi')) {
             $addr = $context['contactAddress'] ?? 'Jl. Sarjana Padang Guci, Kel. Timbangan, Indralaya Utara, Ogan Ilir, Sumatera Selatan';
-            return "📍 **Alamat Kampus SIT Robbani:**\n{$addr}\n\n" .
-                   "📞 **Hotline WhatsApp:** **{$contactPhone}**\n" .
-                   "📧 **Email Resmi:** info@sitrobbani.sch.id\n" .
-                   "⏰ **Jam Layanan Kantor:** Senin – Jumat, pukul 07.30 – 16.00 WIB.";
+            return "**Alamat Kampus SIT Robbani:**\n{$addr}\n\n" .
+                   "**Hotline WhatsApp:** **{$contactPhone}**\n" .
+                   "**Email Resmi:** info@sitrobbani.sch.id\n" .
+                   "**Jam Layanan Kantor:** Senin – Jumat, pukul 07.30 – 16.00 WIB.";
         }
 
         // ── 4. Pertanyaan SPMB / PPDB / Syarat Pendaftaran ─────────────────────────
         if (str_contains($lower, 'spmb') || str_contains($lower, 'ppdb') || str_contains($lower, 'daftar') || str_contains($lower, 'syarat') || str_contains($lower, 'alur') || str_contains($lower, 'cara masuk') || str_contains($lower, 'pendaftaran')) {
-            return "Penerimaan Siswa Baru (**SPMB Online TA 2026/2027**) SIT Robbani telah dibuka untuk jenjang KB/TKIT, SDIT, SMPIT, dan SMAIT.\n\n" .
-                   "📌 **Jalur Pendaftaran:**\n" .
+            return "Penerimaan Siswa Baru (**SPMB Online TA 2026/2027**) SIT Robbani telah dibuka untuk jenjang KB/TKIT, SD IT, SMP IT, dan SMA IT Plus.\n\n" .
+                   "**Jalur Pendaftaran:**\n" .
                    "1. **Jalur Prestasi** (Diskon infaq 50% untuk juara MTQ / OSN)\n" .
                    "2. **Jalur Reguler** (Observasi kesiapan belajar & tes membaca Al-Qur'an)\n" .
                    "3. **Jalur Afirmasi** (Beasiswa khusus Yatim & Dhuafa)\n\n" .
-                   "📝 **Syarat Berkas:** Fotokopi Akta Kelahiran (2 lbr), Kartu Keluarga, KTP Orang Tua, dan Pas Foto 3x4.\n\n" .
-                   "🔗 Pendaftaran online dapat diakses melalui menu **/ppdb** atau konfirmasi WhatsApp **{$contactPhone}**.";
+                   "**Syarat Berkas:** Fotokopi Akta Kelahiran (2 lbr), Kartu Keluarga, KTP Orang Tua, dan Pas Foto 3x4.\n\n" .
+                   "Pendaftaran online dapat diakses melalui menu **/ppdb** atau konfirmasi WhatsApp **{$contactPhone}**.";
         }
 
         // ── 5. Pertanyaan Biaya / SPP / Keuangan ────────────────────────────────────
@@ -774,26 +774,26 @@ class AiRagEngine
                    "• Pembayaran dapat dilakukan via Virtual Account Bank (BSI, Mandiri, BRI, BCA) serta QRIS.\n" .
                    "• Notifikasi tagihan & kwitansi digital otomatis dikirim ke WhatsApp orang tua / wali siswa.\n" .
                    "• Rincian tagihan dapat dicek mandiri melalui menu **/e-spp**.\n\n" .
-                   "💬 Untuk rincian biaya pendaftaran dan infaq per jenjang, silakan hubungi bagian keuangan di **{$contactPhone}**.";
+                   "Untuk rincian biaya pendaftaran dan infaq per jenjang, silakan hubungi bagian keuangan di **{$contactPhone}**.";
         }
 
         // ── 6. Pertanyaan Tahfidz / Target Hafalan ──────────────────────────────────
         if (str_contains($lower, 'tahfidz') || str_contains($lower, 'hafalan') || str_contains($lower, 'quran') || str_contains($lower, 'juz') || str_contains($lower, 'tajwid')) {
             return "Target capaian program **Tahfidz Al-Qur'an** di SIT Robbani dirancang terstruktur per jenjang:\n\n" .
                    "• **KB/TKIT**: Juz 30 (Surah Pendek) dengan metode nada nasyid riang\n" .
-                   "• **SDIT**: Target 3 - 5 Juz Mutqin + bimbingan talaqqi tajwid\n" .
-                   "• **SMPIT**: Target 5 - 10 Juz Mutqin + karantina tahfidz bulanan\n" .
-                   "• **SMAIT**: Target 10 - 30 Juz + persiapan sanad tahfidz\n\n" .
+                   "• **SD IT**: Target 3 - 5 Juz Mutqin + bimbingan talaqqi tajwid\n" .
+                   "• **SMP IT**: Target 5 - 10 Juz Mutqin + karantina tahfidz bulanan\n" .
+                   "• **SMA IT Plus**: Target 10 - 30 Juz + persiapan sanad tahfidz\n\n" .
                    "Seluruh siswa dibimbing langsung oleh dewan guru (Amah/Bunda & Ustadz) hafidz Al-Qur'an bersanad.";
         }
 
         // ── 7. Pertanyaan Profil Unit (TK, SD, SMP, SMA) ───────────────────────────
         if (str_contains($lower, 'unit') || str_contains($lower, 'tk') || str_contains($lower, 'sd') || str_contains($lower, 'smp') || str_contains($lower, 'sma')) {
             return "SIT Robbani Ogan Ilir menaungi 4 satuan pendidikan Islam terpadu:\n\n" .
-                   "1. **KB/TKIT Robbani** (Akreditasi A) — Karakter ceria & tahfidz usia dini.\n" .
-                   "2. **SDIT Robbani** (Akreditasi B) — Kurikulum Merdeka, sains olimpiade, & tahfidz 3-5 juz.\n" .
-                   "3. **SMP IT Robbani** (Akreditasi B) — Fullday school digital (SIPAKAR V2) & tahfidz 5-10 juz.\n" .
-                   "4. **SMAIT Robbani** (Persiapan) — Integrasi sains, teknologi IT, dan kepemimpinan islami.\n\n" .
+                   "1. **KB/TKIT Robbani** (Akreditasi A) - Karakter ceria & tahfidz usia dini.\n" .
+                   "2. **SD IT Robbani** (Akreditasi B) - Kurikulum Merdeka, sains olimpiade, & tahfidz 3-5 juz.\n" .
+                   "3. **SMP IT Robbani** (Akreditasi B) - Fullday school digital (SIPAKAR V2) & tahfidz 5-10 juz.\n" .
+                   "4. **SMA IT Plus Robbani** (Persiapan) - Integrasi sains, teknologi IT, dan kepemimpinan islami.\n\n" .
                    "Ingin mengetahui detail kurikulum atau fasilitas unit tertentu?";
         }
 
@@ -827,7 +827,7 @@ class AiRagEngine
                 $highlighted = implode("\n", array_map(fn($l) => "• " . ltrim($l, "• -*"), $matchedLines));
                 return "Berdasarkan data **{$bestDoc->title}**:\n\n" .
                        "{$highlighted}\n\n" .
-                       "💬 Hubungi kami di WhatsApp **{$contactPhone}** jika membutuhkan panduan lebih lanjut.";
+                       "Hubungi kami di WhatsApp **{$contactPhone}** jika membutuhkan panduan lebih lanjut.";
             }
         }
 

@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Manajemen Akun & Hak Akses Pengguna - SmartEdu SIT Robbani')
+@section('title', 'Akun Pengguna')
 
 @section('content')
 @php
@@ -76,7 +76,7 @@
     <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-1.5">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black border border-emerald-300">
-                <span>👥</span>
+                
                 <span>PUSAT KONTROL &amp; KEAMANAN AKUN</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -88,7 +88,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-3">
             <a href="{{ route('admin.users.export') }}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300 transition-all flex items-center gap-2 shadow-xs">
-                <span>📥</span>
+                
                 <span>Ekspor CSV</span>
             </a>
             <button @click="createModalOpen = true" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer">
@@ -101,7 +101,7 @@
     <!-- Alert Notifications -->
     @if(session('success'))
     <div class="p-4 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold flex items-center gap-3">
-        <span class="text-base">✅</span>
+        
         <span>{{ session('success') }}</span>
     </div>
     @endif
@@ -154,7 +154,7 @@
             
             <!-- Live Search Input -->
             <div class="relative flex-1">
-                <span class="absolute left-3.5 top-3 text-slate-400 text-sm">🔍</span>
+                
                 <input type="text" x-model="searchQuery" @input="currentPage = 1" placeholder="Cari nama pengguna, email, atau no. telepon..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white">
             </div>
 
@@ -222,7 +222,7 @@
                                     <div>
                                         <span class="font-black text-slate-900 block text-xs" x-text="user.name"></span>
                                         <span class="text-[11px] text-slate-500 font-semibold block" x-text="user.email"></span>
-                                        <span class="text-[10px] text-slate-400 block" x-text="'📱 ' + user.phone"></span>
+                                        <span class="text-[10px] text-slate-400 block" x-text="'' + user.phone"></span>
                                     </div>
                                 </div>
                             </td>
@@ -272,16 +272,16 @@
                             <td class="py-3.5 px-4 text-center">
                                 <div class="flex items-center justify-center gap-1.5">
                                     <button @click="openEditModal(user)" title="Edit Akun" class="p-1.5 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900 border border-slate-300 transition-colors cursor-pointer">
-                                        ✏️
+                                        ✏
                                     </button>
                                     <button @click="openResetModal(user)" title="Reset Password" class="p-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 border border-slate-300 transition-colors cursor-pointer">
-                                        🔑
+                                        
                                     </button>
                                     <form :action="'/admin/users/' + user.id" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun ini?');" class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" title="Hapus Akun" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-900 border border-slate-300 transition-colors cursor-pointer">
-                                            🗑️
+                                            
                                         </button>
                                     </form>
                                 </div>
@@ -293,7 +293,7 @@
                     <template x-if="filteredData.length === 0">
                         <tr>
                             <td colspan="7" class="py-12 text-center text-slate-500 font-bold">
-                                🔍 Tidak ada akun pengguna yang sesuai dengan kriteria pencarian atau filter.
+                                Tidak ada akun pengguna yang sesuai dengan kriteria pencarian atau filter.
                             </td>
                         </tr>
                     </template>
@@ -361,9 +361,9 @@
                     <div class="space-y-1">
                         <label class="block font-black text-slate-800">Unit Kerja Sekolah</label>
                         <select name="school_id" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                            <option value="">🏢 Yayasan Robbani (Semua Unit)</option>
+                            <option value="">Yayasan Robbani (Semua Unit)</option>
                             @foreach($schools as $sc)
-                                <option value="{{ $sc->id }}">🏫 {{ $sc->name }}</option>
+                                <option value="{{ $sc->id }}">{{ $sc->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -392,7 +392,7 @@
         <div @click.away="editModalOpen = false" class="bg-white rounded-3xl border border-slate-300 w-full max-w-lg p-6 sm:p-8 space-y-6 shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                 <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
-                    <span>✏️</span> <span>Edit Data Akun Pengguna</span>
+                    <span>✏</span> <span>Edit Data Akun Pengguna</span>
                 </h3>
                 <button @click="editModalOpen = false" class="text-slate-400 hover:text-slate-700 font-black text-lg">✕</button>
             </div>
@@ -424,9 +424,9 @@
                     <div class="space-y-1">
                         <label class="block font-black text-slate-800">Unit Kerja Sekolah</label>
                         <select name="school_id" x-model="currentUser.school_id" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                            <option value="">🏢 Yayasan Robbani (Semua Unit)</option>
+                            <option value="">Yayasan Robbani (Semua Unit)</option>
                             @foreach($schools as $sc)
-                                <option value="{{ $sc->id }}">🏫 {{ $sc->name }}</option>
+                                <option value="{{ $sc->id }}">{{ $sc->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -452,7 +452,7 @@
         <div @click.away="resetModalOpen = false" class="bg-white rounded-3xl border border-slate-300 w-full max-w-md p-6 sm:p-8 space-y-5 shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                 <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                    <span>🔑</span> <span>Reset Password Pengguna</span>
+                    <span>Reset Password Pengguna</span>
                 </h3>
                 <button @click="resetModalOpen = false" class="text-slate-400 hover:text-slate-700 font-black text-lg">✕</button>
             </div>

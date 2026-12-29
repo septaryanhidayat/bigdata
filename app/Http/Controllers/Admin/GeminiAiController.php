@@ -74,7 +74,7 @@ class GeminiAiController extends Controller
         if (empty($data)) {
             $data = [
                 'nama_lengkap' => $request->input('name', 'Calon Siswa'),
-                'unit' => $request->input('unit', 'SDIT'),
+                'unit' => $request->input('unit', 'SD IT'),
                 'asal_sekolah' => $request->input('previous_school', '-'),
                 'hobi' => $request->input('talents', 'Umum'),
                 'alasan_memilih' => $request->input('notes', 'Ingin mendalami ilmu agama & akademik unggul'),
@@ -144,9 +144,9 @@ class GeminiAiController extends Controller
      */
     public function whatsappWebhook(Request $request)
     {
-        $configuredSecret = env('WA_WEBHOOK_SECRET');
-        $providedSecret = $request->header('X-Webhook-Secret') ?: $request->query('secret');
-        if (!empty($configuredSecret) && !hash_equals((string) $configuredSecret, (string) $providedSecret)) {
+        $configuredSecret = (string) env('WA_WEBHOOK_SECRET', '');
+        $providedSecret = (string) ($request->header('X-Webhook-Secret') ?: $request->query('secret', ''));
+        if ($configuredSecret === '' || $providedSecret === '' || !hash_equals($configuredSecret, $providedSecret)) {
             return response()->json(['status' => false, 'message' => 'Unauthorized webhook'], 401);
         }
 
