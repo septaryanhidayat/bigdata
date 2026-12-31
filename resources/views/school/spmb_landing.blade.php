@@ -142,7 +142,10 @@
     </header>
 
     <!-- 3. HERO UTAMA (RATA TENGAH DI HP, KONTEN DINAMIS DARI DASHBOARD ADMIN) -->
-    <section class="relative hero-bg text-white pt-8 pb-14 sm:pt-16 sm:pb-20 overflow-hidden">
+    <section class="relative hero-bg text-white pt-3 pb-14 sm:pt-5 sm:pb-20 overflow-hidden">
+        {{-- Official Watermark: Varian Putih Transparan on Dark Green SPMB Hero --}}
+        <x-robbani-watermark mode="hero-overlay" size="lg" class="mb-4 sm:mb-6" />
+
         <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 
@@ -636,7 +639,10 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
 
                 <!-- Syarat & Berkas -->
-                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5 fade-up delay-1 text-center sm:text-left">
+                <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm fade-up delay-1 text-center sm:text-left">
+                    {{-- Official Watermark: Varian Berwarna on Bright Light SPMB Brochure / Infographic Card --}}
+                    <x-robbani-watermark mode="card-header" variant="color" size="sm" />
+                    <div class="p-6 sm:p-8 space-y-5">
                     <div class="flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start gap-3 border-b border-slate-100 pb-4 text-center sm:text-left">
                         
                         <div>
@@ -666,6 +672,7 @@
                         <p class="leading-relaxed text-[11px]">
                             <strong>Tips untuk Orang Tua:</strong> {{ $spmb['syarat_tips'] ?? 'Tidak perlu mesin scanner atau pergi ke warnet. Semua dokumen cukup difoto dengan kamera HP Anda.' }}
                         </p>
+                    </div>
                     </div>
                 </div>
 

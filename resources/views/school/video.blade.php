@@ -5,7 +5,8 @@
 
 @section('content')
 {{-- HERO HEADER (Mirrored from PPRU) --}}
-<div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
+<div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white pt-3 pb-10 sm:pt-4 sm:pb-12">
+    <x-robbani-watermark mode="hero-overlay" class="mb-4 sm:mb-5" />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
         <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
@@ -56,6 +57,7 @@
                             aria-label="Putar video: {{ $vid['title'] ?? '' }}">
                         <img src="{{ $vThumb }}" alt="{{ $vid['title'] ?? '' }}" loading="lazy"
                              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <x-robbani-watermark mode="media-scrim" size="sm" />
                         <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition flex items-center justify-center">
                             <div class="w-14 h-14 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition">
                                 <i class="fa-solid fa-play text-xl ml-1"></i>

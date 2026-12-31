@@ -16,7 +16,8 @@
 
 @section('content')
 {{-- SUBPAGE HERO HEADER --}}
-<div class="bg-gradient-to-r {{ $uTheme['nav_gradient'] }} border-b border-indigo-950 text-white py-8 sm:py-12">
+<div class="bg-gradient-to-r {{ $uTheme['nav_gradient'] }} border-b border-indigo-950 text-white pt-3 pb-8 sm:pt-4 sm:pb-12">
+    <x-robbani-watermark mode="hero-overlay" class="mb-4 sm:mb-5" />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav class="text-xs text-indigo-200 mb-2.5 sm:mb-3 flex items-center space-x-2 overflow-x-auto no-scrollbar whitespace-nowrap">
             <a href="{{ url('/unit/' . $codeLower) }}" class="hover:text-white transition shrink-0">Beranda</a>
@@ -151,6 +152,7 @@
                      alt="{{ $g['title'] ?? 'Dokumentasi Siswa' }}" 
                      class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                      onerror="this.src='/images/logo-robbani-official.png'">
+                <x-robbani-watermark mode="media-scrim" size="sm" />
                 
                 {{-- HOVER OVERLAY --}}
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-between p-4 text-white">
@@ -190,11 +192,12 @@
              @click.away="closeModal()">
             
             <button @click="closeModal()" 
-                    class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-red-600 transition flex items-center justify-center text-sm focus:outline-none">
+                    class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-red-600 transition flex items-center justify-center text-sm focus:outline-none">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div class="max-h-[70vh] bg-black flex items-center justify-center overflow-hidden">
+            <div class="relative max-h-[70vh] bg-black flex items-center justify-center overflow-hidden">
+                <x-robbani-watermark mode="media-scrim" size="lg" />
                 <img :src="activeImage" 
                      :alt="activeTitle" 
                      class="max-h-[70vh] w-auto max-w-full object-contain mx-auto">

@@ -4,7 +4,8 @@
 @section('meta_description', 'Pengumuman resmi, surat edaran akademik, informasi rekrutmen, dan jadwal penting SIT Robbani Ogan Ilir.')
 
 @section('content')
-<div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
+<div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white pt-3 pb-10 sm:pt-4 sm:pb-12">
+    <x-robbani-watermark mode="hero-overlay" class="mb-4 sm:mb-5" />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
         <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
@@ -24,8 +25,10 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 content-start">
             @forelse($announcementList ?? [] as $item)
-                <div class="bg-white dark:bg-[#111a2e] p-6 rounded-3xl shadow-sm hover:shadow-xl border border-gray-100 dark:border-slate-800 flex flex-col justify-between space-y-4 text-center sm:text-left transition">
+                <div class="bg-white dark:bg-[#111a2e] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 dark:border-slate-800 flex flex-col justify-between text-center sm:text-left transition">
                     <div>
+                        <x-robbani-watermark mode="card-header" variant="adaptive" size="sm" />
+                        <div class="p-6 pb-0">
                         <div class="flex items-center justify-center sm:justify-between flex-wrap gap-2 mb-2.5">
                             <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase text-[#00843d] dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full">
                                 <i class="fa-solid fa-bullhorn text-amber-500"></i>
@@ -43,8 +46,9 @@
                                 {{ $item['summary'] }}
                             </p>
                         @endif
+                        </div>
                     </div>
-                    <div class="pt-3 border-t border-gray-100 dark:border-slate-800">
+                    <div class="px-6 pb-6 pt-3 mt-4 border-t border-gray-100 dark:border-slate-800">
                         <a href="{{ $item['link'] ?? route('school.berita') }}" class="inline-flex items-center text-xs font-bold text-[#00843d] dark:text-emerald-400 hover:underline">
                             <span>Selengkapnya</span>
                             <i class="fa-solid fa-arrow-right ml-1.5 text-[10px]"></i>

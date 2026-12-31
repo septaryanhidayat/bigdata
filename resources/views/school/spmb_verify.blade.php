@@ -73,6 +73,9 @@
         </div>
     </header>
 
+    {{-- Official Watermark: Varian Berwarna on Bright Light SPMB Verification Portal Header --}}
+    <x-robbani-watermark mode="portal-bar" variant="color" />
+
     <main class="py-8 sm:py-12 max-w-3xl mx-auto px-4 w-full space-y-6 flex-1">
         
         <!-- Verification Header Status Banner -->

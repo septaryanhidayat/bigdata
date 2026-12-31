@@ -85,7 +85,8 @@
 
     <main class="flex-grow">
         {{-- SUBPAGE HERO HEADER (SENADA PPRU #00843d) --}}
-        <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 border-b border-emerald-700 text-white py-12 relative overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 border-b border-emerald-700 text-white pt-3 pb-10 sm:pt-4 sm:pb-12 relative overflow-hidden">
+    <x-robbani-watermark mode="hero-overlay" class="mb-4 sm:mb-5" />
             <div class="absolute top-0 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <nav class="text-xs text-emerald-200 mb-3 flex items-center space-x-2 overflow-x-auto no-scrollbar whitespace-nowrap">

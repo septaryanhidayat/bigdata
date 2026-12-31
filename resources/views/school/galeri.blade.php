@@ -5,7 +5,8 @@
 
 @section('content')
 {{-- HERO HEADER (Mirrored from PPRU) --}}
-<div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
+<div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white pt-3 pb-10 sm:pt-4 sm:pb-12">
+    <x-robbani-watermark mode="hero-overlay" class="mb-4 sm:mb-5" />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
         <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
@@ -62,6 +63,7 @@
                     <img src="{{ $imgUrl }}" alt="{{ $imgTitle }}" loading="lazy"
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                          onerror="this.onerror=null;this.src='/images/logo-robbani-official.png';this.className='w-full h-full object-contain p-4 bg-white';">
+                    <x-robbani-watermark mode="media-scrim" size="sm" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-4">
                         <span class="text-[10px] font-bold uppercase text-amber-300">{{ $imgCat }}</span>
                         <span class="text-white text-xs font-bold line-clamp-2 leading-snug mt-0.5">{{ $imgTitle }}</span>
@@ -90,7 +92,10 @@
             <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="max-w-4xl w-full flex flex-col items-center" @click.away="lightboxOpen = false">
-            <img :src="activeImg" :alt="activeTitle" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain border border-white/20">
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-slate-950">
+                <x-robbani-watermark mode="media-scrim" size="lg" />
+                <img :src="activeImg" :alt="activeTitle" class="max-h-[75vh] w-auto object-contain block mx-auto">
+            </div>
             <p class="text-white text-sm font-bold mt-4 text-center px-4" x-text="activeTitle"></p>
             <p x-show="activeDesc" class="text-slate-300 text-xs mt-1 text-center max-w-xl px-4" x-text="activeDesc"></p>
         </div>

@@ -180,6 +180,9 @@
         </div>
     </header>
 
+    {{-- Official Watermark: Varian Berwarna in Light Mode, Varian Putih Transparan in Dark Mode --}}
+    <x-robbani-watermark mode="portal-bar" variant="adaptive" alpineDark="darkMode" />
+
     <!-- Main Content -->
     <main class="py-8 sm:py-12 max-w-4xl mx-auto px-4 sm:px-6 space-y-8 flex-1">
         <div class="text-center space-y-3">

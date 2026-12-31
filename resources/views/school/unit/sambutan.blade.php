@@ -13,7 +13,8 @@
 
 @section('content')
 {{-- SUBPAGE HERO HEADER --}}
-<div class="bg-gradient-to-r {{ $uTheme['nav_gradient'] }} border-b border-indigo-950 text-white py-12">
+<div class="bg-gradient-to-r {{ $uTheme['nav_gradient'] }} border-b border-indigo-950 text-white pt-3 pb-8 sm:pt-4 sm:pb-12">
+    <x-robbani-watermark mode="hero-overlay" class="mb-4 sm:mb-5" />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav class="text-xs text-indigo-200 mb-3 flex items-center space-x-2">
             <a href="{{ url('/unit/' . $codeLower) }}" class="hover:text-white transition">Beranda</a>

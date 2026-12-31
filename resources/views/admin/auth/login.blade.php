@@ -290,6 +290,8 @@ x-init="initClock()">
 
             <!-- RIGHT PANEL: Interactive Modern Login Form -->
             <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center space-y-6 bg-white dark:bg-slate-950/40">
+                {{-- Official Watermark: Varian Berwarna on White Login Panel, Varian Putih Transparan in Dark Mode --}}
+                <x-robbani-watermark mode="card-header" variant="adaptive" size="sm" class="rounded-2xl border border-slate-200/80 dark:border-white/10" />
                 
                 <!-- Form Header -->
                 <div class="space-y-2">

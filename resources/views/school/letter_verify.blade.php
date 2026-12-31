@@ -41,6 +41,8 @@
 <body class="bg-slate-950 text-white min-h-screen py-8 sm:py-12 px-4 flex flex-col justify-between">
 
     <div class="max-w-2xl mx-auto w-full space-y-6">
+        {{-- Official Watermark: Varian Putih Transparan on Dark Slate-950 Verification Screen --}}
+        <x-robbani-watermark mode="portal-bar" variant="white" class="rounded-2xl border border-white/10" />
         
         <!-- Brand Header -->
         <div class="text-center space-y-2">

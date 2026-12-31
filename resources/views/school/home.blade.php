@@ -92,7 +92,10 @@
     <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/70 to-[#053d1c]/70" style="opacity: {{ $heroOpacity }};"></div>
     <div class="absolute inset-0 bg-[radial-gradient(#00843d_1px,transparent_1px)] [background-size:24px_24px] opacity-20 pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 relative z-10">
+    {{-- Official Watermark: Varian Putih Transparan on Full-Photography Hero Banner + Top Scrim --}}
+    <x-robbani-watermark mode="hero-overlay" :scrim="true" size="lg" />
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 sm:pt-10 sm:pb-24 lg:pt-12 lg:pb-28 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
             {{-- Left: Hero Headline & Actions (7 cols) --}}
@@ -754,8 +757,9 @@
                                  alt="{{ $featuredNews['title'] }}"
                                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                                  onerror="this.onerror=null;this.src='/images/logo-robbani-official.png';this.className='w-full h-full object-contain p-8 bg-white';">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-                            <span class="absolute top-4 left-4 bg-[#00843d] text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md">
+                            <x-robbani-watermark mode="media-scrim" size="md" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none"></div>
+                            <span class="absolute top-12 sm:top-14 left-4 bg-[#00843d] text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md z-10">
                                 {{ $featuredNews['category'] ?? 'Berita Sekolah' }}
                             </span>
                             <div class="absolute bottom-4 left-4 right-4 text-white text-xs flex items-center space-x-3">
@@ -889,6 +893,7 @@
                             <div class="shrink-0 px-2 sm:px-3" :style="'width: ' + (100 / perView) + '%'">
                                 <a href="{{ route('school.galeri') }}" class="block relative h-60 sm:h-72 rounded-3xl overflow-hidden shadow-2xl bg-neutral-900 border border-neutral-800 group">
                                     <img :src="item.url" :alt="item.title" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-robbani-official.png';">
+                                    <x-robbani-watermark mode="media-scrim" size="sm" />
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end p-5">
                                         <div>
                                             <span class="text-[10px] font-bold uppercase text-amber-300" x-text="item.category"></span>
@@ -947,6 +952,7 @@
                 <div class="bg-gray-800/80 rounded-2xl overflow-hidden shadow-lg border border-gray-700/60 group hover:border-[#00843d] transition">
                     <a href="{{ route('school.video') }}" class="block aspect-video relative overflow-hidden bg-black">
                         <img src="{{ $thumb }}" alt="{{ $v['title'] }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <x-robbani-watermark mode="media-scrim" size="sm" />
                         <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition flex items-center justify-center">
                             <div class="w-14 h-14 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition">
                                 <i class="fa-solid fa-play text-lg ml-0.5"></i>
@@ -983,7 +989,9 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
             {{-- Pengumuman --}}
-            <div class="bg-gray-50 dark:bg-[#111a2e] p-6 rounded-3xl border border-gray-200/80 dark:border-slate-800 reveal-fade-up delay-1">
+            <div class="bg-gray-50 dark:bg-[#111a2e] rounded-3xl border border-gray-200/80 dark:border-slate-800 overflow-hidden reveal-fade-up delay-1">
+                <x-robbani-watermark mode="card-header" variant="adaptive" size="sm" />
+                <div class="p-6">
                 <div class="flex items-center justify-between pb-3 mb-4 border-b border-gray-200 dark:border-slate-700">
                     <h2 class="text-base sm:text-lg font-black text-gray-900 dark:text-white flex items-center">
                         <i class="fa-solid fa-bullhorn text-[#00843d] dark:text-emerald-400 mr-2"></i> Pengumuman Resmi
@@ -1002,6 +1010,7 @@
                             </h3>
                         </div>
                     @endforeach
+                </div>
                 </div>
             </div>
 

@@ -78,7 +78,10 @@
         }, 6500);
     }
 }" x-init="autoSlide()">
-    <div class="relative h-[440px] sm:h-[480px] lg:h-[520px] w-full overflow-hidden">
+    <div class="relative h-[470px] sm:h-[500px] lg:h-[540px] w-full overflow-hidden">
+        {{-- Official Watermark: Varian Putih Transparan on Full-Photography Unit Hero Slider + Top Scrim --}}
+        <x-robbani-watermark mode="hero-overlay" :scrim="true" size="lg" class="absolute top-0 inset-x-0 z-30" />
+
         <template x-for="(slide, index) in slides" :key="index">
             <div x-show="activeSlide === index" 
                  x-transition:enter="transition ease-out duration-700" 
@@ -91,7 +94,7 @@
                 <img :src="slide.image" :alt="slide.title" class="w-full h-full object-cover object-center brightness-60" onerror="this.src='/images/logo-robbani-official.png'">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/40"></div>
 
-                <div class="absolute inset-0 flex items-center justify-center pt-2 pb-16 sm:pb-14">
+                <div class="absolute inset-0 flex items-center justify-center pt-12 pb-16 sm:pt-14 sm:pb-14">
                     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center text-white space-y-3 sm:space-y-4">
                         <span class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-widest bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-lg shadow-amber-500/30">
                             <i class="fa-solid fa-star text-[10px]"></i>
@@ -368,7 +371,8 @@
                          alt="{{ $featuredNews['title'] }}" 
                          class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                          onerror="this.src='/images/logo-robbani-official.png'">
-                    <span class="absolute top-4 left-4 bg-unit-primary text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                    <x-robbani-watermark mode="media-scrim" size="md" />
+                    <span class="absolute bottom-4 left-4 bg-unit-primary text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow z-10">
                         {{ $featuredNews['category'] ?? 'Berita Utama' }}
                     </span>
                 </div>
@@ -576,6 +580,7 @@
                     <div class="relative h-44 sm:h-48 bg-slate-800 flex items-center justify-center overflow-hidden cursor-pointer"
                          @if(!empty($embedId)) @click="activeVideo = '{{ $embedId }}'" @else onclick="window.open('{{ $v['url'] ?? 'https://youtube.com' }}', '_blank')" @endif>
                         <img src="{{ $videoThumb }}" alt="{{ $v['title'] }}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500" onerror="this.onerror=null; @if(!empty($embedId)) this.src='https://img.youtube.com/vi/{{ $embedId }}/hqdefault.jpg'; @else this.src='/images/mockup_desktop_4.png'; @endif">
+                        <x-robbani-watermark mode="media-scrim" size="sm" />
                         <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition duration-300"></div>
                         @if(!empty($embedId))
                             <button type="button" @click.stop="activeVideo = '{{ $embedId }}'" class="absolute w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center text-lg shadow-lg group-hover:scale-110 transition cursor-pointer" aria-label="Putar Video">
@@ -730,8 +735,10 @@
             ];
         @endphp
 
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 shadow-xl border border-gray-100 dark:border-slate-800 flex flex-col justify-between h-full space-y-5 reveal-fade-up">
-            <div class="space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-xl border border-gray-100 dark:border-slate-800 flex flex-col justify-between h-full reveal-fade-up">
+            <div>
+                <x-robbani-watermark mode="card-header" variant="adaptive" size="sm" />
+                <div class="p-5 sm:p-8 pb-0 space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800">
                     <h3 class="text-sm sm:text-base font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
                         <i class="fa-solid fa-bullhorn text-unit-primary dark:text-cyan-400"></i>
@@ -762,8 +769,9 @@
                         </div>
                     @endforeach
                 </div>
+                </div>
             </div>
-            <div class="pt-4 border-t border-gray-100 dark:border-slate-800">
+            <div class="px-5 sm:px-8 pb-5 sm:pb-8 pt-4 mt-4 border-t border-gray-100 dark:border-slate-800">
                 <a href="{{ url('/unit/' . $codeLower . '/pengumuman') }}" 
                    class="w-full inline-flex items-center justify-center space-x-2 py-3 rounded-2xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-gray-800 dark:text-slate-200 transition">
                     <span>Lihat Semua Pengumuman</span>
@@ -871,6 +879,7 @@
                      alt="{{ $g['title'] ?? 'Dokumentasi Siswa' }}" 
                      class="w-full h-full object-cover group-hover:scale-110 transition duration-500" 
                      onerror="this.src='/images/logo-robbani-official.png'">
+                <x-robbani-watermark mode="media-scrim" size="sm" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
                     <span class="text-white text-xs font-bold line-clamp-1">{{ $g['title'] ?? 'Dokumentasi' }}</span>
                 </div>

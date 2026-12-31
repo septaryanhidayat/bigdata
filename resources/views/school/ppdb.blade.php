@@ -88,6 +88,9 @@
         </div>
     </header>
 
+    {{-- Official Watermark: Varian Berwarna on Bright Light SPMB Registration Portal Header --}}
+    <x-robbani-watermark mode="portal-bar" variant="color" />
+
     <!-- Main Container -->
     <main class="py-6 sm:py-10 max-w-4xl mx-auto px-3 sm:px-4 w-full space-y-6 flex-1">
         

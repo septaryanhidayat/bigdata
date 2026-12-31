@@ -16,7 +16,8 @@
 
 @section('content')
 {{-- SUBPAGE HERO HEADER --}}
-<div class="bg-gradient-to-r {{ $uTheme['nav_gradient'] }} border-b border-indigo-950 text-white py-8 sm:py-12">
+<div class="bg-gradient-to-r {{ $uTheme['nav_gradient'] }} border-b border-indigo-950 text-white pt-3 pb-8 sm:pt-4 sm:pb-12">
+    <x-robbani-watermark mode="hero-overlay" class="mb-4 sm:mb-5" />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav class="text-xs text-indigo-200 mb-2.5 sm:mb-3 flex items-center space-x-2 overflow-x-auto no-scrollbar whitespace-nowrap">
             <a href="{{ url('/unit/' . $codeLower) }}" class="hover:text-white transition shrink-0">Beranda</a>
@@ -67,8 +68,9 @@
                          x-transition:enter="transition ease-out duration-200"
                          x-transition:enter-start="opacity-0 translate-y-2"
                          x-transition:enter-end="opacity-100 translate-y-0"
-                         class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 shadow-md hover:shadow-xl hover:border-indigo-200 dark:hover:border-slate-700 border border-gray-100 dark:border-slate-800 transition duration-300 space-y-3 group">
-                        
+                         class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-md hover:shadow-xl hover:border-indigo-200 dark:hover:border-slate-700 border border-gray-100 dark:border-slate-800 transition duration-300 group">
+                        <x-robbani-watermark mode="card-header" variant="adaptive" size="sm" />
+                        <div class="p-5 sm:p-7 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center space-x-2">
                                 <span class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-slate-800 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs shadow-inner">
@@ -101,6 +103,7 @@
                                 <span>Unduh Surat / Lihat Info</span>
                                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </a>
+                        </div>
                         </div>
 
                     </div>

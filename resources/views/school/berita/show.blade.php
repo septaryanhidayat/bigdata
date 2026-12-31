@@ -34,6 +34,9 @@
 @endpush
 
 @section('content')
+{{-- Official Watermark: Varian Berwarna on Light Portal Header, Varian Putih Transparan on Dark Mode --}}
+<x-robbani-watermark mode="portal-bar" variant="adaptive" />
+
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -81,7 +84,8 @@
 
             {{-- Featured Image --}}
             <div class="bg-white dark:bg-[#111a2e] rounded-3xl overflow-hidden border border-gray-200/80 dark:border-slate-800 shadow-sm">
-                <div class="relative w-full bg-gray-100 dark:bg-slate-950 flex items-center justify-center p-3 sm:p-5 overflow-hidden min-h-[220px]">
+                <div class="relative w-full bg-gray-100 dark:bg-slate-950 flex items-center justify-center pt-10 pb-3 px-3 sm:pt-12 sm:pb-5 sm:px-5 overflow-hidden min-h-[220px]">
+                    <x-robbani-watermark mode="media-scrim" size="md" />
                     <img src="{{ $news['image'] }}"
                          alt="{{ $news['title'] }}"
                          class="w-auto h-auto max-w-full max-h-[620px] object-contain rounded-2xl mx-auto block"

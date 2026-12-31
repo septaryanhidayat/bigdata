@@ -4,7 +4,8 @@
 @section('meta_description', 'Informasi resmi seputar Haflah, Wisuda Tahfidz, Prestasi Siswa, dan Kegiatan Unit KB/TKIT, SD IT, SMP IT, SMA IT Plus Robbani Ogan Ilir.')
 
 @section('content')
-<div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white py-12">
+<div class="bg-gradient-to-r from-emerald-950 via-[#00843d] to-emerald-900 text-white pt-3 pb-10 sm:pt-4 sm:pb-12">
+    <x-robbani-watermark mode="hero-overlay" class="mb-4 sm:mb-5" />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
         <nav class="text-xs text-emerald-200 mb-3 flex items-center justify-center sm:justify-start space-x-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
@@ -70,7 +71,8 @@
                         <img src="{{ $news['image'] }}" alt="{{ $news['title'] }}" loading="lazy"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                              onerror="this.onerror=null; this.src='/images/logo-robbani-official.png'; this.className='w-full h-full object-contain p-4 bg-white';">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full {{ $badgeBg }} font-bold text-[10px] shadow-sm">
+                        <x-robbani-watermark mode="media-scrim" size="sm" />
+                        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full {{ $badgeBg }} font-bold text-[10px] shadow-sm z-10">
                             {{ $news['category'] ?? 'Berita' }}
                         </span>
                     </a>

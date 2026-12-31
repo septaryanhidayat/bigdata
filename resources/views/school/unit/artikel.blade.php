@@ -64,7 +64,8 @@
 
 @section('content')
 {{-- SUBPAGE HERO HEADER --}}
-<div class="bg-gradient-to-r {{ $uTheme['nav_gradient'] }} border-b border-indigo-950 text-white py-8 sm:py-12">
+<div class="bg-gradient-to-r {{ $uTheme['nav_gradient'] }} border-b border-indigo-950 text-white pt-3 pb-8 sm:pt-4 sm:pb-12">
+    <x-robbani-watermark mode="hero-overlay" class="mb-4 sm:mb-5" />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav class="text-xs text-indigo-200 mb-2.5 sm:mb-3 flex items-center space-x-2 overflow-x-auto no-scrollbar whitespace-nowrap">
             <a href="{{ url('/unit/' . $codeLower) }}" class="hover:text-white transition shrink-0">Beranda</a>
@@ -192,7 +193,8 @@
                                      alt="{{ $art['title'] ?? 'Artikel' }}" 
                                      class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                                      onerror="this.src='/images/mockup_desktop_1.png'">
-                                <div class="absolute top-3 left-3">
+                                <x-robbani-watermark mode="media-scrim" size="sm" />
+                                <div class="absolute bottom-3 left-3 z-10">
                                     <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-black/60 backdrop-blur-md text-white border border-white/20">
                                         {{ $artCat }}
                                     </span>

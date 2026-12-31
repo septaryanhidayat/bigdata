@@ -16,7 +16,8 @@
 
 @section('content')
 {{-- SUBPAGE HERO HEADER --}}
-<div class="bg-gradient-to-r {{ $uTheme['nav_gradient'] }} border-b border-indigo-950 text-white py-8 sm:py-12">
+<div class="bg-gradient-to-r {{ $uTheme['nav_gradient'] }} border-b border-indigo-950 text-white pt-3 pb-8 sm:pt-4 sm:pb-12">
+    <x-robbani-watermark mode="hero-overlay" class="mb-4 sm:mb-5" />
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav class="text-xs text-indigo-200 mb-2.5 sm:mb-3 flex items-center space-x-2 overflow-x-auto no-scrollbar whitespace-nowrap">
             <a href="{{ url('/unit/' . $codeLower) }}" class="hover:text-white transition shrink-0">Beranda</a>
@@ -105,6 +106,7 @@
                          alt="{{ $v['title'] }}" 
                          class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-500"
                          onerror="this.onerror=null; @if(!empty($embedId)) this.src='https://img.youtube.com/vi/{{ $embedId }}/hqdefault.jpg'; @else this.src='/images/mockup_desktop_4.png'; @endif">
+                    <x-robbani-watermark mode="media-scrim" size="sm" />
                     <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition duration-300"></div>
 
                     {{-- PLAY BUTTON BADGE --}}
@@ -113,7 +115,7 @@
                     </div>
 
                     {{-- VIDEO BADGE --}}
-                    <div class="absolute top-3 left-3">
+                    <div class="absolute bottom-3 left-3 z-10">
                         <span class="px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-black/70 text-white backdrop-blur-md">
                             {{ $info['code'] ?? 'SIT' }} Video
                         </span>
